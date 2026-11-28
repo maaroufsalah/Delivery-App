@@ -110,4 +110,6 @@ public sealed partial class AppDbContext
     public DbSet<RefreshSession> RefreshSessions => Set<RefreshSession>();
     public DbSet<ProviderToken> ProviderTokens => Set<ProviderToken>();
     public DbSet<ProviderCall> ProviderCalls => Set<ProviderCall>();
+    public DbSet<Partner> Partners => Set<Partner>();
+    public DbSet<PartnerCall> PartnerCalls => Set<PartnerCall>();
 }

@@ -1,0 +1,1186 @@
+[
+ {
+  "partner": "IbexAgadir",
+  "outcome": "already_applied",
+  "state": "1er appel pas de reponse",
+  "from": null,
+  "to": 11,
+  "count": 5
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "already_applied",
+  "state": "programme",
+  "from": null,
+  "to": 38,
+  "count": 3
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "already_applied",
+  "state": "reporte",
+  "from": null,
+  "to": 14,
+  "count": 6
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "already_applied",
+  "state": "reporte",
+  "from": null,
+  "to": 14,
+  "count": 6
+ },
+ {
+  "partner": "boraq",
+  "outcome": "already_applied",
+  "state": "annule",
+  "from": null,
+  "to": 27,
+  "count": 1
+ },
+ {
+  "partner": "boraq",
+  "outcome": "already_applied",
+  "state": "injoignable",
+  "from": null,
+  "to": 9,
+  "count": 6
+ },
+ {
+  "partner": "boraq",
+  "outcome": "already_applied",
+  "state": "reporte",
+  "from": null,
+  "to": 14,
+  "count": 17
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "already_applied",
+  "state": "2eme appel pas de reponse",
+  "from": null,
+  "to": 32,
+  "count": 1
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "already_applied",
+  "state": "en cours de livraison",
+  "from": null,
+  "to": 13,
+  "count": 3
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "1er appel pas de reponse",
+  "from": 14,
+  "to": 11,
+  "count": 3
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "1er appel pas de reponse",
+  "from": 38,
+  "to": 11,
+  "count": 1
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "1er appel pas de reponse",
+  "from": 16,
+  "to": 11,
+  "count": 13
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "2eme appel pas de reponse",
+  "from": 11,
+  "to": 32,
+  "count": 6
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "3eme appel pas de reponse",
+  "from": 32,
+  "to": 33,
+  "count": 2
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "annule par le client",
+  "from": 32,
+  "to": 27,
+  "count": 1
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "annule par le client",
+  "from": 14,
+  "to": 27,
+  "count": 1
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "annule par le client",
+  "from": 16,
+  "to": 27,
+  "count": 6
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "annule par le client",
+  "from": 11,
+  "to": 27,
+  "count": 3
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "annule par le client",
+  "from": 23,
+  "to": 27,
+  "count": 1
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "en attente de livraison",
+  "from": 36,
+  "to": 16,
+  "count": 1
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "en attente de livraison",
+  "from": 27,
+  "to": 16,
+  "count": 1
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "en attente de livraison",
+  "from": 8,
+  "to": 16,
+  "count": 1
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "hors zone",
+  "from": 16,
+  "to": 8,
+  "count": 1
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "hors zone",
+  "from": 38,
+  "to": 8,
+  "count": 1
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "hors zone",
+  "from": 29,
+  "to": 8,
+  "count": 1
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 14,
+  "to": 4,
+  "count": 23
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 38,
+  "to": 4,
+  "count": 13
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 16,
+  "to": 4,
+  "count": 135
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 11,
+  "to": 4,
+  "count": 6
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 6,
+  "to": 4,
+  "count": 1
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 32,
+  "to": 4,
+  "count": 2
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 13,
+  "to": 4,
+  "count": 1
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 25,
+  "to": 4,
+  "count": 1
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "programme",
+  "from": 16,
+  "to": 38,
+  "count": 8
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "refuse",
+  "from": 16,
+  "to": 6,
+  "count": 2
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "refuse",
+  "from": 14,
+  "to": 6,
+  "count": 2
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "refuse",
+  "from": 38,
+  "to": 6,
+  "count": 1
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "reporte",
+  "from": 38,
+  "to": 14,
+  "count": 6
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "reporte",
+  "from": 16,
+  "to": 14,
+  "count": 18
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "reporte",
+  "from": 11,
+  "to": 14,
+  "count": 1
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "applied",
+  "state": "reporte",
+  "from": 9,
+  "to": 14,
+  "count": 2
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "1er appel pas de reponse",
+  "from": 38,
+  "to": 11,
+  "count": 1
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "1er appel pas de reponse",
+  "from": 13,
+  "to": 11,
+  "count": 7
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "1er appel pas de reponse",
+  "from": 14,
+  "to": 11,
+  "count": 2
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "2eme appel pas de reponse",
+  "from": 11,
+  "to": 32,
+  "count": 5
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "2eme appel pas de reponse",
+  "from": 14,
+  "to": 32,
+  "count": 1
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "3eme appel pas de reponse",
+  "from": 11,
+  "to": 33,
+  "count": 1
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "3eme appel pas de reponse",
+  "from": 32,
+  "to": 33,
+  "count": 5
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "annule",
+  "from": 14,
+  "to": 27,
+  "count": 3
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "annule",
+  "from": 13,
+  "to": 27,
+  "count": 4
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "boite vocale",
+  "from": 14,
+  "to": 25,
+  "count": 1
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "en cours de livraison",
+  "from": 16,
+  "to": 13,
+  "count": 159
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "en cours de livraison",
+  "from": 38,
+  "to": 13,
+  "count": 4
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "en cours de livraison",
+  "from": 14,
+  "to": 13,
+  "count": 4
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "en cours de livraison",
+  "from": 11,
+  "to": 13,
+  "count": 1
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "en cours de livraison",
+  "from": 3,
+  "to": 13,
+  "count": 1
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "en cours de livraison",
+  "from": 8,
+  "to": 13,
+  "count": 2
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "en cours de livraison",
+  "from": 9,
+  "to": 13,
+  "count": 1
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "hors zone",
+  "from": 13,
+  "to": 8,
+  "count": 5
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "injoignable",
+  "from": 13,
+  "to": 9,
+  "count": 1
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 14,
+  "to": 4,
+  "count": 18
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 13,
+  "to": 4,
+  "count": 98
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 11,
+  "to": 4,
+  "count": 3
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 38,
+  "to": 4,
+  "count": 4
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 25,
+  "to": 4,
+  "count": 1
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 27,
+  "to": 4,
+  "count": 1
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 6,
+  "to": 4,
+  "count": 1
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "programme",
+  "from": 14,
+  "to": 38,
+  "count": 1
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "programme",
+  "from": 13,
+  "to": 38,
+  "count": 14
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "refuse",
+  "from": 38,
+  "to": 6,
+  "count": 1
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "refuse",
+  "from": 13,
+  "to": 6,
+  "count": 9
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "refuse",
+  "from": 14,
+  "to": 6,
+  "count": 2
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "reporte",
+  "from": 13,
+  "to": 14,
+  "count": 28
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "reporte",
+  "from": 11,
+  "to": 14,
+  "count": 2
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "reporte",
+  "from": 38,
+  "to": 14,
+  "count": 3
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "reporte",
+  "from": 32,
+  "to": 14,
+  "count": 1
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "retour",
+  "from": 6,
+  "to": 5,
+  "count": 5
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "retour",
+  "from": 8,
+  "to": 5,
+  "count": 2
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "retour",
+  "from": 33,
+  "to": 5,
+  "count": 7
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "applied",
+  "state": "retour",
+  "from": 27,
+  "to": 5,
+  "count": 5
+ },
+ {
+  "partner": "boraq",
+  "outcome": "applied",
+  "state": "Ramassé",
+  "from": 14,
+  "to": 3,
+  "count": 3
+ },
+ {
+  "partner": "boraq",
+  "outcome": "applied",
+  "state": "annule",
+  "from": 16,
+  "to": 27,
+  "count": 1
+ },
+ {
+  "partner": "boraq",
+  "outcome": "applied",
+  "state": "annule",
+  "from": 9,
+  "to": 27,
+  "count": 3
+ },
+ {
+  "partner": "boraq",
+  "outcome": "applied",
+  "state": "annule",
+  "from": 14,
+  "to": 27,
+  "count": 1
+ },
+ {
+  "partner": "boraq",
+  "outcome": "applied",
+  "state": "hors zone",
+  "from": 9,
+  "to": 8,
+  "count": 1
+ },
+ {
+  "partner": "boraq",
+  "outcome": "applied",
+  "state": "injoignable",
+  "from": 11,
+  "to": 9,
+  "count": 1
+ },
+ {
+  "partner": "boraq",
+  "outcome": "applied",
+  "state": "injoignable",
+  "from": 14,
+  "to": 9,
+  "count": 6
+ },
+ {
+  "partner": "boraq",
+  "outcome": "applied",
+  "state": "injoignable",
+  "from": 16,
+  "to": 9,
+  "count": 17
+ },
+ {
+  "partner": "boraq",
+  "outcome": "applied",
+  "state": "injoignable",
+  "from": 3,
+  "to": 9,
+  "count": 1
+ },
+ {
+  "partner": "boraq",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 14,
+  "to": 4,
+  "count": 40
+ },
+ {
+  "partner": "boraq",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 16,
+  "to": 4,
+  "count": 60
+ },
+ {
+  "partner": "boraq",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 9,
+  "to": 4,
+  "count": 12
+ },
+ {
+  "partner": "boraq",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 3,
+  "to": 4,
+  "count": 1
+ },
+ {
+  "partner": "boraq",
+  "outcome": "applied",
+  "state": "refuse",
+  "from": 14,
+  "to": 6,
+  "count": 1
+ },
+ {
+  "partner": "boraq",
+  "outcome": "applied",
+  "state": "refuse",
+  "from": 16,
+  "to": 6,
+  "count": 2
+ },
+ {
+  "partner": "boraq",
+  "outcome": "applied",
+  "state": "reporte",
+  "from": 16,
+  "to": 14,
+  "count": 46
+ },
+ {
+  "partner": "boraq",
+  "outcome": "applied",
+  "state": "reporte",
+  "from": 9,
+  "to": 14,
+  "count": 5
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "1er appel pas de reponse",
+  "from": 13,
+  "to": 11,
+  "count": 11
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "2eme appel pas de reponse",
+  "from": 14,
+  "to": 32,
+  "count": 1
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "2eme appel pas de reponse",
+  "from": 13,
+  "to": 32,
+  "count": 4
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "3eme appel pas de reponse",
+  "from": 13,
+  "to": 33,
+  "count": 5
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "annule par le client",
+  "from": 13,
+  "to": 27,
+  "count": 2
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "boite vocale",
+  "from": 13,
+  "to": 25,
+  "count": 1
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "en cours de livraison",
+  "from": 16,
+  "to": 13,
+  "count": 68
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "en cours de livraison",
+  "from": 11,
+  "to": 13,
+  "count": 8
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "en cours de livraison",
+  "from": 14,
+  "to": 13,
+  "count": 11
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "en cours de livraison",
+  "from": 32,
+  "to": 13,
+  "count": 3
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "en cours de livraison",
+  "from": 38,
+  "to": 13,
+  "count": 4
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "en cours de livraison",
+  "from": 10,
+  "to": 13,
+  "count": 1
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 13,
+  "to": 4,
+  "count": 50
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 14,
+  "to": 4,
+  "count": 2
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 38,
+  "to": 4,
+  "count": 1
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 11,
+  "to": 4,
+  "count": 2
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "livre",
+  "from": 32,
+  "to": 4,
+  "count": 1
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "numero errone",
+  "from": 25,
+  "to": 10,
+  "count": 1
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "programme",
+  "from": 13,
+  "to": 38,
+  "count": 3
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "programme",
+  "from": 32,
+  "to": 38,
+  "count": 1
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "programme",
+  "from": 16,
+  "to": 38,
+  "count": 4
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "programme",
+  "from": 14,
+  "to": 38,
+  "count": 1
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "refuse",
+  "from": 13,
+  "to": 6,
+  "count": 5
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "reporte",
+  "from": 13,
+  "to": 14,
+  "count": 12
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "reporte",
+  "from": 38,
+  "to": 14,
+  "count": 1
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "reporte",
+  "from": 6,
+  "to": 14,
+  "count": 1
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "applied",
+  "state": "reporte",
+  "from": 11,
+  "to": 14,
+  "count": 1
+ },
+ {
+  "partner": "IbexAgadir",
+  "outcome": "colis_not_found",
+  "state": "livre",
+  "from": null,
+  "to": null,
+  "count": 1
+ },
+ {
+  "partner": "JmproMarrakech",
+  "outcome": "colis_not_found",
+  "state": "livre",
+  "from": null,
+  "to": null,
+  "count": 2
+ },
+ {
+  "partner": "riyalto",
+  "outcome": "colis_not_found",
+  "state": "livre",
+  "from": null,
+  "to": null,
+  "count": 8498
+ },
+ {
+  "partner": "amadex",
+  "outcome": "invalid_state",
+  "state": "{{parcel_status}}",
+  "from": null,
+  "to": null,
+  "count": 8043
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "Annuler ( suivie-Sonarpin )",
+  "from": null,
+  "to": null,
+  "count": 1
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "Change ville",
+  "from": null,
+  "to": null,
+  "count": 13
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "Conférmi",
+  "from": null,
+  "to": null,
+  "count": 8
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "Demande de retour",
+  "from": null,
+  "to": null,
+  "count": 2
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "Injoignable + msg Wtsp ( suivie-Sonarpin )",
+  "from": null,
+  "to": null,
+  "count": 2
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "Interessé",
+  "from": null,
+  "to": null,
+  "count": 2
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "Mise en distribution",
+  "from": null,
+  "to": null,
+  "count": 2
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "Pas réponse + msg wtsp 1er jrs (suivie-Sonarpin)",
+  "from": null,
+  "to": null,
+  "count": 3
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "Pas réponse + msg wtsp 2em jrs (suivie-Sonarpin)",
+  "from": null,
+  "to": null,
+  "count": 1
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "Pas réponse 1er JRS",
+  "from": null,
+  "to": null,
+  "count": 2
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "Pas réponse 2em JRS + msg whatsapp",
+  "from": null,
+  "to": null,
+  "count": 2
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "Pas réponse 3em JRS + msg whatsapp",
+  "from": null,
+  "to": null,
+  "count": 3
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "Retour vers agence oujda",
+  "from": null,
+  "to": null,
+  "count": 2
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "Retour vers agence société",
+  "from": null,
+  "to": null,
+  "count": 2
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "Reçu par livreur",
+  "from": null,
+  "to": null,
+  "count": 9
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "demande changement de prix",
+  "from": null,
+  "to": null,
+  "count": 1
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "en cours",
+  "from": null,
+  "to": null,
+  "count": 2
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "etat-volontairement-invalide",
+  "from": null,
+  "to": null,
+  "count": 1
+ },
+ {
+  "partner": "boraq",
+  "outcome": "invalid_state",
+  "state": "interssé",
+  "from": null,
+  "to": null,
+  "count": 6
+ },
+ {
+  "partner": "metalivraison",
+  "outcome": "invalid_state",
+  "state": "CLIENT_INTERESSE",
+  "from": null,
+  "to": null,
+  "count": 2
+ }
+]

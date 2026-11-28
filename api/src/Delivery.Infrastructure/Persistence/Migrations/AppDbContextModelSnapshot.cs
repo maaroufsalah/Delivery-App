@@ -4480,6 +4480,178 @@ namespace Delivery.Infrastructure.Persistence.Migrations
                     b.ToTable("parcel_transitions", (string)null);
                 });
 
+            modelBuilder.Entity("Delivery.Domain.Entities.Partner", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamptz(3)")
+                        .HasColumnName("createdAt")
+                        .HasAnnotation("Delivery:DefaultNow", true);
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("isActive");
+
+                    b.Property<DateTime?>("LastCallAt")
+                        .HasColumnType("timestamptz(3)")
+                        .HasColumnName("lastCallAt");
+
+                    b.PrimitiveCollection<List<string>>("LegacySlugs")
+                        .IsRequired()
+                        .HasColumnType("text[]")
+                        .HasColumnName("legacySlugs");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("PreviousTokenHash")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("previousTokenHash");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("slug");
+
+                    b.Property<string>("TokenHash")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("tokenHash");
+
+                    b.Property<string>("TokenPrefix")
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)")
+                        .HasColumnName("tokenPrefix");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamptz(3)")
+                        .HasColumnName("updatedAt")
+                        .HasAnnotation("Delivery:UpdatedAt", true);
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("userId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Slug")
+                        .IsUnique();
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("partners", (string)null);
+                });
+
+            modelBuilder.Entity("Delivery.Domain.Entities.PartnerCall", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("text")
+                        .HasColumnName("id");
+
+                    b.Property<bool>("Accepted")
+                        .HasColumnType("boolean")
+                        .HasColumnName("accepted");
+
+                    b.Property<DateTime>("At")
+                        .HasColumnType("timestamptz(3)")
+                        .HasColumnName("at")
+                        .HasAnnotation("Delivery:DefaultNow", true);
+
+                    b.Property<string>("Comment")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("comment");
+
+                    b.Property<int>("DurationMs")
+                        .HasColumnType("integer")
+                        .HasColumnName("durationMs");
+
+                    b.Property<int?>("FromStatusId")
+                        .HasColumnType("integer")
+                        .HasColumnName("fromStatusId");
+
+                    b.Property<int>("HttpStatus")
+                        .HasColumnType("integer")
+                        .HasColumnName("httpStatus");
+
+                    b.Property<string>("Ip")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("ip");
+
+                    b.Property<int?>("LegacyStatusId")
+                        .HasColumnType("integer")
+                        .HasColumnName("legacyStatusId");
+
+                    b.Property<string>("Normalized")
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("normalized");
+
+                    b.Property<string>("Outcome")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasColumnName("outcome");
+
+                    b.Property<string>("ParcelCode")
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("parcelCode");
+
+                    b.Property<string>("ParcelId")
+                        .HasColumnType("text")
+                        .HasColumnName("parcelId");
+
+                    b.Property<string>("PartnerId")
+                        .HasColumnType("text")
+                        .HasColumnName("partnerId");
+
+                    b.Property<string>("Reason")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("reason");
+
+                    b.Property<string>("Route")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("route");
+
+                    b.Property<string>("State")
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("state");
+
+                    b.Property<int?>("ToStatusId")
+                        .HasColumnType("integer")
+                        .HasColumnName("toStatusId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("At");
+
+                    b.HasIndex("ParcelCode");
+
+                    b.HasIndex("Ip", "At");
+
+                    b.HasIndex("PartnerId", "At");
+
+                    b.ToTable("partner_calls", (string)null);
+                });
+
             modelBuilder.Entity("Delivery.Domain.Entities.PasswordResetRequest", b =>
                 {
                     b.Property<string>("Id")
@@ -8067,6 +8239,27 @@ namespace Delivery.Infrastructure.Persistence.Migrations
                     b.Navigation("FromStatus");
 
                     b.Navigation("ToStatus");
+                });
+
+            modelBuilder.Entity("Delivery.Domain.Entities.Partner", b =>
+                {
+                    b.HasOne("Delivery.Domain.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Delivery.Domain.Entities.PartnerCall", b =>
+                {
+                    b.HasOne("Delivery.Domain.Entities.Partner", "Partner")
+                        .WithMany()
+                        .HasForeignKey("PartnerId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Partner");
                 });
 
             modelBuilder.Entity("Delivery.Domain.Entities.PasswordResetRequest", b =>

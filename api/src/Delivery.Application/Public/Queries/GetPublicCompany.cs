@@ -1,5 +1,6 @@
 using Delivery.Application.Common.Interfaces;
 using Delivery.Application.Common.Models;
+using Delivery.Application.Features;
 using Delivery.Application.Settings;
 using Delivery.Application.Settings.Dtos;
 using Delivery.Domain.Common;
@@ -30,7 +31,8 @@ internal sealed class GetPublicCompanyHandler(IAppDbContext db, IConfiguration c
         {
             ProLegalName = null,
             ProTaxId = null,
-            Extra = new Dictionary<string, object?> { ["environmentLabel"] = label },
+            // `features` : les interrupteurs lus au démarrage par le web et le mobile (sans nouvel APK).
+            Extra = new Dictionary<string, object?> { ["environmentLabel"] = label, ["features"] = await FeatureState.MapAsync(db, cancellationToken) },
         };
     }
 }

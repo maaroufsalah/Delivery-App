@@ -11,9 +11,10 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
 // Reprise de Wimo Laravel vers Wimo .NET, relançable sans doublon (`legacy_mappings`) :
-//   LegacyImport <dossier-csv> --dry-run|--apply [--batch 500] [--report rapport.md] [--migrate]
+//   LegacyImport <dossier-csv> --dry-run|--apply [--batch 500] [--report rapport.md] [--migrate] [--only partners]
 // <dossier-csv> : sortie de `scripts/laravel-dump-to-csv.py` (une table par fichier). Base : `ConnectionStrings__Default`.
 // --dry-run : tout dans une transaction annulée, compte rendu réel. --apply : une transaction par lot, reprise après coupure.
+// --only partners : seulement les partenaires de l'API (jetons, Sonarpin) depuis users.csv, sans toucher au reste.
 // Le schéma doit être à jour (migrations appliquées au démarrage de l'API) ; `--migrate` les applique d'abord (base d'essai).
 
 var folder = args.FirstOrDefault(a => !a.StartsWith("--", StringComparison.Ordinal));
@@ -35,11 +36,21 @@ builder.Services.AddSingleton<ICurrentUser, ImportCaller>();
 using var host = builder.Build();
 using var scope = host.Services.CreateScope();
 if (args.Contains("--migrate")) await scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.MigrateAsync();
+var partners = scope.ServiceProvider.GetRequiredService<LaravelPartnerImporter>();
+if (Option("--only") == "partners")
+{
+    var lines = await partners.ImportAsync(folder, apply);
+    var rendered = LaravelPartnerImporter.Render(lines, apply);
+    if (Option("--report") is { } partnerFile) await File.WriteAllTextAsync(partnerFile, rendered);
+    else Console.WriteLine(rendered);
+    Console.Error.WriteLine($"{(apply ? "Appliqué" : "À blanc")} : {lines.Count} partenaire(s), {lines.Count(l => l.Active)} actif(s).");
+    return 0;
+}
 var importer = scope.ServiceProvider.GetRequiredService<LaravelImporter>();
 var report = await importer.ImportAsync(folder, new LaravelImporter.ImportOptions(apply, batch));
 // Le seed après l'import (statuts, permissions, réglages manquants) : il ne pose rien de ce que l'import a créé.
 if (apply) await scope.ServiceProvider.GetRequiredService<DatabaseSeeder>().SeedAsync();
-var text = LaravelImportReport.Render(report, DateTime.UtcNow);
+var text = LaravelImportReport.Render(report, DateTime.UtcNow) + Environment.NewLine + LaravelPartnerImporter.Render(await partners.ImportAsync(folder, apply), apply);
 if (Option("--report") is { } file) await File.WriteAllTextAsync(file, text);
 else Console.WriteLine(text);
 Console.Error.WriteLine($"{(apply ? "Appliqué" : "À blanc")} : {report.Tables.Sum(t => t.Imported)} créé(s), {report.Tables.Sum(t => t.Updated)} mis à jour, "

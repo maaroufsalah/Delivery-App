@@ -112,6 +112,10 @@ public interface IAppDbContext
     DbSet<ProviderToken> ProviderTokens { get; }
     DbSet<ProviderCall> ProviderCalls { get; }
 
+    DbSet<Partner> Partners { get; }
+
+    DbSet<PartnerCall> PartnerCalls { get; }
+
     DatabaseFacade Database { get; }
 
     Microsoft.EntityFrameworkCore.ChangeTracking.ChangeTracker ChangeTracker { get; }

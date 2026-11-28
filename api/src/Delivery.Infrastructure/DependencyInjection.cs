@@ -28,6 +28,7 @@ public static class DependencyInjection
         services.AddScoped<DatabaseSeeder>();
         services.AddScoped<ReferentialImporter>();
         services.AddScoped<LaravelImporter>();
+        services.AddScoped<LaravelPartnerImporter>();
         services.AddDbContext<AppDbContext>((provider, options) =>
         {
             // Lue à la résolution, pas à l'enregistrement : la configuration finale fait foi.

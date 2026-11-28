@@ -92,6 +92,7 @@ public static class ApiSetup
         });
         app.UseMiddleware<ErrorHandlingMiddleware>();
         app.UseCors();
+        app.UseMiddleware<FeatureGateMiddleware>();
         app.MapControllers();
         return app;
     }
