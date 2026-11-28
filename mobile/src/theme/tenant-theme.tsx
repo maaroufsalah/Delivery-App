@@ -11,7 +11,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { AppState, useColorScheme as useSystemScheme, View } from 'react-native';
+import { AppState, Platform, useColorScheme as useSystemScheme, View } from 'react-native';
 import { Poppins_400Regular } from '@expo-google-fonts/poppins/400Regular';
 import { Poppins_500Medium } from '@expo-google-fonts/poppins/500Medium';
 import { Poppins_600SemiBold } from '@expo-google-fonts/poppins/600SemiBold';
@@ -258,6 +258,8 @@ export function TenantThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    // La version web (captures de la CI) n'a pas `darkMode: 'class'` : NativeWind y refuse un mode imposé.
+    if (Platform.OS === 'web') return;
     setColorScheme(preference);
   }, [preference, setColorScheme]);
 
