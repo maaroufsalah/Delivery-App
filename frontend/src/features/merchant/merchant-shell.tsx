@@ -28,6 +28,9 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Link, usePathname } from '@/i18n/navigation';
 import { logoutAction } from '@/lib/actions/auth';
+import { isPathEnabled } from '@delivery/shared';
+import { FeatureRouteGuard } from '@/components/features/feature-route-guard';
+import { useFeatures } from '@/lib/features';
 import { cn } from '@/lib/utils';
 import { CompanyLogo } from '@/components/layout/company-logo';
 
@@ -164,7 +167,10 @@ export function MerchantShell({ user, children }: { user: MerchantNavUser; child
   const pathname = usePathname();
   const [menu, setMenu] = useState(false);
 
-  const permitted = NAV.filter((entry) => !entry.needs || user.permissions.includes(entry.needs));
+  const features = useFeatures();
+  const permitted = NAV.filter(
+    (entry) => (!entry.needs || user.permissions.includes(entry.needs)) && isPathEnabled(features, entry.href),
+  );
   // Lot V, V4 (D-234) : un client normal est réglé par facture, pas par bon de versement.
   const allowed = permitted.filter(
     (entry) => !(entry.key === 'payouts' && user.billingType === 'normal'),
@@ -184,6 +190,7 @@ export function MerchantShell({ user, children }: { user: MerchantNavUser; child
   return (
     // `data-space` : voir `courier-shell.tsx` — la marque que lit la recette.
     <div data-space="merchant" className="bg-muted/30 flex min-h-dvh">
+      <FeatureRouteGuard home="/dashboard" />
       {/* Plus étroite sous 1700 px (chantier « Affichage », point 5). */}
       <aside className="bg-background dense:w-56 hidden w-64 shrink-0 flex-col border-e lg:flex">
         <div className="flex h-16 items-center gap-3 border-b px-5">

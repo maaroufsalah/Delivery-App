@@ -48,6 +48,7 @@ import {
 } from '@/lib/actions/finance';
 import { downloadBase64 } from '@/lib/download';
 import { isoWeekday, localToday, previousMonth, shiftDay } from '@/lib/local-day';
+import { Feature } from '@/components/features/feature';
 
 const STATUS_TONE: Record<CourierStatementListItem['status'], string> = {
   draft: 'var(--chart-3)',
@@ -253,9 +254,11 @@ export function CourierStatementsPanel({
                   <span className="block text-sm font-medium tabular-nums">
                     {money(statement.totalDue)}
                   </span>
-                  <span className="text-muted-foreground block text-xs">
-                    {t(`payModel.${statement.payModel}`)}
-                  </span>
+                  <Feature name="courierSalary">
+                    <span className="text-muted-foreground block text-xs">
+                      {t(`payModel.${statement.payModel}`)}
+                    </span>
+                  </Feature>
                 </span>
 
                 <span className="flex shrink-0 flex-wrap gap-1">

@@ -38,7 +38,7 @@ import {
   Wallet,
   Warehouse,
 } from 'lucide-react';
-import type { PermissionKey } from '@delivery/shared';
+import { type FeatureFlags, isPathEnabled, type PermissionKey } from '@delivery/shared';
 import type fr from '../../messages/fr.json';
 
 /**
@@ -452,6 +452,8 @@ export function visibleSections(
   granted: readonly string[],
   /** Espace VENDEUR : quelques entrées s'y nomment autrement (point 6). */
   merchant = false,
+  /** Fonctionnalités de la société : une entrée d'une fonctionnalité cachée disparaît. */
+  features?: FeatureFlags,
 ): NavSection[] {
   const allowed = new Set(granted);
 
@@ -459,6 +461,7 @@ export function visibleSections(
     ...section,
     items: section.items
       .filter((item) => !item.permission || allowed.has(item.permission))
+      .filter((item) => isPathEnabled(features, item.href))
       .map((item) => {
         const relabelled = merchant ? MERCHANT_LABELS[item.key] : undefined;
         return relabelled ? { ...item, key: relabelled } : item;
@@ -466,7 +469,12 @@ export function visibleSections(
   })).filter((section) => section.items.length > 0);
 }
 
-export function isVisible(item: NavItem, granted: readonly string[]): boolean {
+export function isVisible(
+  item: NavItem,
+  granted: readonly string[],
+  features?: FeatureFlags,
+): boolean {
+  if (!isPathEnabled(features, item.href)) return false;
   if (item.permissions && !item.permissions.every((key) => granted.includes(key))) return false;
   return !item.permission || granted.includes(item.permission);
 }

@@ -4,6 +4,7 @@ import type { Agency, City, CourierListItem, Paginated } from '@delivery/shared'
 import { BadgeCheck, Eye, Pencil, Plus, Power, Trash2, UserX } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState, useTransition } from 'react';
+import { useFeature } from '@/lib/features';
 import { toast } from 'sonner';
 import { CellBadge, CellMuted, CellStack, RowActions } from '@/components/data-table/cells';
 import { DataTable } from '@/components/data-table/data-table';
@@ -134,6 +135,7 @@ export function CouriersScreen({
     [agencies, cities, param, setFilter, t, tCommon],
   );
 
+  const salaryModes = useFeature('courierSalary');
   const columns: DataTableColumns<CourierListItem> = useMemo(
     () =>
       helper.columns([
@@ -175,11 +177,16 @@ export function CouriersScreen({
           cell: (info) => <CellMuted>{tVehicle(info.row.original.vehicleType)}</CellMuted>,
         }),
 
-        helper.accessor('payModel', {
-          header: t('columns.pay'),
-          meta: { hideBelow: 'md' },
-          cell: (info) => <CellMuted>{tModel(info.row.original.payModel)}</CellMuted>,
-        }),
+        // Modes salaire cachés (Paramètres > Fonctionnalités) : tous les livreurs sont à la commission, la colonne ne dit rien.
+        ...(salaryModes
+          ? [
+              helper.accessor('payModel', {
+                header: t('columns.pay'),
+                meta: { hideBelow: 'md' },
+                cell: (info) => <CellMuted>{tModel(info.row.original.payModel)}</CellMuted>,
+              }),
+            ]
+          : []),
 
         helper.accessor('isActive', {
           header: t('columns.state'),
@@ -241,7 +248,7 @@ export function CouriersScreen({
         }),
       ]),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [router, t, tCommon, tModel, tVehicle],
+    [router, t, tCommon, tModel, tVehicle, salaryModes],
   );
 
   return (

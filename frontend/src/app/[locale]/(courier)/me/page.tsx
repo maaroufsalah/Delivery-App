@@ -27,6 +27,7 @@ import { getAnnouncementFeed } from '@/lib/api/announcements';
 import { ProgressRing } from '@/features/courier/progress-ring';
 import { getCourierMe, getCourierPerformance, getCourierRoutes } from '@/lib/api/courier';
 import { getCourierPettyCash } from '@/lib/api/petty-cash';
+import { Feature } from '@/components/features/feature';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('courier.nav');
@@ -201,14 +202,16 @@ export default async function CourierHomePage() {
           <QuickTile href="/me/circuits" icon={Route} label={tNav('circuits')} />
           <QuickTile href="/me/parcels" icon={PackageSearch} label={tNav('parcels')} />
           <QuickTile href="/me/billing" icon={Banknote} label={tNav('billing')} />
-          {pettyCash ? (
-            <QuickTile
-              href="/me/petty-cash"
-              icon={Coins}
-              label={tNav('pettyCash')}
-              badge={pettyCash.drafts}
-            />
-          ) : null}
+          <Feature name="pettyCash">
+            {pettyCash ? (
+              <QuickTile
+                href="/me/petty-cash"
+                icon={Coins}
+                label={tNav('pettyCash')}
+                badge={pettyCash.drafts}
+              />
+            ) : null}
+          </Feature>
         </div>
       </section>
 

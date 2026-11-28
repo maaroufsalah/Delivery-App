@@ -37,6 +37,7 @@ import { OrderForm } from '@/features/warehouse/order-form';
 import { useWarehouseError } from '@/features/warehouse/use-warehouse-error';
 import { useRouter } from '@/i18n/navigation';
 import { deleteOrderAction, importOrdersAction } from '@/lib/actions/warehouse';
+import { Feature } from '@/components/features/feature';
 
 const helper = createDataTableColumnHelper<OrderListItem>();
 
@@ -238,15 +239,17 @@ export function OrdersScreen({
               reset();
             }}
           >
-            <Button
-              size="sm"
-              variant="outline"
-              className="gap-1.5"
-              onClick={() => setImporting(true)}
-            >
-              <Upload className="size-4" />
-              <span className="hidden sm:inline">{t('import')}</span>
-            </Button>
+            <Feature name="excelImports">
+              <Button
+                size="sm"
+                variant="outline"
+                className="gap-1.5"
+                onClick={() => setImporting(true)}
+              >
+                <Upload className="size-4" />
+                <span className="hidden sm:inline">{t('import')}</span>
+              </Button>
+            </Feature>
             <Button size="sm" className="gap-1.5" onClick={() => setCreating(true)}>
               <Plus className="size-4" />
               <span className="hidden sm:inline">{t('new')}</span>

@@ -56,6 +56,7 @@ import {
 import { ParcelTraceCard } from '@/features/parcels/parcel-trace-card';
 import { ParcelTransferButton } from '@/features/routes/parcel-transfer-dialog';
 import { Link } from '@/i18n/navigation';
+import { Feature } from '@/components/features/feature';
 
 /**
  * Détail d'un colis.
@@ -238,89 +239,91 @@ export function ParcelDetailView({
           </div>
 
           {readOnly ? null : (
-          <div className="flex flex-wrap items-center gap-2">
-            {canChangeStatus ? (
-              <StatusActionButtons
-                code={parcel.code}
-                currentStatusId={parcel.statusId}
-                couriers={statusCouriers}
-                parcelId={parcel.id}
-                canCorrectStatus={canCorrectStatus}
-              />
-            ) : null}
-            {/*
+            <div className="flex flex-wrap items-center gap-2">
+              {canChangeStatus ? (
+                <StatusActionButtons
+                  code={parcel.code}
+                  currentStatusId={parcel.statusId}
+                  couriers={statusCouriers}
+                  parcelId={parcel.id}
+                  canCorrectStatus={canCorrectStatus}
+                />
+              ) : null}
+              {/*
               « STATUT LIBRE POUR L'ADMIN » (D-245) : à côté de la machine à
               états du bureau, qui ne change pas. Le bouton se retire de
               lui-même quand le statut n'est pas un statut de terrain.
             */}
-            {canAdminFieldStatus ? (
-              <AdminFieldStatusButton code={parcel.code} statusId={parcel.statusId} />
-            ) : null}
-            {canCancelDelivery && parcel.statusId === DELIVERED ? (
-              <CancelDeliveryDialog code={parcel.code} />
-            ) : null}
-            {/* « CORRIGER LE STATUT » (D-250) : vers n'importe quel statut, rattachements alignés. */}
-            {canCorrectStatus ? (
-              <StatusCorrectionButton code={parcel.code} statusId={parcel.statusId} />
-            ) : null}
-            {/*
+              {canAdminFieldStatus ? (
+                <AdminFieldStatusButton code={parcel.code} statusId={parcel.statusId} />
+              ) : null}
+              {canCancelDelivery && parcel.statusId === DELIVERED ? (
+                <CancelDeliveryDialog code={parcel.code} />
+              ) : null}
+              {/* « CORRIGER LE STATUT » (D-250) : vers n'importe quel statut, rattachements alignés. */}
+              {canCorrectStatus ? (
+                <StatusCorrectionButton code={parcel.code} statusId={parcel.statusId} />
+              ) : null}
+              {/*
               D-256 : l'administrateur change le client (tant que l'argent n'a
               pas bougé, le serveur décide) et supprime un colis pas encore pris
               en charge, comme le vendeur.
             */}
-            {adminClients && parcel.kind === 'parcel' ? (
-              <ChangeClientButton
-                code={parcel.code}
-                clientId={parcel.clientId}
-                clients={adminClients}
-              />
-            ) : null}
-            {/*
+              {adminClients && parcel.kind === 'parcel' ? (
+                <ChangeClientButton
+                  code={parcel.code}
+                  clientId={parcel.clientId}
+                  clients={adminClients}
+                />
+              ) : null}
+              {/*
               21/11/2026 : un colis d'échange (ECH-) se supprime aussi ; le
               serveur emporte son RET- et annule le dossier, ou refuse en le
               nommant.
             */}
-            {adminClients &&
-            (parcel.kind === 'parcel' || parcel.kind === 'exchange') &&
-            isEditableBySeller(parcel.statusId) ? (
-              <AdminDeleteParcelButton code={parcel.code} />
-            ) : null}
-            {/*
+              {adminClients &&
+              (parcel.kind === 'parcel' || parcel.kind === 'exchange') &&
+              isEditableBySeller(parcel.statusId) ? (
+                <AdminDeleteParcelButton code={parcel.code} />
+              ) : null}
+              {/*
               « ÉCHANGER » — point 2, SUR UN COLIS LIVRÉ UNIQUEMENT.
               Admin et vendeur : c'est une demande du vendeur, pas une décision
               d'agence. L'API rend 422 sur tout autre statut.
             */}
-            {parcel.statusId === DELIVERED ? (
-              <ParcelExchangeDialog
-                parcel={parcel}
-                agencies={agencies}
-                cities={cities}
-                returnFee={returnFee}
-              />
-            ) : null}
-            {/*
+              {parcel.statusId === DELIVERED ? (
+                <Feature name="exchanges">
+                  <ParcelExchangeDialog
+                    parcel={parcel}
+                    agencies={agencies}
+                    cities={cities}
+                    returnFee={returnFee}
+                  />
+                </Feature>
+              ) : null}
+              {/*
               MODIFIER / SUPPRIMER — recette 3, point 3. Le vendeur, sur SON
               colis, tant qu'il n'est pas ramassé ; l'API rend 422 après.
             */}
-            {!internalView && isEditableBySeller(parcel.statusId) && parcel.kind === 'parcel' ? (
-              <SellerParcelActions parcel={parcel} cities={cities} isPro={sellerIsPro} />
-            ) : null}
-            <PrintButton
-              kind="label"
-              subject={parcel.code}
-              label={t('label')}
-              onPrint={(format) => parcelLabelAction(parcel.code, format)}
-            />
-            {/* Réclamer DEPUIS le colis : le formulaire s'ouvre avec le code
+              {!internalView && isEditableBySeller(parcel.statusId) && parcel.kind === 'parcel' ? (
+                <SellerParcelActions parcel={parcel} cities={cities} isPro={sellerIsPro} />
+              ) : null}
+              <PrintButton
+                kind="label"
+                subject={parcel.code}
+                label={t('label')}
+                onPrint={(format) => parcelLabelAction(parcel.code, format)}
+              />
+              {/* Réclamer DEPUIS le colis : le formulaire s'ouvre avec le code
                 déjà posé. Recopier quinze caractères à la main est le genre de
                 friction qui fait qu'on ne réclame pas (C7 bloc 2). */}
-            <Button asChild variant="outline" size="sm" className="gap-1.5">
-              <Link href={`/claims/new?parcel=${encodeURIComponent(parcel.code)}`}>
-                <MessageSquareWarning className="size-4" aria-hidden />
-                <span className="hidden sm:inline">{t('openClaim')}</span>
-              </Link>
-            </Button>
-          </div>
+              <Button asChild variant="outline" size="sm" className="gap-1.5">
+                <Link href={`/claims/new?parcel=${encodeURIComponent(parcel.code)}`}>
+                  <MessageSquareWarning className="size-4" aria-hidden />
+                  <span className="hidden sm:inline">{t('openClaim')}</span>
+                </Link>
+              </Button>
+            </div>
           )}
         </div>
         {/* D-257 : la fiche d'un colis supprimé, en lecture seule. */}
@@ -419,7 +422,10 @@ export function ParcelDetailView({
                   {parcel.collected ? t('cod.collected') : t('cod.toCollect')}
                 </span>
                 <span className="text-xl font-semibold tabular-nums">
-                  {format.number((parcel.collected?.amount ?? parcel.codToCollect) / 100, 'currency')}
+                  {format.number(
+                    (parcel.collected?.amount ?? parcel.codToCollect) / 100,
+                    'currency',
+                  )}
                 </span>
               </div>
 
@@ -494,7 +500,9 @@ export function ParcelDetailView({
             disparaît quand il n'y a rien : une carte vide sur toutes les fiches
             aurait dilué celles qui portent un dossier.
           */}
-          <ParcelExchangesCard exchanges={parcel.exchanges} />
+          <Feature name="exchanges">
+            <ParcelExchangesCard exchanges={parcel.exchanges} />
+          </Feature>
 
           <Card>
             <CardHeader>

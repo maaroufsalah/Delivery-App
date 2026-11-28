@@ -37,7 +37,7 @@ import {
   type TileKey,
   tilePastille,
 } from '@/theme/courier-palette';
-import { useTenantTheme } from '@/theme/tenant-theme';
+import { useFeature, useTenantTheme } from '@/theme/tenant-theme';
 import { NewsSheet } from '@/components/news-sheet';
 import { Skeleton } from '@/ui';
 
@@ -98,6 +98,8 @@ export default function CourierHome() {
     : null;
   // Sans la clé `pettycash.courier` l'API répond 403 : la tuile disparaît.
   const pettyCashClosed = pettyCash.error instanceof ApiError && pettyCash.error.status === 403;
+  // Petite caisse cachée (Paramètres > Fonctionnalités) : la tuile disparaît comme sans la permission.
+  const pettyCashOn = useFeature('pettyCash');
 
   const [newsOpen, setNewsOpen] = useState(false);
 
@@ -181,7 +183,7 @@ export default function CourierHome() {
       hint: t('home.tile.remittancesHint'),
       href: '/(courier)/remittances',
     },
-    ...(pettyCashClosed
+    ...(pettyCashClosed || !pettyCashOn
       ? []
       : [
           {

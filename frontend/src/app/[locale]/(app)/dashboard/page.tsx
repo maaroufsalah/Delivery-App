@@ -50,12 +50,10 @@ import {
   effectivePeriod,
   periodSubtitle,
 } from '@/lib/dashboard-period';
-import {
-  readDashboardFilterPreference,
-  readPeriodPreference,
-} from '@/lib/dashboard-period.server';
+import { readDashboardFilterPreference, readPeriodPreference } from '@/lib/dashboard-period.server';
 import { firstParam as first, type SearchParams } from '@/lib/list-query';
 import { MerchantDashboard } from '@/features/merchant/merchant-dashboard';
+import { Feature } from '@/components/features/feature';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('nav');
@@ -279,7 +277,9 @@ export default async function DashboardPage({
       />
 
       <div className="flex flex-col gap-6">
-        <NewsBanner items={news} />
+        <Feature name="announcements">
+          <NewsBanner items={news} />
+        </Feature>
 
         <DashboardFilters
           agencies={agencies}
@@ -303,7 +303,9 @@ export default async function DashboardPage({
         {finance ? (
           <WidgetBoundary title={tWidget('finance')} fallback={<KpiGridSkeleton count={6} />}>
             <Await promise={finance}>
-              {(data) => <FinanceKpis finance={data} previousHint={previousHint} links={financeLinks} />}
+              {(data) => (
+                <FinanceKpis finance={data} previousHint={previousHint} links={financeLinks} />
+              )}
             </Await>
           </WidgetBoundary>
         ) : null}

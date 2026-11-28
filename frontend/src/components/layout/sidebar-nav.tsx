@@ -19,6 +19,7 @@ import {
   sectionOfPath,
   writePreference,
 } from '@/lib/sidebar-preferences';
+import { useFeatures } from '@/lib/features';
 import { cn } from '@/lib/utils';
 
 function isActive(pathname: string, href: string) {
@@ -214,7 +215,8 @@ export function SidebarNav({
 }) {
   const tNav = useTranslations('nav');
   const pathname = usePathname();
-  const sections = visibleSections(granted, merchant);
+  const features = useFeatures();
+  const sections = visibleSections(granted, merchant, features);
 
   /*
    * Calculé PENDANT le premier rendu, pas dans un effet : l'initialiseur de

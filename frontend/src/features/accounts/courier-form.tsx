@@ -40,6 +40,7 @@ import { CitySelect } from '@/components/city-select';
 import { SearchableSelect } from '@/components/searchable-select';
 import { FormSheet } from '@/features/referential/form-sheet';
 import { saveCourierAction } from '@/lib/actions/accounts';
+import { Feature } from '@/components/features/feature';
 
 /**
  * Fiche livreur — DOMAIN.md §1.6.
@@ -282,30 +283,32 @@ export function CourierForm({
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <FormField
-              control={form.control}
-              name="payModel"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t('fields.payModel')}</FormLabel>
-                  <Select value={field.value} onValueChange={field.onChange}>
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {PAY_MODELS.map((model) => (
-                        <SelectItem key={model} value={model}>
-                          {tModel(model)}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            <Feature name="courierSalary">
+              <FormField
+                control={form.control}
+                name="payModel"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('fields.payModel')}</FormLabel>
+                    <Select value={field.value} onValueChange={field.onChange}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {PAY_MODELS.map((model) => (
+                          <SelectItem key={model} value={model}>
+                            {tModel(model)}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </Feature>
 
             <FormField
               control={form.control}
@@ -363,32 +366,34 @@ export function CourierForm({
               le demander à un livreur payé à la seule commission n'aurait pas
               de sens. Le mode de RÈGLEMENT, lui, est demandé dans tous les cas :
               c'est l'autre axe, et il vaut aussi pour un salarié (D-058). */}
-          {payModel === 'salary' || payModel === 'hybrid' ? (
-            <FormField
-              control={form.control}
-              name="fixedSalary"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t('fields.fixedSalary')}</FormLabel>
-                  <FormControl>
-                    <Input
-                      type="number"
-                      min={0}
-                      step="0.01"
-                      value={field.value ?? ''}
-                      onChange={(event) =>
-                        field.onChange(
-                          event.target.value === '' ? null : event.target.valueAsNumber,
-                        )
-                      }
-                    />
-                  </FormControl>
-                  <FormDescription>{t('fields.fixedSalaryHint')}</FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          ) : null}
+          <Feature name="courierSalary">
+            {payModel === 'salary' || payModel === 'hybrid' ? (
+              <FormField
+                control={form.control}
+                name="fixedSalary"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('fields.fixedSalary')}</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        min={0}
+                        step="0.01"
+                        value={field.value ?? ''}
+                        onChange={(event) =>
+                          field.onChange(
+                            event.target.value === '' ? null : event.target.valueAsNumber,
+                          )
+                        }
+                      />
+                    </FormControl>
+                    <FormDescription>{t('fields.fixedSalaryHint')}</FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            ) : null}
+          </Feature>
 
           <FormField
             control={form.control}

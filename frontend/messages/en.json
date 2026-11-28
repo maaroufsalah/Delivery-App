@@ -1246,7 +1246,9 @@
       "finance": "Finance",
       "claims": "Claims",
       "journal": "Journal",
-      "providers": "Providers"
+      "providers": "Providers",
+      "features": "Features",
+      "partners": "Partner API"
     },
     "appearance": {
       "title": "Appearance",
@@ -1938,6 +1940,152 @@
       "alertResolve": "Handled",
       "alertResolved": "Alert marked as handled.",
       "alertTag": "alert"
+    },
+    "features": {
+      "title": "Features",
+      "subtitle": "Show or hide each module for every account, web and mobile. Disabling never deletes or changes data.",
+      "moneyRule": "A switch only changes display and input: fees, COD, commissions, cash remittances, invoices, payments and transfer orders are computed exactly the same, existing data included.",
+      "save": "Save",
+      "saved": "Features saved.",
+      "error": "Saving failed.",
+      "profiles": {
+        "title": "Profile",
+        "current": "Current profile: {profile}",
+        "complete": "Complete",
+        "wimo": "Wimo essentials",
+        "custom": "Custom"
+      },
+      "groups": {
+        "clients": "Clients",
+        "operations": "Operations",
+        "returns": "Returns",
+        "couriers": "Couriers",
+        "finance": "Finance",
+        "warehouse": "Warehouse",
+        "engagement": "Engagement",
+        "integrations": "Integrations"
+      },
+      "items": {
+        "proClients": {
+          "label": "Pro clients and Pro invoices",
+          "hint": "Pro client switch, badge, Pro invoices and Pro identity."
+        },
+        "codPayouts": {
+          "label": "COD payouts (BV)",
+          "hint": "COD payouts to professional sellers."
+        },
+        "vat": {
+          "label": "VAT",
+          "hint": "VAT rates in Finance, Pro VAT and excl. VAT / VAT invoice columns."
+        },
+        "bl": {
+          "label": "Delivery slips (BL)",
+          "hint": "BL requested at creation, courier collection, BRB slips."
+        },
+        "cartons": {
+          "label": "Cartons",
+          "hint": "Multi-carton parcels and carton counts."
+        },
+        "exchanges": {
+          "label": "Exchanges",
+          "hint": "ECH- exchange parcels and their button on the parcel page."
+        },
+        "excelImports": {
+          "label": "Excel imports",
+          "hint": "Parcel, product, order and price imports."
+        },
+        "returnHandovers": {
+          "label": "Courier return slips (RL)",
+          "hint": "Returns handed over by couriers to the agency."
+        },
+        "returnSlips": {
+          "label": "Client return slips (BRT)",
+          "hint": "Returns given back to sellers."
+        },
+        "courierSalary": {
+          "label": "Courier salary modes",
+          "hint": "Salary and hybrid; hidden, only commission is shown."
+        },
+        "courierStock": {
+          "label": "Courier stock",
+          "hint": "Parcels in hand per courier and exports."
+        },
+        "pettyCash": {
+          "label": "Petty cash",
+          "hint": "Movements, days, courier expenses."
+        },
+        "cheques": {
+          "label": "Cheques",
+          "hint": "Cheques screen, cheque entry on delivery, remittance slips."
+        },
+        "transferOrders": {
+          "label": "Transfer orders",
+          "hint": "Transfer order creation and list."
+        },
+        "warehouse": {
+          "label": "Warehouse",
+          "hint": "Products, stock, storage, orders."
+        },
+        "claims": {
+          "label": "Claims",
+          "hint": "Seller and courier claims."
+        },
+        "announcements": {
+          "label": "News",
+          "hint": "Announcements to sellers and couriers."
+        },
+        "providers": {
+          "label": "Providers (tokens)",
+          "hint": "Tokens of providers pushing statuses (not the partner API)."
+        }
+      }
+    },
+    "partners": {
+      "title": "Partner API",
+      "subtitle": "Partners sending their parcel states (same API as Wimo Laravel, same tokens).",
+      "list": {
+        "title": "Partners",
+        "subtitle": "Identified by their token only (never shown: prefix only).",
+        "name": "Partner",
+        "routes": "Accepted routes",
+        "token": "Token",
+        "lastCall": "Last call",
+        "calls": "Calls (7 d)",
+        "refused": "Refused (7 d)",
+        "inactive": "Inactive",
+        "empty": "No partner imported."
+      },
+      "journal": {
+        "title": "Request log",
+        "subtitle": "{total} request(s). Each request stands alone: a refusal never blocks the next ones.",
+        "allPartners": "All partners",
+        "allResults": "All results",
+        "accepted": "Accepted",
+        "refused": "Refused",
+        "code": "Parcel code",
+        "search": "Search",
+        "at": "Date",
+        "partner": "Partner",
+        "parcel": "Parcel",
+        "received": "Received label",
+        "status": "Status before → after",
+        "result": "Result",
+        "reason": "Reason",
+        "empty": "No request.",
+        "previous": "Previous",
+        "next": "Next"
+      },
+      "aliases": {
+        "title": "State aliases",
+        "subtitle": "A received label (normalised: lowercase, no accents) → the Wimo state. E.g. \"recu par livreur\" → 22.",
+        "state": "Received label",
+        "target": "State",
+        "remove": "Remove",
+        "add": "Add an alias",
+        "save": "Save aliases",
+        "saved": "Aliases saved.",
+        "error": "Aliases refused: inconsistent table."
+      }
     }
   },
   "theme": {

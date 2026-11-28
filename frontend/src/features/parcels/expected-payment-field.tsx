@@ -4,6 +4,7 @@ import { EXPECTED_PAYMENTS, type ExpectedPayment } from '@delivery/shared';
 import { Banknote, FileText } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
+import { useFeature } from '@/lib/features';
 
 /**
  * « PAIEMENT ATTENDU : ESPÈCES / CHÈQUE » — recette SpeedyTrans 3, point 3.
@@ -25,13 +26,18 @@ export function ExpectedPaymentField({
 }) {
   const t = useTranslations('parcels.expectedPayment');
   const current = value ?? 'cash';
+  // Chèques cachés : seule l'option espèces reste proposée (une valeur chèque déjà posée reste visible).
+  const chequesOn = useFeature('cheques');
+  const options = EXPECTED_PAYMENTS.filter(
+    (option) => chequesOn || option !== 'cheque' || current === 'cheque',
+  );
 
   return (
     <fieldset className="flex flex-col gap-2" disabled={disabled}>
       <legend className="text-sm font-medium">{t('label')}</legend>
       <p className="text-muted-foreground text-xs">{t('hint')}</p>
       <div role="radiogroup" className="grid grid-cols-2 gap-2">
-        {EXPECTED_PAYMENTS.map((option) => {
+        {options.map((option) => {
           const selected = option === current;
           const Icon = option === 'cheque' ? FileText : Banknote;
 

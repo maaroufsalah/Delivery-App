@@ -25,6 +25,9 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Link, usePathname } from '@/i18n/navigation';
 import { logoutAction } from '@/lib/actions/auth';
+import { isPathEnabled } from '@delivery/shared';
+import { FeatureRouteGuard } from '@/components/features/feature-route-guard';
+import { useFeatures } from '@/lib/features';
 import { cn } from '@/lib/utils';
 import { CompanyLogo } from '@/components/layout/company-logo';
 
@@ -131,7 +134,10 @@ export function CourierShell({ user, children }: { user: CourierNavUser; childre
   const pathname = usePathname();
   const [menu, setMenu] = useState(false);
 
-  const allowed = NAV.filter((entry) => !entry.needs || user.permissions.includes(entry.needs));
+  const features = useFeatures();
+  const allowed = NAV.filter(
+    (entry) => (!entry.needs || user.permissions.includes(entry.needs)) && isPathEnabled(features, entry.href),
+  );
   const bottom = BOTTOM.map((key) => allowed.find((entry) => entry.key === key)).filter(
     (entry): entry is Entry => Boolean(entry),
   );
@@ -153,6 +159,7 @@ export function CourierShell({ user, children }: { user: CourierNavUser; childre
      * sert plus à rien.
      */
     <div data-space="courier" className="bg-muted/30 flex min-h-dvh">
+      <FeatureRouteGuard home="/me" />
       {/* --- Desktop : la barre latérale ----------------------------------- */}
       {/* Plus étroite sous 1700 px (chantier « Affichage », point 5). */}
       <aside className="bg-background dense:w-56 hidden w-64 shrink-0 flex-col border-e lg:flex">

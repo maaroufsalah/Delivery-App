@@ -2,6 +2,8 @@
 
 import {
   Building2,
+  Handshake,
+  ToggleLeft,
   History,
   KeyRound,
   MessageSquareWarning,
@@ -12,7 +14,9 @@ import {
   Wallet,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { isPathEnabled } from '@delivery/shared';
 import { Link, usePathname } from '@/i18n/navigation';
+import { useFeatures } from '@/lib/features';
 import { cn } from '@/lib/utils';
 
 /**
@@ -62,6 +66,9 @@ const TABS = [
    * défaut ne donne qu'au SUPER_ADMIN : il dit qui a fait quoi dans toute la
    * société, y compris ce que fait le staff.
    */
+  /* Configuration Wimo : les fonctionnalités affichées, et l'API des partenaires (Riyalto, Sonarpin…). */
+  { key: 'features', href: '/settings/features', icon: ToggleLeft, permission: 'settings.read' },
+  { key: 'partners', href: '/settings/partners', icon: Handshake, permission: 'settings.read' },
   { key: 'journal', href: '/settings/journal', icon: History, permission: 'audit.read' },
   { key: 'theme', href: '/settings/theme', icon: Paintbrush, permission: 'settings.read' },
   /* Les deux préférences de l'UTILISATEUR : ouvertes à tout le monde. */
@@ -74,8 +81,11 @@ export function SettingsTabs({ permissions = [] }: { permissions?: readonly stri
   const pathname = usePathname();
 
   // Cacher plutôt que laisser échouer : c'est la règle du menu, appliquée ici.
+  const features = useFeatures();
   const visible = TABS.filter(
-    (tab) => !('permission' in tab) || permissions.includes(tab.permission),
+    (tab) =>
+      (!('permission' in tab) || permissions.includes(tab.permission)) &&
+      isPathEnabled(features, tab.href),
   );
 
   return (

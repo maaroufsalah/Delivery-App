@@ -14,6 +14,7 @@ import {
   getDistricts,
 } from '@/lib/api/directory';
 import { getParcel } from '@/lib/api/parcels';
+import { Feature } from '@/components/features/feature';
 
 type Params = Promise<{ code: string }>;
 
@@ -107,8 +108,7 @@ export default async function ParcelDetailPage({ params }: { params: Params }) {
    * vendeur que sa propre fiche.
    */
   const directory = await getClients().catch(() => []);
-  const sellerIsPro =
-    directory.find((client) => client.id === parcel.clientId)?.isPro ?? false;
+  const sellerIsPro = directory.find((client) => client.id === parcel.clientId)?.isPro ?? false;
 
   /*
    * LOT I (D-210, D-211). « Annuler la livraison » à l'administrateur seul, sur
@@ -186,7 +186,7 @@ export default async function ParcelDetailPage({ params }: { params: Params }) {
         // D-257 : un colis supprimé se lit, aucun geste ne s'y applique.
         readOnly={deleted}
       />
-      {bl ? <ParcelBlCard tracking={bl} /> : null}
+      <Feature name="bl">{bl ? <ParcelBlCard tracking={bl} /> : null}</Feature>
     </>
   );
 }

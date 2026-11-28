@@ -44,6 +44,7 @@ import {
   savePricingOriginAction,
 } from '@/lib/actions/referential';
 import { cn } from '@/lib/utils';
+import { Feature } from '@/components/features/feature';
 
 const helper = createDataTableColumnHelper<PricingOriginRow>();
 
@@ -373,7 +374,9 @@ export function PricingScreen({
             onReset={reset}
           >
             <ExportButton origin={page.origin} />
-            <ImportDialog origin={page.origin} disabled={dirty > 0} />
+            <Feature name="excelImports">
+              <ImportDialog origin={page.origin} disabled={dirty > 0} />
+            </Feature>
           </DataTableToolbar>
         }
       />

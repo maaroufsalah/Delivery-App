@@ -75,6 +75,7 @@ import {
   setClientVatRateAction,
   setClientInternalAction,
 } from '@/lib/actions/accounts';
+import { Feature } from '@/components/features/feature';
 
 /**
  * Fiche e-commerçant : Client Pro, adresses de ramassage, pièces jointes. Les
@@ -174,7 +175,9 @@ export function ClientDetail({
           figure ici parce que c'est le premier endroit où un agent vérifie
           pourquoi un vendeur voit — ou ne voit pas — la question du BL.
         */}
-        {client.isPro ? <CellBadge label={t('fields.isPro')} color="var(--chart-1)" /> : null}
+        <Feature name="proClients">
+          {client.isPro ? <CellBadge label={t('fields.isPro')} color="var(--chart-1)" /> : null}
+        </Feature>
         {client.validatedByName ? (
           <span className="text-muted-foreground text-xs">
             {t('validatedBy', { name: client.validatedByName })}
@@ -275,39 +278,45 @@ export function ClientDetail({
         onze autres champs — donc ne peut plus en écraser un au passage.
       */}
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <FileSignature className="size-4" />
-            {t('fields.isPro')}
-          </CardTitle>
-          <CardDescription>{t('fields.isProHint')}</CardDescription>
-        </CardHeader>
+        <Feature name="proClients">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-base">
+              <FileSignature className="size-4" />
+              {t('fields.isPro')}
+            </CardTitle>
+            <CardDescription>{t('fields.isProHint')}</CardDescription>
+          </CardHeader>
+        </Feature>
 
         <CardContent>
-          <label className="hover:bg-muted/40 flex cursor-pointer items-center justify-between gap-3 rounded-lg border p-3">
-            <span className="min-w-0 text-sm">{isPro ? tDetail('proOn') : tDetail('proOff')}</span>
-            <Switch
-              checked={isPro}
-              disabled={proPending}
-              onCheckedChange={(next) => {
-                // OPTIMISTE, et borné : l'interrupteur suit le doigt, puis
-                // revient si le serveur refuse. Attendre l'aller-retour ferait
-                // douter du clic ; ne jamais revenir ferait mentir l'écran.
-                setIsPro(next);
-                startProTransition(async () => {
-                  const result = await setClientProAction(client.id, next);
+          <Feature name="proClients">
+            <label className="hover:bg-muted/40 flex cursor-pointer items-center justify-between gap-3 rounded-lg border p-3">
+              <span className="min-w-0 text-sm">
+                {isPro ? tDetail('proOn') : tDetail('proOff')}
+              </span>
+              <Switch
+                checked={isPro}
+                disabled={proPending}
+                onCheckedChange={(next) => {
+                  // OPTIMISTE, et borné : l'interrupteur suit le doigt, puis
+                  // revient si le serveur refuse. Attendre l'aller-retour ferait
+                  // douter du clic ; ne jamais revenir ferait mentir l'écran.
+                  setIsPro(next);
+                  startProTransition(async () => {
+                    const result = await setClientProAction(client.id, next);
 
-                  if (result.ok) {
-                    toast.success(next ? tDetail('proEnabled') : tDetail('proDisabled'));
-                    router.refresh();
-                  } else {
-                    setIsPro(!next);
-                    toast.error(result.error);
-                  }
-                });
-              }}
-            />
-          </label>
+                    if (result.ok) {
+                      toast.success(next ? tDetail('proEnabled') : tDetail('proDisabled'));
+                      router.refresh();
+                    } else {
+                      setIsPro(!next);
+                      toast.error(result.error);
+                    }
+                  });
+                }}
+              />
+            </label>
+          </Feature>
 
           {/*
             TAUX DE TVA APPLICABLE — lot R (D-230). Client Pro seulement : la TVA
@@ -315,39 +324,41 @@ export function ClientDetail({
             normal. Réglable par l'administration ; lu par les autres. Vide =
             le défaut société (Paramètres > Finance).
           */}
-          {client.isPro ? (
-            <div className="mt-3 flex flex-col gap-1.5">
-              <Label htmlFor="client-vat-rate">{tDetail('vatRate')}</Label>
-              {proVat.canEdit ? (
-                <Select
-                  value={client.vatRate === null ? DEFAULT_VAT : String(client.vatRate)}
-                  onValueChange={changeVat}
-                  disabled={vatPending}
-                >
-                  <SelectTrigger id="client-vat-rate" className="w-full sm:w-72">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value={DEFAULT_VAT}>
-                      {proVat.companyDefault === null
-                        ? tDetail('vatDefault')
-                        : tDetail('vatDefaultValue', { rate: vatLabel(proVat.companyDefault) })}
-                    </SelectItem>
-                    {PRO_VAT_RATES.map((rate) => (
-                      <SelectItem key={rate} value={String(rate)}>
-                        {vatLabel(rate)}
+          <Feature name="proClients">
+            {client.isPro ? (
+              <div className="mt-3 flex flex-col gap-1.5">
+                <Label htmlFor="client-vat-rate">{tDetail('vatRate')}</Label>
+                {proVat.canEdit ? (
+                  <Select
+                    value={client.vatRate === null ? DEFAULT_VAT : String(client.vatRate)}
+                    onValueChange={changeVat}
+                    disabled={vatPending}
+                  >
+                    <SelectTrigger id="client-vat-rate" className="w-full sm:w-72">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value={DEFAULT_VAT}>
+                        {proVat.companyDefault === null
+                          ? tDetail('vatDefault')
+                          : tDetail('vatDefaultValue', { rate: vatLabel(proVat.companyDefault) })}
                       </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              ) : (
-                <p id="client-vat-rate" className="text-sm">
-                  {client.vatRate === null ? tDetail('vatDefault') : vatLabel(client.vatRate)}
-                </p>
-              )}
-              <p className="text-muted-foreground text-xs">{tDetail('vatRateHint')}</p>
-            </div>
-          ) : null}
+                      {PRO_VAT_RATES.map((rate) => (
+                        <SelectItem key={rate} value={String(rate)}>
+                          {vatLabel(rate)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <p id="client-vat-rate" className="text-sm">
+                    {client.vatRate === null ? tDetail('vatDefault') : vatLabel(client.vatRate)}
+                  </p>
+                )}
+                <p className="text-muted-foreground text-xs">{tDetail('vatRateHint')}</p>
+              </div>
+            ) : null}
+          </Feature>
 
           {/*
             CLIENT INTERNE — chantier « Report des factures négatives » (décision
@@ -369,7 +380,9 @@ export function ClientDetail({
                   startInternalTransition(async () => {
                     const result = await setClientInternalAction(client.id, next);
                     if (result.ok) {
-                      toast.success(next ? tDetail('internalEnabled') : tDetail('internalDisabled'));
+                      toast.success(
+                        next ? tDetail('internalEnabled') : tDetail('internalDisabled'),
+                      );
                       router.refresh();
                     } else {
                       setIsInternal(!next);

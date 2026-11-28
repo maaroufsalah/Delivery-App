@@ -11,6 +11,7 @@ import { getAgencies, getAllCities, getZones } from '@/lib/api/directory';
 import { getBankAccounts, getCourierStatementPage, getCourierBalance } from '@/lib/api/finance';
 import { Link } from '@/i18n/navigation';
 import { ApiError } from '@/lib/http';
+import { Feature } from '@/components/features/feature';
 
 export async function generateMetadata({
   params,
@@ -90,12 +91,14 @@ export default async function CourierDetailPage({ params }: { params: Promise<{ 
         actions={
           // Lot M (D-222) : le stock de ce livreur, même écran que « Stock Livreur ».
           user?.permissions.includes('routes.stock') ? (
-            <Button asChild variant="outline" size="sm" className="gap-1.5">
-              <Link href={`/courier-stock/${courier.id}`}>
-                <Backpack className="size-4" aria-hidden />
-                {tStock('courierLink')}
-              </Link>
-            </Button>
+            <Feature name="courierStock">
+              <Button asChild variant="outline" size="sm" className="gap-1.5">
+                <Link href={`/courier-stock/${courier.id}`}>
+                  <Backpack className="size-4" aria-hidden />
+                  {tStock('courierLink')}
+                </Link>
+              </Button>
+            </Feature>
           ) : null
         }
       />

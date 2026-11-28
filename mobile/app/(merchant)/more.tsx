@@ -15,7 +15,7 @@ import type { LucideIcon } from 'lucide-react-native';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useI18n } from '@/i18n';
 import { useSession } from '@/lib/session';
-import { useTenantTheme } from '@/theme/tenant-theme';
+import { useFeature, useTenantTheme } from '@/theme/tenant-theme';
 import { Card, Divider, Screen } from '@/ui';
 
 /**
@@ -38,6 +38,7 @@ import { Card, Divider, Screen } from '@/ui';
  */
 export default function MerchantMore() {
   const { t } = useI18n();
+  const claimsOn = useFeature('claims');
   const router = useRouter();
   const { signOut } = useSession();
   const { brand } = useTenantTheme();
@@ -66,11 +67,13 @@ export default function MerchantMore() {
 
         {/* --- Ce qui ne va pas, et ce qu'on doit savoir --- */}
         <Card className="gap-1 p-1">
+          {claimsOn ? (
           <Row
             icon={MessageSquare}
             label={t('claims.title')}
             onPress={() => router.push('/(merchant)/claims')}
           />
+          ) : null}
           <Divider />
           {/* Le centre de notifications — V2 bloc 8. Il rejoint le tiroir avec
               son écran, comme les réclamations l'avaient fait en L2. */}

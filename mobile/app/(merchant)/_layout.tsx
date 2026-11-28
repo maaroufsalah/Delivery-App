@@ -5,6 +5,7 @@ import { OfflineBanner } from '@/components/offline-banner';
 import { MerchantQuickActions } from '@/components/merchant-quick-actions';
 import { roleTabBar } from '@/components/role-tab-bar';
 import { SpaceGuard } from '@/components/space-guard';
+import { useFeature } from '@/theme/tenant-theme';
 
 /**
  * L'espace de l'E-COMMERÇANT — M2, refondu au V2 vendeur bloc 1.
@@ -27,6 +28,7 @@ import { SpaceGuard } from '@/components/space-guard';
  */
 export default function MerchantLayout() {
   const { t } = useI18n();
+  const warehouseOn = useFeature('warehouse');
 
   return (
     <SpaceGuard space="merchant">
@@ -41,7 +43,8 @@ export default function MerchantLayout() {
           { name: 'home', label: t('merchant.home'), icon: Home },
           { name: 'parcels', label: t('merchant.parcels'), icon: Package },
           { name: 'notes', label: t('notes.title'), icon: ClipboardList },
-          { name: 'warehouse', label: t('warehouse.title'), icon: Boxes },
+          // Warehouse caché (Paramètres > Fonctionnalités) : l'onglet disparaît.
+          ...(warehouseOn ? [{ name: 'warehouse', label: t('warehouse.title'), icon: Boxes }] : []),
           { name: 'more', label: t('merchantMore.title'), icon: MoreHorizontal },
         ])}
       >

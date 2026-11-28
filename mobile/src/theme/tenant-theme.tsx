@@ -14,6 +14,7 @@ import {
 import { AppState, useColorScheme as useSystemScheme, View } from 'react-native';
 import { useI18n } from '@/i18n';
 import { api } from '@/lib/api';
+import { type FeatureFlags, type FeatureKey, isFeatureEnabled } from '@delivery/shared';
 
 /**
  * Le thème du TENANT, sur le téléphone — M1 (D-075), refondu par M4.
@@ -78,6 +79,11 @@ interface TenantBrand {
    */
   phone?: string | null;
   email?: string | null;
+  /**
+   * Les fonctionnalités de la société (Paramètres > Fonctionnalités), `{ clé: activée }` : une tuile ou un écran
+   * d'une fonctionnalité cachée disparaît, sans nouvel APK. Absent d'une API plus ancienne : tout est affiché.
+   */
+  features?: FeatureFlags;
 }
 
 /** Le mode effectivement peint. */
@@ -153,6 +159,11 @@ export function useTenantTheme(): TenantTheme {
  * la même chose obligerait à déstructurer partout, et l'habitude finirait par
  * produire un `'#fff'` un jour de fatigue.
  */
+/** Cette fonctionnalité est-elle affichée ? Une clé absente vaut « oui ». Lu avec la marque, au démarrage. */
+export function useFeature(key: FeatureKey): boolean {
+  return isFeatureEnabled(useContext(ThemeContext).brand?.features, key);
+}
+
 export function useTokens(): ThemeTokens {
   return useContext(ThemeContext).tokens;
 }
