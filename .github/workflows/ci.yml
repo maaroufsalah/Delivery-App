@@ -60,6 +60,23 @@ jobs:
           docker compose ps; docker compose logs --tail 80; exit 1
       - name: Recette
         run: CLEANUP_PSQL="docker compose exec -T postgres psql -U wimo -d wimo_delivery" API=http://localhost:5080/api WEB=http://localhost:3000 ADMIN_EMAIL="$SEED_ADMIN_EMAIL" ADMIN_PASSWORD="$SEED_ADMIN_PASSWORD" bash scripts/recette.sh --cleanup
+      - name: Recette fonctionnalités (menu et pages de chaque interrupteur)
+        run: API=http://localhost:5080/api WEB=http://localhost:3000 ADMIN_EMAIL="$SEED_ADMIN_EMAIL" ADMIN_PASSWORD="$SEED_ADMIN_PASSWORD" bash scripts/recette-fonctionnalites.sh
+      - name: Données pour les captures (recette sans nettoyage)
+        run: API=http://localhost:5080/api WEB=http://localhost:3000 ADMIN_EMAIL="$SEED_ADMIN_EMAIL" ADMIN_PASSWORD="$SEED_ADMIN_PASSWORD" bash scripts/recette.sh --no-cleanup > /dev/null
+      - name: Captures avant / après le préréglage Wimo (fr, ar)
+        run: |
+          npm install --no-save --prefix /tmp/pw playwright@1.65.1 > /dev/null
+          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium > /dev/null
+          API=http://localhost:5080/api WEB=http://localhost:3000 ADMIN_EMAIL="$SEED_ADMIN_EMAIL" ADMIN_PASSWORD="$SEED_ADMIN_PASSWORD"             OUT=captures NODE_PATH=/tmp/pw/node_modules bash scripts/ci-captures.sh
+      - name: Captures (artefact)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures-identite-wimo
+          path: captures/
+          if-no-files-found: ignore
+          retention-days: 30
       - name: Logs on failure
         if: failure()
         run: docker compose logs --tail 200 api web

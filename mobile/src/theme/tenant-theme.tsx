@@ -14,7 +14,13 @@ import {
 import { AppState, useColorScheme as useSystemScheme, View } from 'react-native';
 import { useI18n } from '@/i18n';
 import { api } from '@/lib/api';
-import { type FeatureFlags, type FeatureKey, isFeatureEnabled } from '@delivery/shared';
+import {
+  type CompanyAppearance,
+  type FeatureFlags,
+  type FeatureKey,
+  isFeatureEnabled,
+  type LabelOverride,
+} from '@delivery/shared';
 
 /**
  * Le thème du TENANT, sur le téléphone — M1 (D-075), refondu par M4.
@@ -84,6 +90,10 @@ interface TenantBrand {
    * d'une fonctionnalité cachée disparaît, sans nouvel APK. Absent d'une API plus ancienne : tout est affiché.
    */
   features?: FeatureFlags;
+  /** Identité Wimo : jeu d'icônes, style (affichage seulement). Absent d'une API plus ancienne : classique. */
+  appearance?: CompanyAppearance;
+  /** Libellés personnalisés (Paramètres > Libellés), par chemin et par langue. */
+  labels?: Record<string, LabelOverride>;
 }
 
 /** Le mode effectivement peint. */
@@ -177,10 +187,11 @@ export function TenantThemeProvider({ children }: { children: ReactNode }) {
    * dans `t()`. Une réponse d'avant le lot D n'en porte pas : le repli du
    * binaire (« Speedy ») reste alors en place.
    */
-  const { setShortName } = useI18n();
+  const { setShortName, setLabels } = useI18n();
   useEffect(() => {
     if (brand?.shortName) setShortName(brand.shortName);
-  }, [brand?.shortName, setShortName]);
+    setLabels(brand?.labels ?? {});
+  }, [brand?.shortName, brand?.labels, setShortName, setLabels]);
   const [preference, setPreferenceState] = useState<ThemePreference>(DEFAULT_PREFERENCE);
 
   const system = useSystemScheme();

@@ -1,0 +1,55 @@
+name: Mobile OTA
+
+# Mise à jour à distance (EAS Update) de l'application déjà installée, sans nouvel APK : même runtime
+# (`runtimeVersion: appVersion`, 1.0.0), JavaScript seulement. Lancée à la main (Actions > Mobile OTA > Run workflow).
+# Un changement natif (nouveau module natif, permission, version) demande au contraire le workflow « Mobile APK ».
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Canal EAS
+        required: true
+        default: preview
+        type: choice
+        options: [preview, production]
+      message:
+        description: Message de la mise à jour
+        required: true
+        default: Mise à jour Wimo
+
+concurrency:
+  group: mobile-ota
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install mobile dependencies
+        working-directory: .
+        run: pnpm install --frozen-lockfile --filter "@delivery/mobile..."
+      - name: Typecheck mobile
+        run: pnpm typecheck
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: EAS update (Android)
+        # Les variables du profil de build (eas.json) ne s'appliquent pas à une mise à jour : on les pose ici, identiques.
+        env:
+          APP_VARIANT: production
+          EXPO_PUBLIC_API_URL: https://api-new.wimodelivery.ma
+        run: |
+          eas update --channel "${{ inputs.channel }}" --platform android --message "${{ inputs.message }}" --non-interactive --json > update.json
+          cat update.json
+          jq -r '.[] | "Groupe \(.group) | runtime \(.runtimeVersion) | plateforme \(.platform) | \(.id)"' update.json | tee -a "$GITHUB_STEP_SUMMARY"

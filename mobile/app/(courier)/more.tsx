@@ -25,6 +25,7 @@ import { courierSurface, initialsOf, SOFT_SHADOW } from '@/theme/courier-palette
 import { useFeature, useTenantTheme } from '@/theme/tenant-theme';
 import { NewsSheet } from '@/components/news-sheet';
 import { Screen } from '@/ui';
+import { AppIcon } from '@/components/app-icon';
 
 /**
  * « PLUS », v2 — chantier « Accueil et menu bas livreur simplifiés »,
@@ -310,7 +311,7 @@ function Row({
         className="h-10 w-10 items-center justify-center rounded-xl"
         style={{ backgroundColor: `${accent}1F` }}
       >
-        <Icon size={20} color={accent} />
+        <AppIcon icon={Icon} size={20} color={accent} />
       </View>
       <Text
         className="flex-1 text-[16px]"

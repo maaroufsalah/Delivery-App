@@ -1,5 +1,7 @@
 using System.Text.Json.Nodes;
 using Delivery.Api.Auth;
+using Delivery.Application.Appearance.Commands;
+using Delivery.Application.Appearance.Queries;
 using Delivery.Application.Features.Commands;
 using Delivery.Application.Features.Queries;
 using Delivery.Application.Settings.Commands;
@@ -51,6 +53,22 @@ public sealed class SettingsController(ISender sender) : ApiControllerBase(sende
     [HttpPatch("theme")]
     [RequirePermission("settings.write")]
     public Task<IActionResult> UpdateTheme([FromBody] JsonNode? body) => Ok(new UpdateThemeCommand(body));
+
+    [HttpGet("appearance")]
+    [RequirePermission("settings.read")]
+    public Task<IActionResult> GetAppearance() => Ok(new GetAppearanceSettingsQuery());
+
+    [HttpPut("appearance")]
+    [RequirePermission("settings.write")]
+    public Task<IActionResult> UpdateAppearance([FromBody] UpdateAppearanceCommand? body) => Ok(body ?? new UpdateAppearanceCommand());
+
+    [HttpPut("labels")]
+    [RequirePermission("settings.write")]
+    public Task<IActionResult> UpdateLabels([FromBody] UpdateLabelsCommand? body) => Ok(body ?? new UpdateLabelsCommand());
+
+    [HttpPost("identity-preset")]
+    [RequirePermission("settings.write")]
+    public Task<IActionResult> ApplyIdentityPreset([FromBody] ApplyIdentityPresetCommand? body) => Ok(body ?? new ApplyIdentityPresetCommand(null));
 
     [HttpGet("features")]
     [RequirePermission("settings.read")]

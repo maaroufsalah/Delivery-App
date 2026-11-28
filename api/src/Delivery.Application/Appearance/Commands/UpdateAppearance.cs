@@ -1,0 +1,40 @@
+using System.Text.Json.Nodes;
+using Delivery.Application.Common.Interfaces;
+using Delivery.Application.Common.Security;
+using Delivery.Application.Common.Settings;
+using Delivery.Application.Common.Validation;
+using Delivery.Domain.Common;
+using FluentValidation;
+using MediatR;
+using Delivery.Application.Appearance.Dtos;
+
+namespace Delivery.Application.Appearance.Commands;
+
+/// <summary>`PUT /settings/appearance` : position du compte, jeu d'icônes, style (super-admin).</summary>
+public sealed record UpdateAppearanceCommand : IRequest<AppearanceSettingsDto>
+{
+    public string? AccountPosition { get; init; }
+    public string? IconSet { get; init; }
+    public string? Style { get; init; }
+}
+
+public sealed class UpdateAppearanceValidator : ZodValidator<UpdateAppearanceCommand>
+{
+    public UpdateAppearanceValidator()
+    {
+        RuleFor(x => x.AccountPosition).Must(v => v is null || AppearanceCatalog.AccountPositions.Contains(v)).WithMessage(Zod.InvalidOption(AppearanceCatalog.AccountPositions));
+        RuleFor(x => x.IconSet).Must(v => v is null || AppearanceCatalog.IconSets.Contains(v)).WithMessage(Zod.InvalidOption(AppearanceCatalog.IconSets));
+        RuleFor(x => x.Style).Must(v => v is null || AppearanceCatalog.Styles.Contains(v)).WithMessage(Zod.InvalidOption(AppearanceCatalog.Styles));
+    }
+}
+
+internal sealed class UpdateAppearanceHandler(IAppDbContext db, ICurrentUser caller) : IRequestHandler<UpdateAppearanceCommand, AppearanceSettingsDto>
+{
+    public async Task<AppearanceSettingsDto> Handle(UpdateAppearanceCommand input, CancellationToken cancellationToken)
+    {
+        AppearanceWrites.AssertAdmin(caller);
+        var current = await AppearanceCatalog.AppearanceAsync(db, cancellationToken);
+        await AppearanceWrites.WriteAsync(db, new AppearanceDto(input.AccountPosition ?? current.AccountPosition, input.IconSet ?? current.IconSet, input.Style ?? current.Style), null, cancellationToken);
+        return await AppearanceWrites.BuildAsync(db, cancellationToken);
+    }
+}

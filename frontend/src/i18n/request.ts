@@ -2,7 +2,12 @@ import { hasLocale } from 'next-intl';
 import { getRequestConfig } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import * as rootParams from 'next/root-params';
-import { companyShortName, DEFAULT_COMPANY_SETTINGS, withShortName } from '@delivery/shared';
+import {
+  companyShortName,
+  DEFAULT_COMPANY_SETTINGS,
+  type LabelOverride,
+  withShortName,
+} from '@delivery/shared';
 import { getCompanySettings } from '@/lib/api/settings';
 import { routing } from './routing';
 
@@ -32,7 +37,7 @@ export default getRequestConfig(async ({ locale }) => {
 
   return {
     locale: candidate,
-    messages: withCompanyShortName(candidate, catalogue, companyShortName(settings)),
+    messages: withLabels(candidate, withCompanyShortName(candidate, catalogue, companyShortName(settings)), settings.labels),
     formats: buildFormats(settings.currency),
     timeZone: settings.timeZone,
   };
@@ -67,6 +72,34 @@ function withCompanyShortName(locale: string, catalogue: Catalogue, shortName: s
 
   const result = walk(catalogue);
   substituted.set(key, result);
+  return result;
+}
+
+/**
+ * LES LIBELLÉS PERSONNALISÉS — chantier « Identité Wimo », point 3 (Paramètres > Libellés). Une valeur pour CETTE
+ * langue remplace le texte du catalogue au même chemin (`nav.items.clients`) ; seuls les chemins qui existent sont
+ * touchés, et la valeur vide laisse le texte par défaut.
+ */
+const labelled = new Map<string, Catalogue>();
+
+function withLabels(locale: string, catalogue: Catalogue, labels: Record<string, LabelOverride> | undefined): Catalogue {
+  const entries = Object.entries(labels ?? {})
+    .map(([path, value]) => [path, value?.[locale as 'fr' | 'ar' | 'en']?.trim()] as const)
+    .filter((entry): entry is readonly [string, string] => Boolean(entry[1]));
+  if (entries.length === 0) return catalogue;
+  const key = `${locale}|${JSON.stringify(entries)}`;
+  const cached = labelled.get(key);
+  if (cached) return cached;
+  const result: Catalogue = structuredClone(catalogue);
+  for (const [path, text] of entries) {
+    const parts = path.split('.');
+    let node: Catalogue | string | undefined = result;
+    for (const part of parts.slice(0, -1)) node = typeof node === 'object' ? node[part] : undefined;
+    const last = parts.at(-1)!;
+    if (typeof node === 'object' && typeof node[last] === 'string') node[last] = text;
+  }
+  if (labelled.size > 50) labelled.clear();
+  labelled.set(key, result);
   return result;
 }
 

@@ -16,6 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Link } from '@/i18n/navigation';
 import { kpiTrend, type TrendLabels } from '@/lib/kpi-trend';
+import { Feature } from '@/components/features/feature';
 
 /**
  * LE BLOC FINANCE — chantier « Dashboard de pilotage », spec § 2 et § 7, D-163.
@@ -101,6 +102,7 @@ export async function FinanceKpis({
           trend={trend(finance.settlements.amount, finance.previous?.settlements)}
           href={links.payments}
         />
+        <Feature name="transferOrders">
         <KpiCard
           label={t('transferOrders')}
           value={money(finance.transferOrders.amount)}
@@ -110,6 +112,7 @@ export async function FinanceKpis({
           trend={trend(finance.transferOrders.amount, finance.previous?.transferOrders)}
           href={links.transferOrders}
         />
+        </Feature>
         <KpiCard
           label={t('cashVariance')}
           value={money(finance.cashVariance.amount)}

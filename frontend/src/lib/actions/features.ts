@@ -4,9 +4,13 @@ import { FEATURE_KEYS, type FeatureKey } from '@delivery/shared';
 import { revalidatePath } from 'next/cache';
 import { type ReferentialResult, toFailure } from '@/lib/actions/action-result';
 import {
+  type AppearanceSettings,
+  applyIdentityPreset,
   type FeatureSettings,
   type PartnerAliases,
+  updateAppearanceSettings,
   updateFeatureSettings,
+  updateLabels,
   updatePartnerAliases,
 } from '@/lib/api/features';
 
@@ -49,5 +53,56 @@ export async function updatePartnerAliasesAction(
     return { ok: true, data: saved };
   } catch (error) {
     return toFailure(error, 'settings.partners');
+  }
+}
+
+const POSITIONS = ['top', 'sidebar'];
+const SETS = ['classic', 'wimo'];
+
+/** Paramètres > Apparence de l'espace : position du compte, jeu d'icônes, style. Affichage seulement. */
+export async function updateAppearanceAction(input: unknown): Promise<ReferentialResult<AppearanceSettings>> {
+  const body = (input ?? {}) as Record<string, unknown>;
+  const payload: Record<string, string> = {};
+  if (typeof body.accountPosition === 'string' && POSITIONS.includes(body.accountPosition)) payload.accountPosition = body.accountPosition;
+  if (typeof body.iconSet === 'string' && SETS.includes(body.iconSet)) payload.iconSet = body.iconSet;
+  if (typeof body.style === 'string' && SETS.includes(body.style)) payload.style = body.style;
+  try {
+    const saved = await updateAppearanceSettings(payload);
+    revalidatePath('/', 'layout');
+    return { ok: true, data: saved };
+  } catch (error) {
+    return toFailure(error, 'settings.appearance');
+  }
+}
+
+/** Paramètres > Libellés : la table complète des libellés personnalisés. */
+export async function updateLabelsAction(input: unknown): Promise<ReferentialResult<AppearanceSettings>> {
+  if (typeof input !== 'object' || input === null) return { ok: false, error: 'invalid', code: 'VALIDATION_FAILED' };
+  const labels: AppearanceSettings['labels'] = {};
+  for (const [key, value] of Object.entries(input as Record<string, unknown>)) {
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(key) || typeof value !== 'object' || value === null) continue;
+    const entry = value as Record<string, unknown>;
+    const pick = (locale: string) => (typeof entry[locale] === 'string' && (entry[locale] as string).trim() ? (entry[locale] as string).trim().slice(0, 160) : null);
+    const label = { fr: pick('fr'), ar: pick('ar'), en: pick('en') };
+    if (label.fr || label.ar || label.en) labels[key] = label;
+  }
+  try {
+    const saved = await updateLabels(labels);
+    revalidatePath('/', 'layout');
+    return { ok: true, data: saved };
+  } catch (error) {
+    return toFailure(error, 'settings.labels');
+  }
+}
+
+/** Préréglage d'identité : « classique » (rendu d'origine) ou « wimo » (ancien Wimo Laravel). */
+export async function applyIdentityPresetAction(preset: unknown): Promise<ReferentialResult<AppearanceSettings>> {
+  if (preset !== 'classique' && preset !== 'wimo') return { ok: false, error: 'invalid', code: 'VALIDATION_FAILED' };
+  try {
+    const saved = await applyIdentityPreset(preset);
+    revalidatePath('/', 'layout');
+    return { ok: true, data: saved };
+  } catch (error) {
+    return toFailure(error, 'settings.identityPreset');
   }
 }

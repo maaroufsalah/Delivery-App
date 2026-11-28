@@ -7,6 +7,7 @@ import { LoginForm } from '@/features/auth/login-form';
 import { Link } from '@/i18n/navigation';
 import { getCompanySettings } from '@/lib/api/settings';
 import { CompanyLogo } from '@/components/layout/company-logo';
+import { WimoLogin } from '@/features/auth/wimo-login';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('auth.login');
@@ -57,6 +58,22 @@ export default async function LoginPage({
    */
   const claimed = params.reason;
   const reason = (Array.isArray(claimed) ? claimed[0] : claimed) === 'other-space';
+
+  const notice = reason ? (
+    <p role="status" className="border-destructive/30 bg-destructive/10 text-destructive mb-4 rounded-md border px-3 py-2 text-sm">
+      {t('otherSpace')}
+    </p>
+  ) : null;
+
+  // Style « Wimo » (Paramètres > Apparence) : une page de connexion qui lui est propre.
+  if (settings.appearance?.style === 'wimo') {
+    return (
+      <WimoLogin logo={settings.logo} logoBackground={settings.logoBackground} name={settings.name}>
+        {notice}
+        {token ? <ImpersonationHandoff token={token} /> : <LoginForm next={next} />}
+      </WimoLogin>
+    );
+  }
 
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center px-4 py-12">

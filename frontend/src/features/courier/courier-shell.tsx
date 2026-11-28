@@ -30,6 +30,7 @@ import { FeatureRouteGuard } from '@/components/features/feature-route-guard';
 import { useFeatures } from '@/lib/features';
 import { cn } from '@/lib/utils';
 import { CompanyLogo } from '@/components/layout/company-logo';
+import { AppIcon } from '@/components/icons/app-icon';
 
 /**
  * LA COQUE DE L'ESPACE LIVREUR SUR LE WEB — L1 bloc 1.
@@ -187,7 +188,7 @@ export function CourierShell({ user, children }: { user: CourierNavUser; childre
                   : 'text-muted-foreground hover:bg-muted hover:text-foreground',
               )}
             >
-              <Icon className="size-4 shrink-0" aria-hidden />
+              <AppIcon icon={Icon} className="size-4 shrink-0" aria-hidden />
               {t(key)}
             </Link>
           ))}
@@ -217,7 +218,7 @@ export function CourierShell({ user, children }: { user: CourierNavUser; childre
                 isActive(href) ? 'text-primary font-medium' : 'text-muted-foreground',
               )}
             >
-              <Icon className="size-5" aria-hidden />
+              <AppIcon icon={Icon} className="size-5" aria-hidden />
               {t(key)}
             </Link>
           ))}
@@ -248,7 +249,7 @@ export function CourierShell({ user, children }: { user: CourierNavUser; childre
                     onClick={() => setMenu(false)}
                     className="hover:bg-muted flex min-h-12 items-center gap-3 rounded-lg px-3 text-sm"
                   >
-                    <Icon className="text-muted-foreground size-4 shrink-0" aria-hidden />
+                    <AppIcon icon={Icon} className="text-muted-foreground size-4 shrink-0" aria-hidden />
                     {t(key)}
                   </Link>
                 ))}

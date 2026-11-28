@@ -137,6 +137,28 @@ export interface CompanySettings {
    * seulement ; une clé absente vaut « activée ». Voir `features.ts`.
    */
   features?: import('./features').FeatureFlags;
+
+  /**
+   * L'IDENTITÉ VISUELLE — chantier « Identité Wimo » (Paramètres > Apparence). Affichage seulement ; absente d'une
+   * API plus ancienne : rendu classique, compte dans le pied du menu.
+   */
+  appearance?: CompanyAppearance;
+
+  /** Les libellés personnalisés : `{ "nav.items.clients": { fr, ar, en } }` (Paramètres > Libellés). */
+  labels?: Record<string, LabelOverride>;
+}
+
+export interface CompanyAppearance {
+  /** « top » : compte en haut à droite ; « sidebar » : dans le pied du menu (ancien comportement). */
+  accountPosition: 'top' | 'sidebar';
+  iconSet: 'classic' | 'wimo';
+  style: 'classic' | 'wimo';
+}
+
+export interface LabelOverride {
+  fr?: string | null;
+  ar?: string | null;
+  en?: string | null;
 }
 
 /**

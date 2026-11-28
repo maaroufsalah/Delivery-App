@@ -14,7 +14,11 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { messagesFor, ROOT_NAMESPACES } from '@/i18n/messages';
 import { localeDirection, routing } from '@/i18n/routing';
 import { getCompanySettings } from '@/lib/api/settings';
+import { Poppins } from 'next/font/google';
 import './../globals.css';
+
+/** La police du style « Wimo » (Identité Wimo, point 4) : servie par Next, utilisée seulement sous `data-style="wimo"`. */
+const wimoFont = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-wimo', display: 'swap' });
 
 /**
  * Rendu DYNAMIQUE, et c'est une conséquence directe de C8 (D-048).
@@ -67,7 +71,13 @@ export default async function RootLayout({
   const settings = await getCompanySettings();
 
   return (
-    <html lang={locale} dir={localeDirection(locale)} suppressHydrationWarning>
+    <html
+      lang={locale}
+      dir={localeDirection(locale)}
+      data-style={settings.appearance?.style ?? 'classic'}
+      className={wimoFont.variable}
+      suppressHydrationWarning
+    >
       <head>
         <CompanyStyle
           primaryColor={settings.primaryColor}
