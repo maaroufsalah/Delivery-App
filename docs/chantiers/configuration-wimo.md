@@ -66,3 +66,13 @@ livreurs, caisses, warehouse, comptes, réclamations, référentiel, actualités
 4. `statut_date` : l'heure de réception, pas le champ `date` (gardé pour « Reporté »).
 5. Partenaires : les 10 comptes Laravel à `partner_slug` sont repris (dont JmproMarrakech, IbexAgadir, SoanrpinTanger,
    Colivraison24, absents de la liste des 6 mais actifs dans les journaux), pour ne couper personne.
+
+## 4. Livraison (2026-11-28)
+
+- PR #26 (CI verte : api, recette), fusionnée en `dede4cb` ; déployée sur la recette (dump avant
+  `wimo_dotnet_avant-dede4cb_20261128_131801.dump`), migration `PartnerApi` appliquée.
+- `recette.sh --cleanup` PASS 66/66, `recette-reprise.sh` PASS 47/47 après la reprise rafraîchie (la production Laravel
+  avait créé 28 colis et 2 factures depuis le dump de 01h35 ; contrôles d'argent de la reprise : zéro écart).
+- Instantané d'argent avant / après le profil Essentiel Wimo (209 lignes) : **zéro écart**.
+- Partenaires : 10 repris, jetons identiques à Laravel (empreintes comparées), tous actifs.
+- Disque : 5,9 Go → 17 Go libres (objectif 20 Go non atteint : le reste appartient aux autres projets du VPS).
