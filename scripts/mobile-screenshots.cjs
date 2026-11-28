@@ -31,6 +31,13 @@ async function shoot(page, file) {
   await page.goto(`${APP}/login`);
   await page.locator('input').first().waitFor({ timeout: 60_000 });
   await shoot(page, '1-connexion.png');
+  // Contrôle de la police : la famille calculée d'un titre, et les polices chargées par la page.
+  const fonts = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const title = [...document.querySelectorAll('div')].find((node) => node.childElementCount === 0 && /Connexion|Bienvenue/.test(node.textContent ?? ''));
+    return { title: title ? getComputedStyle(title).fontFamily : null, loaded: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family) };
+  });
+  console.log('  police :', JSON.stringify(fonts));
 
   const inputs = page.locator('input');
   await inputs.nth(0).fill(process.env.COURIER_EMAIL ?? '');

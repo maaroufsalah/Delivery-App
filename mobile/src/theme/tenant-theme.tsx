@@ -344,9 +344,12 @@ export function TenantThemeProvider({ children }: { children: ReactNode }) {
   const wimo = brand?.appearance?.style === 'wimo';
   const tokens = useMemo(() => {
     const resolved = resolveTokens(both[scheme]);
-    if (!wimo || scheme !== 'light') return resolved;
+    if (!wimo) return resolved;
+    // Wimo : texte blanc sur le bleu (boutons, en-tête, barre basse), comme l'ancien Wimo.
+    if (scheme !== 'light') return { ...resolved, 'primary-foreground': '#FFFFFF' };
     return {
       ...resolved,
+      'primary-foreground': '#FFFFFF',
       background: WIMO_LIGHT.background,
       foreground: WIMO_LIGHT.text,
       'card-foreground': WIMO_LIGHT.text,

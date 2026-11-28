@@ -43,7 +43,8 @@ const appDirs = [path.resolve(projectRoot, 'app') + path.sep, path.resolve(proje
 const upstreamResolve = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) => {
   const origin = context.originModulePath ?? '';
-  if (moduleName === 'react-native' && origin !== textShim && appDirs.some((dir) => origin.startsWith(dir))) {
+  const native = moduleName === 'react-native' || (platform === 'web' && moduleName === 'react-native-web');
+  if (native && origin !== textShim && appDirs.some((dir) => origin.startsWith(dir))) {
     return { type: 'sourceFile', filePath: textShim };
   }
   // Version web (captures de la CI seulement) : le coffre natif n'existe pas dans un navigateur.
