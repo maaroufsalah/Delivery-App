@@ -19,6 +19,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { KpiCard, KpiGrid } from '@/components/kpi-card';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Link } from '@/i18n/navigation';
+import { Feature } from '@/components/features/feature';
 
 /**
  * LE TABLEAU DE BORD FINANCIER — chantier « Finance », point 10, D-112.
@@ -132,6 +133,7 @@ export function FinanceOverviewScreen({ data }: { data: FinanceOverview }) {
       </Card>
 
       {/* --- Bloc 3 : les chèques ------------------------------------------ */}
+      <Feature name="cheques">
       <section className="flex flex-col gap-3">
         <SectionTitle title={t('cheques.title')} hint={t('cheques.hint')} />
 
@@ -168,6 +170,7 @@ export function FinanceOverviewScreen({ data }: { data: FinanceOverview }) {
           />
         </KpiGrid>
       </section>
+      </Feature>
 
       {/* --- Blocs 4 et 5 : les deux axes du colis -------------------------- */}
       <div className="grid gap-4 lg:grid-cols-2">

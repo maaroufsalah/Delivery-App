@@ -8,7 +8,8 @@ import {
   type ThemeOverrides,
   type ThemeTokens,
 } from '@delivery/shared';
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { refreshCompanySettingsAction } from '@/lib/actions/company-refresh';
 
 /**
  * Configuration société côté client : nom et logo pour l'en-tête, et aperçu
@@ -86,6 +87,40 @@ export function CompanySettingsProvider({
   children: React.ReactNode;
 }) {
   const [settings, setSettings] = useState<CompanySettings>(initialSettings);
+
+  /*
+   * LES RÉGLAGES VIVANTS — chantier « Identité Wimo », point 0. Le layout racine ne se re-rend pas pendant la
+   * navigation : sans ceci, un onglet ouvert avant un changement de fonctionnalités, de libellés ou d'apparence
+   * gardait l'ancien menu jusqu'à un rechargement. Relus au retour sur l'onglet et chaque minute.
+   */
+  // Un nouveau rendu serveur (router.refresh, revalidation) apporte de nouveaux réglages : on les reprend.
+  const [served, setServed] = useState(initialSettings);
+  if (served !== initialSettings) {
+    setServed(initialSettings);
+    setSettings(initialSettings);
+  }
+  // Le style de l'espace suit les réglages relus, sans rechargement.
+  useEffect(() => {
+    document.documentElement.dataset.style = settings.appearance?.style ?? 'classic';
+  }, [settings.appearance?.style]);
+  useEffect(() => {
+    let alive = true;
+    const refresh = () => {
+      if (document.visibilityState !== 'visible') return;
+      void refreshCompanySettingsAction()
+        .then((fresh) => {
+          if (alive && fresh) setSettings((current) => (JSON.stringify(current) === JSON.stringify(fresh) ? current : fresh));
+        })
+        .catch(() => undefined);
+    };
+    const timer = window.setInterval(refresh, 60_000);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      alive = false;
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, []);
 
   const previewBrand = useCallback((brand: BrandColors | null, theme?: ThemeOverrides) => {
     applyPreview(brand, theme);

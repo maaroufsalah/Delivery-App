@@ -28,7 +28,10 @@ import { isPlatformHost } from '@/lib/platform-domain';
 export async function getCompanySettings(): Promise<CompanySettings> {
   try {
     // Une minute de cache : la marque change à peine plus souvent qu'un logo.
-    return await publicFetch<CompanySettings>('/public/company', { revalidate: 60 });
+    // 10 s (et non plus 60) : les interrupteurs de fonctionnalités voyagent avec la marque (Identité Wimo, point 0).
+    return await publicFetch<CompanySettings>('/public/company', {
+      revalidate: Number(process.env.FEATURES_CACHE_SECONDS ?? 10),
+    });
   } catch (error) {
     /*
      * Deux replis délibérés. Le layout racine appelle cette fonction sur

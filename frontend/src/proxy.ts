@@ -1,4 +1,10 @@
-import { backOfficeRedirect, requiresSession, withoutLocale } from '@delivery/shared';
+import {
+  backOfficeRedirect,
+  type FeatureFlags,
+  isPathEnabled,
+  requiresSession,
+  withoutLocale,
+} from '@delivery/shared';
 import createMiddleware from 'next-intl/middleware';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
@@ -144,6 +150,35 @@ const API_URL = (
   'http://localhost:3001/api'
 ).replace(/\/$/, '');
 
+/**
+ * LES FONCTIONNALITÉS CACHÉES — chantier « Identité Wimo », point 0. Une URL d'une fonctionnalité cachée
+ * (Paramètres > Fonctionnalités) renvoie au tableau de bord de l'espace, CÔTÉ SERVEUR : un onglet resté ouvert
+ * ou une adresse tapée à la main ne passe plus. Lu dans `/public/company`, gardé en mémoire
+ * `FEATURES_CACHE_SECONDS` (10 s par défaut) : le débit public de l'API est partagé par tout le web.
+ */
+const FEATURES_TTL_MS = Number(process.env.FEATURES_CACHE_SECONDS ?? 10) * 1000;
+const featureCache = new Map<string, { at: number; flags: FeatureFlags }>();
+
+async function featureFlagsOf(request: NextRequest): Promise<FeatureFlags> {
+  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? '';
+  const cached = featureCache.get(host);
+  if (cached && Date.now() - cached.at < FEATURES_TTL_MS) return cached.flags;
+  try {
+    const response = await fetch(`${API_URL}/public/company`, {
+      headers: host ? { accept: 'application/json', 'x-forwarded-host': host } : { accept: 'application/json' },
+      cache: 'no-store',
+    });
+    if (!response.ok) return cached?.flags ?? {};
+    const body = (await response.json()) as { features?: FeatureFlags };
+    const flags = body.features ?? {};
+    featureCache.set(host, { at: Date.now(), flags });
+    return flags;
+  } catch {
+    // API injoignable : on ne bloque rien, le layout et l'API décideront.
+    return cached?.flags ?? {};
+  }
+}
+
 export default async function proxy(request: NextRequest) {
   /*
    * Une URL sans préfixe de langue + un choix en cookie = on honore le choix.
@@ -217,6 +252,15 @@ export default async function proxy(request: NextRequest) {
    * avec un jeton périmé, et perdait au passage le `Set-Cookie` tout neuf.
    */
   const claims = claimsOf(request.cookies.get(ACCESS_COOKIE)?.value);
+
+  if (claims && !isPathEnabled(await featureFlagsOf(request), request.nextUrl.pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `${localePrefix(request)}${claims.courierId ? '/me' : '/dashboard'}`;
+    url.search = '';
+    const redirect = NextResponse.redirect(url);
+    for (const cookie of session.setCookies) redirect.headers.append('set-cookie', cookie);
+    return redirect;
+  }
 
   if (claims) {
     const path = withoutLocale(request.nextUrl.pathname, routing.locales);
