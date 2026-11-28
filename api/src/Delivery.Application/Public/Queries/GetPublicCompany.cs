@@ -1,5 +1,6 @@
 using Delivery.Application.Common.Interfaces;
 using Delivery.Application.Common.Models;
+using Delivery.Application.Appearance;
 using Delivery.Application.Features;
 using Delivery.Application.Settings;
 using Delivery.Application.Settings.Dtos;
@@ -32,7 +33,14 @@ internal sealed class GetPublicCompanyHandler(IAppDbContext db, IConfiguration c
             ProLegalName = null,
             ProTaxId = null,
             // `features` : les interrupteurs lus au démarrage par le web et le mobile (sans nouvel APK).
-            Extra = new Dictionary<string, object?> { ["environmentLabel"] = label, ["features"] = await FeatureState.MapAsync(db, cancellationToken) },
+            Extra = new Dictionary<string, object?>
+            {
+                ["environmentLabel"] = label,
+                ["features"] = await FeatureState.MapAsync(db, cancellationToken),
+                // Identité visuelle : position du compte, icônes, style, libellés personnalisés (affichage seulement).
+                ["appearance"] = await AppearanceCatalog.AppearanceAsync(db, cancellationToken),
+                ["labels"] = await AppearanceCatalog.LabelsAsync(db, cancellationToken),
+            },
         };
     }
 }

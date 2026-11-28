@@ -75,6 +75,40 @@ public sealed class FeaturesContractTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task Identity_presets_and_labels_reach_every_client_and_stay_with_the_administration()
+    {
+        var world = await DeliveryNotesContractTests.WorldAsync(factory);
+        try
+        {
+            (await world.Seller.PostAsJsonAsync("/api/settings/identity-preset", new { preset = "wimo" })).StatusCode.ShouldBe(HttpStatusCode.Forbidden);
+            (await world.Admin.PostAsJsonAsync("/api/settings/identity-preset", new { preset = "rose" })).StatusCode.ShouldBe(HttpStatusCode.UnprocessableEntity);
+            (await world.Admin.PutAsJsonAsync("/api/settings/appearance", new { style = "neon" })).StatusCode.ShouldBe(HttpStatusCode.UnprocessableEntity);
+
+            var wimo = await (await world.Admin.PostAsJsonAsync("/api/settings/identity-preset", new { preset = "wimo" })).JsonAsync();
+            wimo.GetProperty("iconSet").GetString().ShouldBe("wimo");
+            var company = await (await factory.CreateClient().GetAsync("/api/public/company")).JsonAsync();
+            company.GetProperty("appearance").GetProperty("accountPosition").GetString().ShouldBe("top");
+            company.GetProperty("appearance").GetProperty("style").GetString().ShouldBe("wimo");
+            company.GetProperty("labels").GetProperty("nav.items.clients").GetProperty("fr").GetString().ShouldBe("Gestion clients");
+            company.GetProperty("labels").GetProperty("status.picked-up").GetProperty("fr").GetString().ShouldBe("Colis Ramassée");
+
+            var edited = await (await world.Admin.PutAsJsonAsync("/api/settings/labels",
+                new { labels = new Dictionary<string, object> { ["nav.items.parcels"] = new { fr = "Mes envois", ar = "", en = (string?)null } } })).JsonAsync();
+            edited.GetProperty("labels").GetProperty("nav.items.parcels").GetProperty("fr").GetString().ShouldBe("Mes envois");
+            edited.GetProperty("labels").EnumerateObject().Count().ShouldBe(1);
+            (await world.Admin.PutAsJsonAsync("/api/settings/labels", new { labels = new Dictionary<string, object> { ["../x"] = new { fr = "x" } } })).StatusCode.ShouldBe(HttpStatusCode.UnprocessableEntity);
+
+            var classic = await (await world.Admin.PostAsJsonAsync("/api/settings/identity-preset", new { preset = "classique" })).JsonAsync();
+            classic.GetProperty("accountPosition").GetString().ShouldBe("sidebar");
+            classic.GetProperty("labels").EnumerateObject().Count().ShouldBe(0);
+        }
+        finally
+        {
+            await world.Admin.PostAsJsonAsync("/api/settings/identity-preset", new { preset = "classique" });
+        }
+    }
+
+    [Fact]
     public async Task A_hidden_feature_closes_its_writes_keeps_its_reads_and_reaches_every_client()
     {
         var world = await DeliveryNotesContractTests.WorldAsync(factory);
