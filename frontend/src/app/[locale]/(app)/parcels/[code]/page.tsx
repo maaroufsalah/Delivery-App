@@ -108,7 +108,8 @@ export default async function ParcelDetailPage({ params }: { params: Params }) {
    * vendeur que sa propre fiche.
    */
   const directory = await getClients().catch(() => []);
-  const sellerIsPro = directory.find((client) => client.id === parcel.clientId)?.isPro ?? false;
+  const sellerIsPro =
+    directory.find((client) => client.id === parcel.clientId)?.isPro ?? false;
 
   /*
    * LOT I (D-210, D-211). « Annuler la livraison » à l'administrateur seul, sur

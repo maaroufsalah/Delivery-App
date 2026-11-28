@@ -213,40 +213,43 @@ const optionalProfileText = (max: number) => z.string().trim().max(max).nullable
  * La forme NUE, avant le contrôle croisé — c'est elle que le PATCH rend
  * partielle. `z.object().partial()` ne s'applique pas après un `.refine()`.
  */
-const companySettingsObject = z.object({
-  name: z.string().trim().min(2, 'too-short').max(60),
-  /** Lot D, D2 (D-189) : obligatoire, 20 caractères au plus. */
-  shortName: z.string().trim().min(1, 'required').max(SHORT_NAME_MAX, 'too-long'),
-  logo: logoSchema,
-  /** Vide ou `null` : pas de fond, le logo s'affiche tel quel. */
-  logoBackground: z.union([hexColorSchema, z.literal(''), z.null()]).optional(),
-  primaryColor: hexColorSchema,
-  secondaryColor: hexColorSchema,
-  currency: z.enum(SUPPORTED_CURRENCIES),
-  country: z.enum(SUPPORTED_COUNTRIES),
-  timeZone: z.enum(SUPPORTED_TIME_ZONES),
-  locales: z.array(z.enum(LOCALES)).min(1, 'at-least-one-locale'),
-  defaultLocale: z.enum(LOCALES),
-  // Le thème avancé voyage avec la configuration société, mais s'édite sur son
-  // propre écran : le formulaire Société ne l'envoie pas, d'où l'option.
-  /* --- Profil de la société (C8 bloc 3) — tout est facultatif -------------- */
-  legalName: optionalProfileText(160),
-  taxId: optionalProfileText(40),
-  rc: optionalProfileText(60),
-  /** D-175 — l'identité des factures pro, facultative. */
-  proLegalName: optionalProfileText(160),
-  proTaxId: optionalProfileText(40),
-  address: optionalProfileText(200),
-  city: optionalProfileText(80),
-  phone: optionalProfileText(40),
-  /** Vide accepté : un tenant en essai n'a pas encore d'adresse de contact. */
-  email: z
-    .union([z.string().trim().toLowerCase().email('invalid-email'), z.literal(''), z.null()])
-    .optional(),
-  website: z.union([z.string().trim().url('invalid-url'), z.literal(''), z.null()]).optional(),
+const companySettingsObject = z
+  .object({
+    name: z.string().trim().min(2, 'too-short').max(60),
+    /** Lot D, D2 (D-189) : obligatoire, 20 caractères au plus. */
+    shortName: z.string().trim().min(1, 'required').max(SHORT_NAME_MAX, 'too-long'),
+    logo: logoSchema,
+    /** Vide ou `null` : pas de fond, le logo s'affiche tel quel. */
+    logoBackground: z.union([hexColorSchema, z.literal(''), z.null()]).optional(),
+    primaryColor: hexColorSchema,
+    secondaryColor: hexColorSchema,
+    currency: z.enum(SUPPORTED_CURRENCIES),
+    country: z.enum(SUPPORTED_COUNTRIES),
+    timeZone: z.enum(SUPPORTED_TIME_ZONES),
+    locales: z.array(z.enum(LOCALES)).min(1, 'at-least-one-locale'),
+    defaultLocale: z.enum(LOCALES),
+    // Le thème avancé voyage avec la configuration société, mais s'édite sur son
+    // propre écran : le formulaire Société ne l'envoie pas, d'où l'option.
+    /* --- Profil de la société (C8 bloc 3) — tout est facultatif -------------- */
+    legalName: optionalProfileText(160),
+    taxId: optionalProfileText(40),
+    rc: optionalProfileText(60),
+    /** D-175 — l'identité des factures pro, facultative. */
+    proLegalName: optionalProfileText(160),
+    proTaxId: optionalProfileText(40),
+    address: optionalProfileText(200),
+    city: optionalProfileText(80),
+    phone: optionalProfileText(40),
+    /** Vide accepté : un tenant en essai n'a pas encore d'adresse de contact. */
+    email: z
+      .union([z.string().trim().toLowerCase().email('invalid-email'), z.literal(''), z.null()])
+      .optional(),
+    website: z
+      .union([z.string().trim().url('invalid-url'), z.literal(''), z.null()])
+      .optional(),
 
-  theme: themeOverridesSchema.optional(),
-});
+    theme: themeOverridesSchema.optional(),
+  });
 
 export const companySettingsSchema = companySettingsObject
   // Une langue par défaut désactivée laisserait l'application sans point d'entrée.

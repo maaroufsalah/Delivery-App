@@ -380,9 +380,7 @@ export function ClientDetail({
                   startInternalTransition(async () => {
                     const result = await setClientInternalAction(client.id, next);
                     if (result.ok) {
-                      toast.success(
-                        next ? tDetail('internalEnabled') : tDetail('internalDisabled'),
-                      );
+                      toast.success(next ? tDetail('internalEnabled') : tDetail('internalDisabled'));
                       router.refresh();
                     } else {
                       setIsInternal(!next);

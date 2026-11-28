@@ -125,7 +125,8 @@ export function InvoicesScreen({
     [page.items, timeZone],
   );
   const [folded, setFolded] = useState<Record<string, boolean>>({});
-  const isOpen = (day: string) => folded[day] ?? (day === INVOICE_DRAFT_DAY || day === latestDay);
+  const isOpen = (day: string) =>
+    folded[day] ?? (day === INVOICE_DRAFT_DAY || day === latestDay);
 
   const [search, setSearch] = useUrlSearch(setFilter, param('search'));
   const [creating, setCreating] = useState(false);
