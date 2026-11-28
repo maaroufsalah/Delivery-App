@@ -1,7 +1,7 @@
 import { Building2 } from 'lucide-react-native';
 import { Redirect, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Text, View } from '@/theme/rn-text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useI18n } from '@/i18n';
 import { isValidSlug, saveSlug } from '@/lib/tenant';

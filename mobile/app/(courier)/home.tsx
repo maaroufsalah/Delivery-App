@@ -14,7 +14,7 @@ import {
   Warehouse,
 } from 'lucide-react-native';
 import { useState } from 'react';
-import { Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, Text, View } from '@/theme/rn-text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { usePullToRefresh } from '@/lib/use-pull-to-refresh';
 import { useI18n } from '@/i18n';
@@ -41,6 +41,7 @@ import { useFeature, useTenantTheme } from '@/theme/tenant-theme';
 import { NewsSheet } from '@/components/news-sheet';
 import { Skeleton } from '@/ui';
 import { AppIcon } from '@/components/app-icon';
+import { useWimoStyle, WIMO_SHADOW } from '@/theme/wimo-style';
 
 /**
  * L'ACCUEIL DU LIVREUR, v2 — chantier « Accueil et menu bas livreur
@@ -72,7 +73,10 @@ export default function CourierHome() {
   const insets = useSafeAreaInsets();
   const { profile } = useSession();
   const { brand, tokens, scheme } = useTenantTheme();
-  const surface = courierSurface(scheme, tokens);
+  // Style Wimo (Paramètres > Apparence) : autre en-tête et autres surfaces ; mêmes chiffres, mêmes portes.
+  const wimo = useWimoStyle();
+  const surface = courierSurface(scheme, tokens, wimo);
+  const cardShadow = wimo ? WIMO_SHADOW : SOFT_SHADOW;
 
   const me = useMe();
   const active = useRoutes('active');
@@ -213,98 +217,119 @@ export default function CourierHome() {
         contentContainerClassName="pb-8"
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.refresh} />}
       >
-        {/* --- L'en-tête, couleur du tenant, à plat --- */}
-        <View
-          style={{
-            backgroundColor: tokens.primary,
-            paddingTop: insets.top + 12,
-            paddingBottom: 56,
-          }}
-          className="px-5"
-        >
-          <View className="flex-row items-center gap-3">
-            <View
-              accessibilityElementsHidden
-              className="h-12 w-12 items-center justify-center rounded-full"
-              style={{ backgroundColor: 'rgba(255,255,255,0.22)' }}
-            >
-              <Text
-                className="text-[18px] font-bold"
-                style={{ color: tokens['primary-foreground'] }}
-              >
-                {initialsOf(profile?.firstName, profile?.lastName)}
-              </Text>
-            </View>
-
-            <View className="flex-1 gap-0.5">
-              <Text
-                className="text-[20px] font-bold"
-                style={{ color: tokens['primary-foreground'] }}
-                numberOfLines={1}
-              >
-                {fullName}
-              </Text>
-              <Text
-                className="text-[14px]"
-                style={{ color: tokens['primary-foreground'], opacity: 0.85 }}
-                numberOfLines={1}
-              >
-                {subtitle}
-              </Text>
-            </View>
-
-            {/*
-              La cloche : le point ne s'allume que s'il y a quelque chose à
-              lire — une pastille permanente cesse d'être un signal au bout de
-              deux jours.
-            */}
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('home.notifications')}
-              onPress={() => setNewsOpen(true)}
-              className="min-h-11 min-w-11 items-center justify-center rounded-full"
-              hitSlop={8}
-              style={{ backgroundColor: 'rgba(255,255,255,0.18)' }}
-            >
-              <Bell size={22} color={tokens['primary-foreground']} />
-              {news.data && news.data.length > 0 ? (
-                <View
-                  className="absolute end-2.5 top-2.5 h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: tokens.warning }}
-                />
-              ) : null}
-            </Pressable>
-          </View>
-        </View>
-
-        {/* --- Le bandeau des trois chiffres, à cheval sur l'en-tête --- */}
-        <View className="-mt-10 px-5">
+        {wimo ? (
+          <WimoHeader
+            insetTop={insets.top}
+            hello={t('home.wimo.hello', { name: profile?.firstName ?? fullName })}
+            subtitle={subtitle}
+            initials={initialsOf(profile?.firstName, profile?.lastName)}
+            today={t('home.wimo.today')}
+            bellLabel={t('home.notifications')}
+            unread={Boolean(news.data && news.data.length > 0)}
+            onBell={() => setNewsOpen(true)}
+            figures={[
+              { key: 'deliver', icon: Truck, label: t('home.figures.toDeliverToday'), value: loading ? null : String(figures.toDeliver) },
+              { key: 'pickups', icon: Warehouse, label: t('home.figures.pickupsToDo'), value: loading ? null : pickupsToDo === null ? '—' : String(pickupsToDo) },
+              { key: 'cash', icon: Banknote, label: t('home.figures.cashInHand'), value: loading ? null : money(cashInHand) },
+            ]}
+          />
+        ) : (
+          <>
+          {/* --- L'en-tête, couleur du tenant, à plat --- */}
           <View
-            className="flex-row rounded-[20px] px-2 py-4"
-            style={[{ backgroundColor: surface.card }, SOFT_SHADOW]}
+            style={{
+              backgroundColor: tokens.primary,
+              paddingTop: insets.top + 12,
+              paddingBottom: 56,
+            }}
+            className="px-5"
           >
-            <Figure
-              label={t('home.figures.toDeliverToday')}
-              value={loading ? null : String(figures.toDeliver)}
-              color={surface.text}
-              muted={surface.muted}
-            />
-            <View className="w-px self-stretch" style={{ backgroundColor: surface.border }} />
-            <Figure
-              label={t('home.figures.pickupsToDo')}
-              value={loading ? null : pickupsToDo === null ? '—' : String(pickupsToDo)}
-              color={surface.text}
-              muted={surface.muted}
-            />
-            <View className="w-px self-stretch" style={{ backgroundColor: surface.border }} />
-            <Figure
-              label={t('home.figures.cashInHand')}
-              value={loading ? null : money(cashInHand)}
-              color={surface.text}
-              muted={surface.muted}
-            />
+            <View className="flex-row items-center gap-3">
+              <View
+                accessibilityElementsHidden
+                className="h-12 w-12 items-center justify-center rounded-full"
+                style={{ backgroundColor: 'rgba(255,255,255,0.22)' }}
+              >
+                <Text
+                  className="text-[18px] font-bold"
+                  style={{ color: tokens['primary-foreground'] }}
+                >
+                  {initialsOf(profile?.firstName, profile?.lastName)}
+                </Text>
+              </View>
+
+              <View className="flex-1 gap-0.5">
+                <Text
+                  className="text-[20px] font-bold"
+                  style={{ color: tokens['primary-foreground'] }}
+                  numberOfLines={1}
+                >
+                  {fullName}
+                </Text>
+                <Text
+                  className="text-[14px]"
+                  style={{ color: tokens['primary-foreground'], opacity: 0.85 }}
+                  numberOfLines={1}
+                >
+                  {subtitle}
+                </Text>
+              </View>
+
+              {/*
+                La cloche : le point ne s'allume que s'il y a quelque chose à
+                lire — une pastille permanente cesse d'être un signal au bout de
+                deux jours.
+              */}
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t('home.notifications')}
+                onPress={() => setNewsOpen(true)}
+                className="min-h-11 min-w-11 items-center justify-center rounded-full"
+                hitSlop={8}
+                style={{ backgroundColor: 'rgba(255,255,255,0.18)' }}
+              >
+                <Bell size={22} color={tokens['primary-foreground']} />
+                {news.data && news.data.length > 0 ? (
+                  <View
+                    className="absolute end-2.5 top-2.5 h-2.5 w-2.5 rounded-full"
+                    style={{ backgroundColor: tokens.warning }}
+                  />
+                ) : null}
+              </Pressable>
+            </View>
           </View>
-        </View>
+
+          {/* --- Le bandeau des trois chiffres, à cheval sur l'en-tête --- */}
+          <View className="-mt-10 px-5">
+            <View
+              className="flex-row rounded-[20px] px-2 py-4"
+              style={[{ backgroundColor: surface.card }, SOFT_SHADOW]}
+            >
+              <Figure
+                label={t('home.figures.toDeliverToday')}
+                value={loading ? null : String(figures.toDeliver)}
+                color={surface.text}
+                muted={surface.muted}
+              />
+              <View className="w-px self-stretch" style={{ backgroundColor: surface.border }} />
+              <Figure
+                label={t('home.figures.pickupsToDo')}
+                value={loading ? null : pickupsToDo === null ? '—' : String(pickupsToDo)}
+                color={surface.text}
+                muted={surface.muted}
+              />
+              <View className="w-px self-stretch" style={{ backgroundColor: surface.border }} />
+              <Figure
+                label={t('home.figures.cashInHand')}
+                value={loading ? null : money(cashInHand)}
+                color={surface.text}
+                muted={surface.muted}
+              />
+            </View>
+          </View>
+
+          </>
+        )}
 
         {/* --- Six portes --- */}
         <View className="gap-3 px-5 pt-6">
@@ -324,10 +349,10 @@ export default function CourierHome() {
                   accessibilityLabel={tile.title}
                   accessibilityHint={tile.hint}
                   onPress={() => router.push(tile.href as never)}
-                  className="mb-3 w-[48%] rounded-[20px] p-4"
+                  className={`mb-3 w-[48%] p-4 ${wimo ? 'rounded-[16px]' : 'rounded-[20px]'}`}
                   style={({ pressed }) => [
                     { backgroundColor: surface.card, minHeight: 148 },
-                    SOFT_SHADOW,
+                    cardShadow,
                     pressed ? { opacity: 0.85 } : null,
                   ]}
                 >
@@ -412,6 +437,103 @@ function Figure({
       <Text className="text-center text-[12px]" style={{ color: muted }} numberOfLines={2}>
         {label}
       </Text>
+    </View>
+  );
+}
+
+/**
+ * L'EN-TÊTE D'ACCUEIL « WIMO » : un bandeau bleu arrondi en bas, la salutation, la cloche, puis les chiffres du
+ * jour en cartes horizontales (les mêmes trois chiffres que l'en-tête classique, dans le même ordre).
+ */
+function WimoHeader({
+  insetTop,
+  hello,
+  subtitle,
+  initials,
+  today,
+  bellLabel,
+  unread,
+  onBell,
+  figures,
+}: {
+  insetTop: number;
+  hello: string;
+  subtitle: string;
+  initials: string;
+  today: string;
+  bellLabel: string;
+  unread: boolean;
+  onBell: () => void;
+  figures: { key: string; icon: LucideIcon; label: string; value: string | null }[];
+}) {
+  const { tokens } = useTenantTheme();
+  const onBrand = tokens['primary-foreground'];
+
+  return (
+    <View
+      testID="wimo-home-header"
+      className="rounded-b-[28px] pb-5"
+      style={{ backgroundColor: tokens.primary, paddingTop: insetTop + 14 }}
+    >
+      <View className="flex-row items-center gap-3 px-5">
+        <View className="flex-1 gap-0.5">
+          <Text className="text-[22px] font-bold" style={{ color: onBrand }} numberOfLines={1}>
+            {hello}
+          </Text>
+          <Text className="text-[14px]" style={{ color: onBrand, opacity: 0.8 }} numberOfLines={1}>
+            {subtitle}
+          </Text>
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={bellLabel}
+          onPress={onBell}
+          className="min-h-11 min-w-11 items-center justify-center rounded-2xl"
+          hitSlop={8}
+          style={{ backgroundColor: 'rgba(255,255,255,0.16)' }}
+        >
+          <AppIcon icon={Bell} size={22} color={onBrand} />
+          {unread ? (
+            <View className="absolute end-2.5 top-2.5 h-2.5 w-2.5 rounded-full" style={{ backgroundColor: tokens.warning }} />
+          ) : null}
+        </Pressable>
+        <View
+          accessibilityElementsHidden
+          className="h-11 w-11 items-center justify-center rounded-2xl"
+          style={{ backgroundColor: onBrand }}
+        >
+          <Text className="text-[16px] font-bold" style={{ color: tokens.primary }}>
+            {initials}
+          </Text>
+        </View>
+      </View>
+
+      <Text className="mt-5 px-5 text-[13px] font-semibold uppercase" style={{ color: onBrand, opacity: 0.75, letterSpacing: 1.2 }}>
+        {today}
+      </Text>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-3 px-5 pt-2.5">
+        {figures.map((figure) => (
+          <View
+            key={figure.key}
+            className="w-[150px] gap-2 rounded-[18px] p-3.5"
+            style={{ backgroundColor: 'rgba(255,255,255,0.14)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.2)' }}
+          >
+            <View className="h-9 w-9 items-center justify-center rounded-xl" style={{ backgroundColor: onBrand }}>
+              <AppIcon icon={figure.icon} size={19} color={tokens.primary} />
+            </View>
+            {figure.value === null ? (
+              <Skeleton className="h-7 w-14" />
+            ) : (
+              <Text className="text-[22px] font-bold tabular-nums" style={{ color: onBrand }} numberOfLines={1}>
+                {figure.value}
+              </Text>
+            )}
+            <Text className="text-[12px]" style={{ color: onBrand, opacity: 0.85 }} numberOfLines={2}>
+              {figure.label}
+            </Text>
+          </View>
+        ))}
+      </ScrollView>
     </View>
   );
 }

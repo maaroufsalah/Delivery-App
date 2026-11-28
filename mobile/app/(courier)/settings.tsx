@@ -1,5 +1,5 @@
 import { ChevronRight, LogOut } from 'lucide-react-native';
-import { Linking, Pressable, ScrollView, Text } from 'react-native';
+import { Linking, Pressable, ScrollView, Text } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import { useSession } from '@/lib/session';
 import { SettingsControls } from '@/components/settings-controls';

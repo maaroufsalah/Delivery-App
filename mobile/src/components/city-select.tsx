@@ -1,7 +1,7 @@
 import { type CitySearchable, searchCities } from '@delivery/shared';
 import { Check, ChevronDown } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import { Field, Sheet } from '@/ui';
 

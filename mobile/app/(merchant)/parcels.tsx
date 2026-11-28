@@ -2,7 +2,7 @@ import { getParcelStatus, PARCEL_STATUS_GROUPS } from '@delivery/shared';
 import { useRouter } from 'expo-router';
 import { PackageSearch, Truck } from 'lucide-react-native';
 import { useState } from 'react';
-import { FlatList, RefreshControl, ScrollView, Text, View } from 'react-native';
+import { FlatList, RefreshControl, ScrollView, Text, View } from '@/theme/rn-text';
 import { usePullToRefresh } from '@/lib/use-pull-to-refresh';
 import { useI18n } from '@/i18n';
 import { useParcels } from '@/lib/merchant';

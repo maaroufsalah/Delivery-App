@@ -16,7 +16,7 @@ import {
   Wallet,
 } from 'lucide-react-native';
 import { useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import { useClaims } from '@/lib/claims';
 import { useMe } from '@/lib/courier';

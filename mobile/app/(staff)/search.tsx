@@ -2,7 +2,7 @@ import { getParcelStatus } from '@delivery/shared';
 import { useRouter } from 'expo-router';
 import { SearchX } from 'lucide-react-native';
 import { useState } from 'react';
-import { FlatList, Pressable, Text, View } from 'react-native';
+import { FlatList, Pressable, Text, View } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import { useSearch } from '@/lib/staff';
 import { Card, EmptyState, Field, Screen, SkeletonCard, StatusBadge } from '@/ui';

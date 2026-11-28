@@ -66,6 +66,7 @@ export async function updateAppearanceAction(input: unknown): Promise<Referentia
   if (typeof body.accountPosition === 'string' && POSITIONS.includes(body.accountPosition)) payload.accountPosition = body.accountPosition;
   if (typeof body.iconSet === 'string' && SETS.includes(body.iconSet)) payload.iconSet = body.iconSet;
   if (typeof body.style === 'string' && SETS.includes(body.style)) payload.style = body.style;
+  if (typeof body.mobileAppUrl === 'string' && body.mobileAppUrl.length <= 500) payload.mobileAppUrl = body.mobileAppUrl.trim();
   try {
     const saved = await updateAppearanceSettings(payload);
     revalidatePath('/', 'layout');

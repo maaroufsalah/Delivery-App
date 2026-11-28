@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { ArrowLeft, Banknote, Check } from 'lucide-react-native';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from '@/theme/rn-text';
 import type { RemittanceStage } from '@delivery/shared';
 import { useI18n } from '@/i18n';
 import { describeActionError } from '@/lib/use-action';

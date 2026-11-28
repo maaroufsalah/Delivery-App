@@ -11,6 +11,11 @@ on:
         default: preview
         type: choice
         options: [preview, production-apk]
+      publish:
+        description: Publier l'APK derrière le lien fixe (https://new.wimodelivery.ma/app/wimo-delivery.apk)
+        required: true
+        default: true
+        type: boolean
 
 concurrency:
   group: mobile-apk
@@ -45,3 +50,24 @@ jobs:
           eas build --platform android --profile "${{ inputs.profile }}" --non-interactive --wait --json > build.json
           cat build.json
           jq -r '.[0] | "Build \(.id) | versionCode \(.appBuildVersion) | version \(.appVersion) | \(.status)\nAPK \(.artifacts.buildUrl)\nhttps://expo.dev/accounts/maaroufsalaheddine/projects/wimo-delivery/builds/\(.id)"' build.json | tee -a "$GITHUB_STEP_SUMMARY"
+      # LE LIEN FIXE : l'APK est copié sur le serveur sous `wimo-delivery.apk` (l'ancien devient
+      # `wimo-delivery-previous.apk`, `version.json` est réécrit). Clé de dépôt dédiée, dont la seule commande
+      # permise est `deploy/apk-receive.sh` (commande forcée) : elle ne peut rien faire d'autre que ce dépôt.
+      - name: Publier derrière le lien fixe
+        if: ${{ inputs.publish }}
+        env:
+          KEY: ${{ secrets.APK_UPLOAD_KEY }}
+          KNOWN_HOSTS: ${{ secrets.APK_UPLOAD_KNOWN_HOSTS }}
+          TARGET: ${{ secrets.APK_UPLOAD_TARGET }}
+          PORT: ${{ secrets.APK_UPLOAD_PORT }}
+        run: |
+          url="$(jq -r '.[0].artifacts.buildUrl' build.json)"
+          version="$(jq -r '.[0].appBuildVersion' build.json)"
+          build="$(jq -r '.[0].id' build.json)"
+          curl -fsSL --retry 3 -o app.apk "$url"
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/apk_upload && chmod 600 ~/.ssh/apk_upload
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/apk_upload -p "$PORT" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "$TARGET" "upload $version $build" < app.apk | tee -a "$GITHUB_STEP_SUMMARY"
+          rm -f ~/.ssh/apk_upload
+          echo "Lien : https://new.wimodelivery.ma/app/wimo-delivery.apk" | tee -a "$GITHUB_STEP_SUMMARY"

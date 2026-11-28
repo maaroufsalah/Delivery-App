@@ -7,7 +7,7 @@ import {
 import { useRouter } from 'expo-router';
 import { Boxes, PackageCheck, Phone, ScanLine } from 'lucide-react-native';
 import { memo, useCallback, useMemo, useState } from 'react';
-import { FlatList, Linking, Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
+import { FlatList, Linking, Pressable, RefreshControl, ScrollView, Text, View } from '@/theme/rn-text';
 import { CartonTotal } from '@/components/carton-count';
 import { CircuitCard } from '@/components/circuit-card';
 import { DeliverPanel } from '@/components/deliver-panel';

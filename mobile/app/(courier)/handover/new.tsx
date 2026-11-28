@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { useFreshKey } from '@/lib/use-fresh-key';
 import { Camera, Check, PackageX, Search } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, Text, TextInput, View } from '@/theme/rn-text';
 import { CartonTag, CartonTotal } from '@/components/carton-count';
 import { useI18n } from '@/i18n';
 import { describeActionError } from '@/lib/use-action';

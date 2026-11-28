@@ -1,5 +1,5 @@
 import { Bell } from 'lucide-react-native';
-import { Text, View } from 'react-native';
+import { Text, View } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import { useAnnouncements } from '@/lib/courier';
 import { formatStamp } from '@/lib/datetime';

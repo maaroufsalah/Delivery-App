@@ -3,7 +3,7 @@ import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
 import { ScanLine } from 'lucide-react-native';
 import { useRef, useState } from 'react';
-import { Text, View } from 'react-native';
+import { Text, View } from '@/theme/rn-text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useI18n } from '@/i18n';
 import { Button } from '@/ui';

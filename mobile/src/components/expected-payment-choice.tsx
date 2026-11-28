@@ -1,5 +1,5 @@
 import { EXPECTED_PAYMENTS, type ExpectedPayment } from '@delivery/shared';
-import { Text, View } from 'react-native';
+import { Text, View } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import { Chip } from '@/ui';
 

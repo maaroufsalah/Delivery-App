@@ -2,7 +2,7 @@ import { type MerchantCompany, phoneSchema } from '@delivery/shared';
 import { useRouter } from 'expo-router';
 import { useFreshKey } from '@/lib/use-fresh-key';
 import { useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, View } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import { CitySelect } from '@/components/city-select';
 import { useCities, useCompany, useUpdateCompany } from '@/lib/merchant';

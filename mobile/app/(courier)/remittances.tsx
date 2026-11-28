@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { Banknote, Lock } from 'lucide-react-native';
 import { useRef, useState } from 'react';
-import { Alert, FlatList, RefreshControl, Text, View } from 'react-native';
+import { Alert, FlatList, RefreshControl, Text, View } from '@/theme/rn-text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { RemittanceDetail, RemittanceListItem, RemittanceStage } from '@delivery/shared';
 import { ActionFeedbackLine, type Feedback } from '@/components/action-feedback';

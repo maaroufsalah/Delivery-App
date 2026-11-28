@@ -28,6 +28,10 @@ public sealed class PublicController(ISender sender) : ApiControllerBase(sender)
     public Task<IActionResult> MobileConfig() => Ok(new GetMobileConfigQuery());
 
     [Public]
+    [HttpGet("mobile-app/qr")]
+    public Task<IActionResult> MobileAppQr() => FileOf(new GetMobileAppQrQuery());
+
+    [Public]
     [HttpGet("cities")]
     public Task<IActionResult> Cities() => Ok(new GetPublicCitiesQuery());
 

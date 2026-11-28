@@ -203,6 +203,10 @@ fi
 if [ "$CLEANUP" = 0 ]; then
   step "Nettoyage : désactivé (--no-cleanup)"
   echo "Données gardées : vendeur « Boutique $RUN », colis ${PARCEL:-}, facture ${INVOICE:-}, réclamation ${CLAIM:-}."
+  # Le compte livreur gardé, pour les captures du mobile en CI (`RECETTE_ENV_OUT`, fichier à part, jamais affiché).
+  [ -n "${RECETTE_ENV_OUT:-}" ] && printf 'COURIER_EMAIL=%q
+COURIER_PASSWORD=%q
+' "$COURIER_EMAIL" "$PASSWORD" >"$RECETTE_ENV_OUT"
 elif [ -n "$CLEANUP_PSQL" ]; then
   step "Nettoyage : tout ce que la recette a créé est supprimé en base"
   # Instantanés des compteurs par l'entrée standard : des milliers de lignes après une reprise, trop longs pour la ligne de commande.

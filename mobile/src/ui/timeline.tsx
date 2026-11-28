@@ -1,4 +1,4 @@
-import { Text, View } from 'react-native';
+import { Text, View } from '@/theme/rn-text';
 import { useTokens } from '@/theme/tenant-theme';
 
 export interface TimelineEntry {

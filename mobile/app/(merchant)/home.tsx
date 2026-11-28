@@ -11,7 +11,7 @@ import {
 } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, Text, View } from '@/theme/rn-text';
 import { getParcelStatus, MERCHANT_PARCEL_BUCKET_KEYS } from '@delivery/shared';
 import { usePullToRefresh } from '@/lib/use-pull-to-refresh';
 import { useI18n, type MessageKey } from '@/i18n';

@@ -1,9 +1,10 @@
 import * as Haptics from 'expo-haptics';
 import type { LucideIcon } from 'lucide-react-native';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from '@/theme/rn-text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTokens } from '@/theme/tenant-theme';
 import { AppIcon } from '@/components/app-icon';
+import { useWimoStyle } from '@/theme/wimo-style';
 
 export interface BottomBarItem {
   key: string;
@@ -65,12 +66,21 @@ export function BottomBar({
    * l'écran du bouton lui-même, il est posé à plat et la bande disparaît.
    */
   const raisedShown = items.some((item) => item.raised && item.key !== active);
+  /*
+   * STYLE WIMO (Paramètres > Apparence) : barre bleue (primaire), icônes blanches, l'onglet actif dans une
+   * pastille blanche ; le bouton central devient blanc. Les destinations et les gestes ne changent pas.
+   */
+  const wimo = useWimoStyle();
+  const onBar = tokens['primary-foreground'];
 
   return (
     <View style={{ paddingTop: raisedShown ? lift : 0, backgroundColor: tokens.background }}>
       <View
-        className="flex-row items-end justify-around border-t border-border bg-card px-1"
-        style={{ paddingBottom: Math.max(insets.bottom, 8), paddingTop: 6 }}
+        className={wimo ? 'flex-row items-end justify-around rounded-t-[22px] px-1' : 'flex-row items-end justify-around border-t border-border bg-card px-1'}
+        style={[
+          { paddingBottom: Math.max(insets.bottom, 8), paddingTop: wimo ? 8 : 6 },
+          wimo ? { backgroundColor: tokens.primary } : null,
+        ]}
       >
         {items.map((item) => {
           const selected = item.key === active;
@@ -111,7 +121,9 @@ export function BottomBar({
                     width: raisedSize,
                     height: raisedSize,
                     marginTop: -lift,
-                    backgroundColor: tokens.primary,
+                    backgroundColor: wimo ? onBar : tokens.primary,
+                    borderWidth: wimo ? 4 : 0,
+                    borderColor: tokens.primary,
                     // L'ombre dit « surélevé » : la couleur est celle du texte,
                     // donc du thème, jamais un noir écrit.
                     shadowColor: tokens.foreground,
@@ -121,9 +133,13 @@ export function BottomBar({
                     elevation: 6,
                   }}
                 >
-                  <AppIcon icon={Icon} size={Math.round(raisedSize * 0.44)} color={tokens['primary-foreground']} />
+                  <AppIcon icon={Icon} size={Math.round(raisedSize * 0.44)} color={wimo ? tokens.primary : tokens['primary-foreground']} />
                 </View>
-                <Text className="mt-1 text-[11px] text-muted-foreground" numberOfLines={1}>
+                <Text
+                  className={wimo ? 'mt-1 text-[11px]' : 'mt-1 text-[11px] text-muted-foreground'}
+                  style={wimo ? { color: onBar, opacity: 0.85 } : undefined}
+                  numberOfLines={1}
+                >
                   {item.label}
                 </Text>
               </Pressable>
@@ -138,8 +154,15 @@ export function BottomBar({
               onPress={press}
               className="min-h-[44px] flex-1 items-center gap-1 pt-1"
             >
-              <View>
-                <AppIcon icon={Icon} size={22} color={selected ? tokens.primary : tokens['muted-foreground']} />
+              <View
+                className={wimo ? 'items-center justify-center rounded-full' : undefined}
+                style={wimo ? { height: 32, minWidth: 52, backgroundColor: selected ? onBar : 'transparent' } : undefined}
+              >
+                <AppIcon
+                  icon={Icon}
+                  size={22}
+                  color={wimo ? (selected ? tokens.primary : onBar) : selected ? tokens.primary : tokens['muted-foreground']}
+                />
                 {item.badge ? (
                   <View
                     className="absolute -end-2.5 -top-1.5 min-w-[18px] items-center justify-center rounded-full px-1"
@@ -157,7 +180,11 @@ export function BottomBar({
               <Text
                 className="text-[11px]"
                 numberOfLines={1}
-                style={{ color: selected ? tokens.primary : tokens['muted-foreground'] }}
+                style={
+                  wimo
+                    ? { color: onBar, opacity: selected ? 1 : 0.75, fontWeight: selected ? '600' : '400' }
+                    : { color: selected ? tokens.primary : tokens['muted-foreground'] }
+                }
               >
                 {item.label}
               </Text>

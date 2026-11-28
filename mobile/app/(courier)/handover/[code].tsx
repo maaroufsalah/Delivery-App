@@ -1,7 +1,7 @@
 import { RETURN_HANDOVER_STATUS_COLORS, type ReturnHandoverStatus } from '@delivery/shared';
 import { useLocalSearchParams } from 'expo-router';
 import { PackageCheck, PackageX, Truck } from 'lucide-react-native';
-import { RefreshControl, ScrollView, Text, View } from 'react-native';
+import { RefreshControl, ScrollView, Text, View } from '@/theme/rn-text';
 import { usePullToRefresh } from '@/lib/use-pull-to-refresh';
 import { CartonTag, CartonTotal } from '@/components/carton-count';
 import { useI18n, type MessageKey } from '@/i18n';

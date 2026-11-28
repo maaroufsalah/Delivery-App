@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 import { Info, RefreshCw } from 'lucide-react-native';
-import { Text, View } from 'react-native';
+import { Text, View } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import { useAppUpdate } from '@/lib/updates';
 import { useTenantTheme } from '@/theme/tenant-theme';

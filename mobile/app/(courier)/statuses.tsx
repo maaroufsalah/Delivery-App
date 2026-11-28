@@ -6,7 +6,7 @@ import {
 } from '@delivery/shared';
 import { ChevronRight } from 'lucide-react-native';
 import { useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from '@/theme/rn-text';
 import { useI18n, type MessageKey } from '@/i18n';
 import { Card, Divider, Screen, ScreenHeader } from '@/ui';
 

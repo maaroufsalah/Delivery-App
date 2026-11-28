@@ -11,8 +11,14 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { AppState, useColorScheme as useSystemScheme, View } from 'react-native';
+import { AppState, Platform, useColorScheme as useSystemScheme, View } from 'react-native';
+import { Poppins_400Regular } from '@expo-google-fonts/poppins/400Regular';
+import { Poppins_500Medium } from '@expo-google-fonts/poppins/500Medium';
+import { Poppins_600SemiBold } from '@expo-google-fonts/poppins/600SemiBold';
+import { Poppins_700Bold } from '@expo-google-fonts/poppins/700Bold';
+import * as Font from 'expo-font';
 import { useI18n } from '@/i18n';
+import { POPPINS, WIMO_LIGHT, WimoStyleContext } from '@/theme/wimo-style';
 import { api } from '@/lib/api';
 import {
   type CompanyAppearance,
@@ -252,6 +258,8 @@ export function TenantThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    // La version web (captures de la CI) n'a pas `darkMode: 'class'` : NativeWind y refuse un mode imposé.
+    if (Platform.OS === 'web') return;
     setColorScheme(preference);
   }, [preference, setColorScheme]);
 
@@ -328,7 +336,45 @@ export function TenantThemeProvider({ children }: { children: ReactNode }) {
     [brand],
   );
 
-  const tokens = useMemo(() => resolveTokens(both[scheme]), [both, scheme]);
+  /*
+   * STYLE WIMO (Paramètres > Apparence > Style) : en clair, les neutres deviennent bleutés (fond, texte, filets) ;
+   * la primaire reste celle de la société. Poppins n'est chargée que s'il est choisi, et un échec de chargement
+   * laisse la police du système : un style d'affichage ne bloque jamais l'application.
+   */
+  const wimo = brand?.appearance?.style === 'wimo';
+  const tokens = useMemo(() => {
+    const resolved = resolveTokens(both[scheme]);
+    if (!wimo) return resolved;
+    // Wimo : texte blanc sur le bleu (boutons, en-tête, barre basse), comme l'ancien Wimo.
+    if (scheme !== 'light') return { ...resolved, 'primary-foreground': '#FFFFFF' };
+    return {
+      ...resolved,
+      'primary-foreground': '#FFFFFF',
+      background: WIMO_LIGHT.background,
+      foreground: WIMO_LIGHT.text,
+      'card-foreground': WIMO_LIGHT.text,
+      muted: '#E6ECF7',
+      'muted-foreground': WIMO_LIGHT.muted,
+      border: WIMO_LIGHT.border,
+    };
+  }, [both, scheme, wimo]);
+  const [fonts, setFonts] = useState(false);
+  useEffect(() => {
+    if (!wimo || fonts) return;
+    let alive = true;
+    Font.loadAsync({
+      [POPPINS.regular]: Poppins_400Regular,
+      [POPPINS.medium]: Poppins_500Medium,
+      [POPPINS.semibold]: Poppins_600SemiBold,
+      [POPPINS.bold]: Poppins_700Bold,
+    })
+      .then(() => alive && setFonts(true))
+      .catch((error: unknown) => console.warn('Poppins non chargée', error));
+    return () => {
+      alive = false;
+    };
+  }, [wimo, fonts]);
+  const wimoStyle = useMemo(() => ({ wimo, fonts }), [wimo, fonts]);
   const gradient = useMemo(() => brandGradient(tokens), [tokens]);
 
   const value = useMemo(
@@ -338,6 +384,7 @@ export function TenantThemeProvider({ children }: { children: ReactNode }) {
 
   return (
     <ThemeContext.Provider value={value}>
+      <WimoStyleContext.Provider value={wimoStyle}>
       {/*
         `vars()` sur une vue qui remplit l'écran : tout ce qui est en dessous
         lit `var(--primary)` par ses classes Tailwind. C'est le pendant natif de
@@ -347,6 +394,7 @@ export function TenantThemeProvider({ children }: { children: ReactNode }) {
       <View style={[{ flex: 1, backgroundColor: tokens.background }, vars(toCssVars(tokens))]}>
         {children}
       </View>
+      </WimoStyleContext.Provider>
     </ThemeContext.Provider>
   );
 }

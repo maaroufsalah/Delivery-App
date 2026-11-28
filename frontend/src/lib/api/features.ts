@@ -107,13 +107,15 @@ export interface AppearanceSettings {
   style: 'classic' | 'wimo';
   labels: Record<string, { fr?: string | null; ar?: string | null; en?: string | null }>;
   presets: string[];
+  /** Le lien de téléchargement de l'application mobile, `null` = pas de bouton. */
+  mobileAppUrl: string | null;
 }
 
 export async function getAppearanceSettings(): Promise<AppearanceSettings> {
   return apiFetch<AppearanceSettings>('/settings/appearance');
 }
 
-export async function updateAppearanceSettings(body: Partial<Pick<AppearanceSettings, 'accountPosition' | 'iconSet' | 'style'>>): Promise<AppearanceSettings> {
+export async function updateAppearanceSettings(body: Partial<Pick<AppearanceSettings, 'accountPosition' | 'iconSet' | 'style'>> & { mobileAppUrl?: string }): Promise<AppearanceSettings> {
   return apiFetch<AppearanceSettings>('/settings/appearance', { method: 'PUT', body });
 }
 

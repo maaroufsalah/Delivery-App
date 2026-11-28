@@ -2,7 +2,7 @@ import type { ForgotPasswordResult } from '@delivery/shared';
 import { useRouter } from 'expo-router';
 import { ArrowLeft, Phone } from 'lucide-react-native';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Linking, Platform, Pressable, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Linking, Platform, Pressable, Text, View } from '@/theme/rn-text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useI18n } from '@/i18n';
 import { forgotPassword } from '@/lib/account';

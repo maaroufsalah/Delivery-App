@@ -2,7 +2,7 @@ import { findParcelStatus, routeTargetsSender, splitCheque } from '@delivery/sha
 import * as Haptics from 'expo-haptics';
 import { FileSignature, PackageCheck, Square, SquareCheck } from 'lucide-react-native';
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from '@/theme/rn-text';
 import { ActionFeedbackLine } from '@/components/action-feedback';
 import { useI18n } from '@/i18n';
 import { isDeferred, useOutcomes, useParcelBl, useParcelDetail, useReport } from '@/lib/courier';

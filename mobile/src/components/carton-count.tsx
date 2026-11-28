@@ -1,5 +1,5 @@
 import { cartonsOf, cartonTotal, showsCartons, type CartonLine } from '@delivery/shared';
-import { Text } from 'react-native';
+import { Text } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 
 /**

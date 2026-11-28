@@ -10,7 +10,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useFreshKey } from '@/lib/use-fresh-key';
 import { ArrowLeft } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import { describeActionError } from '@/lib/use-action';
 import { CitySelect } from '@/components/city-select';

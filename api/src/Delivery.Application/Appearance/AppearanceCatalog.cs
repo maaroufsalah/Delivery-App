@@ -22,6 +22,18 @@ public static partial class AppearanceCatalog
     public const string IconSetKey = "appearance.iconSet";
     public const string StyleKey = "appearance.style";
     public const string LabelsKey = "labels.overrides";
+    /// <summary>Le lien de téléchargement de l'application mobile (bouton du web, QR code) ; changé au passage en prod sans code.</summary>
+    public const string MobileAppUrlKey = "mobileApp.url";
+    public const int MaxUrlLength = 500;
+
+    public static bool IsAppUrl(string? url) =>
+        string.IsNullOrEmpty(url) || (url.Length <= MaxUrlLength && Uri.TryCreate(url, UriKind.Absolute, out var uri) && (uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp));
+
+    public static async Task<string?> MobileAppUrlAsync(IAppDbContext db, CancellationToken cancellationToken)
+    {
+        var stored = await db.SettingAsync(MobileAppUrlKey, cancellationToken);
+        return stored is { ValueKind: JsonValueKind.String } v && v.GetString()!.Length > 0 && IsAppUrl(v.GetString()) ? v.GetString() : null;
+    }
 
     public static readonly string[] AccountPositions = ["top", "sidebar"];
     public static readonly string[] IconSets = ["classic", "wimo"];

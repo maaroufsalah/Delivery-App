@@ -18,7 +18,7 @@ import {
   Switch,
   Text,
   View,
-} from 'react-native';
+} from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import { describeActionError } from '@/lib/use-action';
 import { CitySelect } from '@/components/city-select';

@@ -128,7 +128,8 @@
     "account": "Mon compte",
     "logout": "Se déconnecter",
     "password": "Mot de passe",
-    "profile": "Mon profil"
+    "profile": "Mon profil",
+    "downloadApp": "Télécharger l'application"
   },
   "courier": {
     "title": "Mon espace",
@@ -2113,6 +2114,12 @@
         "label": "Style",
         "classic": "Classique",
         "wimo": "Wimo"
+      },
+      "mobileApp": {
+        "label": "Application mobile",
+        "hint": "Le lien fixe de l'APK, affiché sur la page de connexion et dans le menu du compte. Vide : aucun bouton.",
+        "save": "Enregistrer",
+        "qr": "QR code du lien de l'application"
       }
     },
     "labels": {
@@ -3091,7 +3098,8 @@
           "three": "Une équipe à votre écoute"
         },
         "footer": "Livraison et logistique e-commerce"
-      }
+      },
+      "downloadApp": "Télécharger l'application"
     },
     "forgot": {
       "link": "Mot de passe oublié ?",

@@ -1,6 +1,6 @@
 import { AlertTriangle, CloudOff, RefreshCw } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
-import { AppState, Modal, Pressable, ScrollView, Text, View } from 'react-native';
+import { AppState, Modal, Pressable, ScrollView, Text, View } from '@/theme/rn-text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useQueryClient } from '@tanstack/react-query';
 import { useI18n } from '@/i18n';

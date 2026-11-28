@@ -1,7 +1,7 @@
 import { findParcelStatus, phonesOf, routeTargetsSender } from '@delivery/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { CircleCheck, MessageCircle, Navigation, Phone } from 'lucide-react-native';
-import { Linking, Pressable, Text, View } from 'react-native';
+import { Linking, Pressable, Text, View } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import { useRoutes } from '@/lib/courier';
 import { useRefetchOnFocus } from '@/lib/use-refetch-on-focus';

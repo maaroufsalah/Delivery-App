@@ -32,4 +32,16 @@ config.resolver.nodeModulesPaths = [
   path.resolve(workspaceRoot, 'node_modules'),
 ];
 
+/*
+ * Version web de l'application (captures de la CI seulement) : le coffre natif `expo-secure-store` n'existe pas dans
+ * un navigateur, il est remplacé par `web/secure-store.ts`. Android (APK et OTA) garde le vrai coffre.
+ */
+const upstreamResolve = config.resolver.resolveRequest;
+config.resolver.resolveRequest = (context, moduleName, platform) => {
+  if (platform === 'web' && moduleName === 'expo-secure-store') {
+    return { type: 'sourceFile', filePath: path.resolve(projectRoot, 'web/secure-store.ts') };
+  }
+  return (upstreamResolve ?? context.resolveRequest)(context, moduleName, platform);
+};
+
 module.exports = withNativeWind(config, { input: './src/theme/global.css' });
