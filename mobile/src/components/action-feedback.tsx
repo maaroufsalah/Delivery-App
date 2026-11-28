@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import type { ActionFeedback as Feedback } from '@/lib/failure';
 

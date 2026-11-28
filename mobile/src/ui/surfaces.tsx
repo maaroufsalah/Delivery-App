@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from '@/theme/rn-text';
 import Svg, { Circle } from 'react-native-svg';
 import { useTokens } from '@/theme/tenant-theme';
 import { useWimoStyle, WIMO_SHADOW } from '@/theme/wimo-style';

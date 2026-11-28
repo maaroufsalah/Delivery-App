@@ -21,7 +21,7 @@ import {
   Phone,
 } from 'lucide-react-native';
 import { type ReactNode, useCallback, useRef, useState } from 'react';
-import { Linking, Modal, Pressable, ScrollView, Text, View } from 'react-native';
+import { Linking, Modal, Pressable, ScrollView, Text, View } from '@/theme/rn-text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { DeliverPanel } from '@/components/deliver-panel';
 import { useI18n, type MessageKey } from '@/i18n';

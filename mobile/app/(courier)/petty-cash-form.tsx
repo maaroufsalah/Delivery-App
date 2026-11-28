@@ -11,7 +11,7 @@ import {
   ScrollView,
   Text,
   View,
-} from 'react-native';
+} from '@/theme/rn-text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useI18n } from '@/i18n';
 import { usePettyCash, useSavePettyCash } from '@/lib/petty-cash';

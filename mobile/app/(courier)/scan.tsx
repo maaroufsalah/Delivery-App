@@ -12,7 +12,7 @@ import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Check, ChevronDown, Keyboard, ListOrdered, ScanLine, Trash2 } from 'lucide-react-native';
 import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { Alert, Pressable, ScrollView, Text, useWindowDimensions, View } from '@/theme/rn-text';
 import Animated, { FadeIn, FadeInDown, FadeOut } from 'react-native-reanimated';
 import { useI18n } from '@/i18n';
 import { useTokens } from '@/theme/tenant-theme';

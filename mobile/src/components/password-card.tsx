@@ -1,7 +1,7 @@
 import { PASSWORD_MIN_LENGTH } from '@delivery/shared';
 import { KeyRound } from 'lucide-react-native';
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import { changeOwnPassword } from '@/lib/account';
 import { useSession } from '@/lib/session';

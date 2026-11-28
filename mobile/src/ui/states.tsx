@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react-native';
 import { useEffect } from 'react';
-import { Text, View } from 'react-native';
+import { Text, View } from '@/theme/rn-text';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,

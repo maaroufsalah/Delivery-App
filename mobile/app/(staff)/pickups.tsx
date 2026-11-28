@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { ArrowLeft, Check, PackageCheck } from 'lucide-react-native';
 import { useState } from 'react';
-import { FlatList, Pressable, RefreshControl, Text, View } from 'react-native';
+import { FlatList, Pressable, RefreshControl, Text, View } from '@/theme/rn-text';
 import { usePullToRefresh } from '@/lib/use-pull-to-refresh';
 import { useI18n } from '@/i18n';
 import { describeActionError } from '@/lib/use-action';

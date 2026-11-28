@@ -1,6 +1,6 @@
 import { phonesOf, routeTargetsSender, type CourierRouteParcel } from '@delivery/shared';
 import { ChevronRight, MapPin, Phone, X } from 'lucide-react-native';
-import { Linking, Pressable, Text, View } from 'react-native';
+import { Linking, Pressable, Text, View } from '@/theme/rn-text';
 import { CartonTag } from '@/components/carton-count';
 import { useI18n } from '@/i18n';
 import { routeStopOf } from '@/lib/route-stop';

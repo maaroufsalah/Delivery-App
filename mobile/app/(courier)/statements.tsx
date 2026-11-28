@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useFreshKey } from '@/lib/use-fresh-key';
 import { Camera, Wallet } from 'lucide-react-native';
 import { useState } from 'react';
-import { FlatList, RefreshControl, Text, View } from 'react-native';
+import { FlatList, RefreshControl, Text, View } from '@/theme/rn-text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { usePullToRefresh } from '@/lib/use-pull-to-refresh';
 import { useI18n } from '@/i18n';

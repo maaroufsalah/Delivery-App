@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
 import { ArrowLeft } from 'lucide-react-native';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from '@/theme/rn-text';
 import { useGoBack } from '@/lib/go-back';
 import { useI18n } from '@/i18n';
 import { useProduct } from '@/lib/merchant';

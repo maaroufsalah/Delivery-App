@@ -12,7 +12,7 @@ import {
   User,
 } from 'lucide-react-native';
 import type { LucideIcon } from 'lucide-react-native';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import { useSession } from '@/lib/session';
 import { useFeature, useTenantTheme } from '@/theme/tenant-theme';

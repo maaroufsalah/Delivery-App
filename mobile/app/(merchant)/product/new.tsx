@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useFreshKey } from '@/lib/use-fresh-key';
 import { useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, View } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import { useCreateProduct } from '@/lib/merchant';
 import { Button, Field, Screen, ScreenHeader } from '@/ui';

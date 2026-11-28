@@ -20,7 +20,7 @@ import {
   Truck,
 } from 'lucide-react-native';
 import { memo, useCallback, useMemo, useState } from 'react';
-import { FlatList, Linking, Pressable, RefreshControl, Text, View } from 'react-native';
+import { FlatList, Linking, Pressable, RefreshControl, Text, View } from '@/theme/rn-text';
 import { usePullToRefresh } from '@/lib/use-pull-to-refresh';
 import { CartonTotal } from '@/components/carton-count';
 import { DeliverPanel } from '@/components/deliver-panel';

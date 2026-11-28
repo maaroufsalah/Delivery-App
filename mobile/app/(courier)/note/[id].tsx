@@ -10,7 +10,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useFreshKey } from '@/lib/use-fresh-key';
 import { Check, PackageCheck, ScanLine } from 'lucide-react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, FlatList, Pressable, Text, View } from 'react-native';
+import { Alert, FlatList, Pressable, Text, View } from '@/theme/rn-text';
 import { ActionFeedbackLine, type Feedback } from '@/components/action-feedback';
 import { CartonTag, CartonTotal } from '@/components/carton-count';
 import { useI18n } from '@/i18n';

@@ -3,7 +3,7 @@ import { NOTE_STATUS_COLORS } from '@delivery/shared';
 import { ClipboardList } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { FlatList, RefreshControl, Text, View } from 'react-native';
+import { FlatList, RefreshControl, Text, View } from '@/theme/rn-text';
 import { usePullToRefresh } from '@/lib/use-pull-to-refresh';
 import { useI18n, type MessageKey } from '@/i18n';
 import { useDeliveryNotes } from '@/lib/merchant';

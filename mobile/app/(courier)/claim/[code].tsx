@@ -2,7 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useFreshKey } from '@/lib/use-fresh-key';
 import { Send } from 'lucide-react-native';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import { useClaim, useReplyClaim } from '@/lib/claims';
 import { formatStamp } from '@/lib/datetime';

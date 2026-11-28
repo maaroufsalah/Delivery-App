@@ -9,7 +9,7 @@ import {
   TextInput,
   View,
   type TextInputProps,
-} from 'react-native';
+} from '@/theme/rn-text';
 import { useTokens } from '@/theme/tenant-theme';
 import { AppIcon } from '@/components/app-icon';
 

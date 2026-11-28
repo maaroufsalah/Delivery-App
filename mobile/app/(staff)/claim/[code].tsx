@@ -10,7 +10,7 @@ import {
   Switch,
   Text,
   View,
-} from 'react-native';
+} from '@/theme/rn-text';
 import { useGoBack } from '@/lib/go-back';
 import { useI18n } from '@/i18n';
 import { can, useSession } from '@/lib/session';

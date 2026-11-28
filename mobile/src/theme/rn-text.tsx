@@ -12,10 +12,10 @@ import { poppinsOf, WimoStyleContext } from './wimo-style';
 /**
  * POPPINS PARTOUT, SANS TOUCHER AUX ÉCRANS — chantier « Style Wimo sur le mobile ».
  *
- * React Native n'a pas de police par défaut réglable. Metro redirige donc `react-native` vers ce module pour le
- * code de l'application (`metro.config.js`) : tout est réexporté tel quel, sauf `Text` et `TextInput`, qui posent
- * la famille Poppins de la bonne graisse quand le style Wimo est choisi et la police chargée. En style classique,
- * ils rendent exactement le composant d'origine, avec les mêmes propriétés.
+ * React Native n'a pas de police par défaut réglable. Les écrans importent donc `Text` et `TextInput` d'ici
+ * (`@/theme/rn-text`) au lieu de `react-native` : tout le reste est réexporté tel quel, et ces deux-là posent la
+ * famille Poppins de la bonne graisse quand le style Wimo est choisi et la police chargée. En style classique, ils
+ * rendent exactement le composant d'origine, avec les mêmes propriétés.
  *
  * La graisse vient du style (`fontWeight`) ou de la classe (`font-bold`…). Un texte imbriqué sans graisse à lui
  * hérite de la famille de son parent : on ne la repose pas. `fontWeight` est remis à « normal » : chaque graisse

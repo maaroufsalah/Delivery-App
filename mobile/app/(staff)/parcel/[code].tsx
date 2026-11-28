@@ -4,7 +4,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useFreshKey } from '@/lib/use-fresh-key';
 import { ArrowLeft, NotebookPen, Repeat } from 'lucide-react-native';
 import { useState } from 'react';
-import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
+import { Modal, Pressable, ScrollView, Text, View } from '@/theme/rn-text';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useGoBack } from '@/lib/go-back';
 import { useI18n } from '@/i18n';

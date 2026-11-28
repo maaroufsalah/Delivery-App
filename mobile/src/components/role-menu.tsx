@@ -10,7 +10,7 @@ import {
   Truck,
   User,
 } from 'lucide-react-native';
-import { Text, View } from 'react-native';
+import { Text, View } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import { useSession } from '@/lib/session';
 import { useTenantTheme } from '@/theme/tenant-theme';

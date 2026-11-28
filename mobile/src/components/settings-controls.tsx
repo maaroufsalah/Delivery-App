@@ -1,6 +1,6 @@
 import { I18N_LOCALES, type I18nLocale } from '@delivery/shared';
 import { Bell, Globe, Lock, Moon, Sun, Volume2 } from 'lucide-react-native';
-import { Alert, Pressable, Switch, Text, View } from 'react-native';
+import { Alert, Pressable, Switch, Text, View } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import { useNotificationSettings, useSetNotificationPreference } from '@/lib/notifications';
 import { useScanSounds } from '@/lib/scan-feedback';

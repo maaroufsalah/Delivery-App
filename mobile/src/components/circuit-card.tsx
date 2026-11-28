@@ -1,7 +1,7 @@
 import { routeTargetsSender, type CourierRoute } from '@delivery/shared';
 import { useRouter } from 'expo-router';
 import { ChevronRight, PackageSearch, Truck, Undo2 } from 'lucide-react-native';
-import { Text, View } from 'react-native';
+import { Text, View } from '@/theme/rn-text';
 import { useI18n } from '@/i18n';
 import { Card, ProgressBar } from '@/ui';
 

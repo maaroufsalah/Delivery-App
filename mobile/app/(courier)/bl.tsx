@@ -1,7 +1,7 @@
 import { BL_NOTE_STATUS_COLORS, type BlNoteStatus } from '@delivery/shared';
 import { FileSignature, PackageCheck } from 'lucide-react-native';
 import { useMemo } from 'react';
-import { RefreshControl, ScrollView, Text, View } from 'react-native';
+import { RefreshControl, ScrollView, Text, View } from '@/theme/rn-text';
 import { usePullToRefresh } from '@/lib/use-pull-to-refresh';
 import { useI18n, type MessageKey } from '@/i18n';
 import { describeActionError } from '@/lib/use-action';

@@ -13,7 +13,7 @@ import {
 } from 'lucide-react-native';
 import type { LucideIcon } from 'lucide-react-native';
 import { useState } from 'react';
-import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, Text, View } from '@/theme/rn-text';
 import { useI18n, type MessageKey } from '@/i18n';
 import { useMe } from '@/lib/courier';
 import { useSession } from '@/lib/session';

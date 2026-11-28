@@ -7,8 +7,7 @@ import { createContext, useContext } from 'react';
  * à l'identique ; « wimo » change l'AFFICHAGE seulement — police Poppins, surfaces bleutées, en-tête d'accueil,
  * connexion, barre basse. Aucun écran, aucune règle ni aucun calcul ne lit ce réglage.
  *
- * Ce module n'importe pas `react-native` : le substitut de `Text` (`rn-text.tsx`) le lit, et React Native y est
- * redirigé pour tout le code de l'application.
+ * Ce module n'importe pas `react-native` : le substitut de `Text` (`rn-text.tsx`) le lit.
  */
 export interface WimoStyle {
   /** Le style Wimo est-il choisi ? */

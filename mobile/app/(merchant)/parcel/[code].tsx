@@ -1,7 +1,7 @@
 import { STATUS_GROUP_COLORS, getParcelStatus, isEditableBySeller } from '@delivery/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ArrowLeft, MessageSquareWarning, Pencil, Trash2 } from 'lucide-react-native';
-import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, Text, View } from '@/theme/rn-text';
 import { useGoBack } from '@/lib/go-back';
 import { useI18n } from '@/i18n';
 import { describeActionError } from '@/lib/use-action';

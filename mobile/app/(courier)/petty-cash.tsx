@@ -1,7 +1,7 @@
 import type { PettyCashMovement, PettyCashStatus } from '@delivery/shared';
 import { useRouter } from 'expo-router';
 import { ArrowLeft, Plus, Wallet } from 'lucide-react-native';
-import { Alert, FlatList, Pressable, RefreshControl, Text, View } from 'react-native';
+import { Alert, FlatList, Pressable, RefreshControl, Text, View } from '@/theme/rn-text';
 import { type MessageKey, useI18n } from '@/i18n';
 import { useDeletePettyCash, usePettyCash } from '@/lib/petty-cash';
 import { describeActionError } from '@/lib/use-action';

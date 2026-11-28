@@ -1,7 +1,7 @@
 import { getParcelStatus, NOTE_STATUS_COLORS } from '@delivery/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ArrowLeft } from 'lucide-react-native';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from '@/theme/rn-text';
 import { useGoBack } from '@/lib/go-back';
 import { useI18n, type MessageKey } from '@/i18n';
 import { useDeliveryNote } from '@/lib/merchant';
