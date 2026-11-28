@@ -116,6 +116,31 @@ Elle demande un super-admin temporaire.
    Tout ce que le passage crée est supprimé en base, et les compteurs reviennent à leur valeur d'avant si personne n'a numéroté pendant le passage.
 3. Supprimer ensuite le super-admin de recette (`users`, `user_roles`, `refresh_sessions`, `audit_logs` de ce compte), puis vider `SEED_ADMIN_*` et `up -d api`.
 
+## API partenaires : bascule de wimodelivery.ma (à appliquer au passage en production)
+
+L'API .NET sert déjà le contrat Laravel (`/api/partner/colis/state`, `/api/partner/colis/states`, anciennes routes
+`riyalto|amadex|boraq|trend`, plus `sonarpin`), avec les jetons repris (`deploy/reprise-partenaires.sh`). Les partenaires
+n'ont rien à changer : seul le vhost de `wimodelivery.ma` (aujourd'hui Laravel) doit envoyer `/api/partner/` à l'API
+.NET. **Rien n'est appliqué** : nginx et le DNS restent intacts tant que la production n'est pas basculée ; le diff est
+à montrer avant toute modification de `/etc/nginx`.
+
+```nginx
+# Dans le server { } de wimodelivery.ma (HTTPS), AVANT le location / de Laravel :
+location ^~ /api/partner/ {
+    proxy_pass http://127.0.0.1:3103;          # API .NET : /api/partner/... tel quel
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;   # débit 60/min par adresse réelle
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 30s;
+}
+```
+
+Avant la bascule : relancer `sh app-dotnet/deploy/reprise-partenaires.sh` (jetons frais), vérifier
+`curl -s -H "Authorization: Bearer <jeton>" https://api-new.wimodelivery.ma/api/partner/colis/states` (35 états), puis
+`nginx -t && systemctl reload nginx`. Retour arrière : retirer le bloc et recharger nginx (Laravel reprend la main).
+
 ## Ce qui reste
 
 1. **APK Wimo** : reconstruire l'application mobile pointée sur `https://api-new.wimodelivery.ma/api`.
