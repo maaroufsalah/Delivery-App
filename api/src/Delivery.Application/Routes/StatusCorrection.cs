@@ -92,12 +92,16 @@ public static class StatusCorrection
     }
 
     /// <param name="keep">`keepAttachments` : le miroir d'un prestataire suit le statut sans détacher bons, circuits ni retours.</param>
+    /// <param name="anyTarget">
+    /// Un état reçu d'un partenaire (API Wimo Laravel) : tout statut posable l'est, y compris ceux qui naissent d'un
+    /// circuit (« Retourné ») ; le colis quitte alors ses circuits ouverts, argent et RF- défaits comme d'habitude.
+    /// </param>
     public static async Task<StatusCorrectionResultDto> ApplyAsync(IAppDbContext db, ICurrentUser caller, IClock clock, ILogger logger, string code, CorrectionInput input,
-        CancellationToken cancellationToken, bool keep = false)
+        CancellationToken cancellationToken, bool keep = false, bool anyTarget = false)
     {
         var reason = input.Reason.Trim();
         if (reason.Length == 0) throw BusinessException.Validation("Une correction de statut exige un motif.", new { reason = "reason-required", field = "reason" });
-        var first = await PlanAsync(db, code, input, false, keep, cancellationToken);
+        var first = await PlanAsync(db, code, input, false, keep, cancellationToken, anyTarget);
         if (!string.IsNullOrEmpty(input.Fingerprint) && input.Fingerprint != first.Fingerprint)
         {
             throw BusinessException.Conflict("Le colis a changé depuis l’aperçu : relisez ce que la correction va faire avant de valider.", new { reason = "correction-plan-changed" });
@@ -117,7 +121,7 @@ public static class StatusCorrection
                 cancel = await DeliveryCancel.PlanAsync(db, code, cancellationToken);
                 var remittance = await DeliveryCancel.WriteAsync(db, caller, cancel, $"Correction du statut : {reason}", author, now, cancellationToken);
                 prefix.Add(Step("cancel-delivery", ("routeCode", cancel.Route?.Code), ("routeReopened", cancel.Reopen), ("remittanceCode", remittance)));
-                plan = await PlanAsync(db, code, input, true, keep, cancellationToken);
+                plan = await PlanAsync(db, code, input, true, keep, cancellationToken, anyTarget);
             }
             else
             {
@@ -156,7 +160,7 @@ public static class StatusCorrection
         return step;
     }
 
-    private static async Task<Plan> PlanAsync(IAppDbContext db, string code, CorrectionInput input, bool afterCancel, bool keep, CancellationToken cancellationToken)
+    private static async Task<Plan> PlanAsync(IAppDbContext db, string code, CorrectionInput input, bool afterCancel, bool keep, CancellationToken cancellationToken, bool anyTarget = false)
     {
         var loaded = await db.Parcels.AsNoTracking().Where(p => p.Code == code && p.DeletedAt == null)
                          .Select(p => new ParcelRow(p.Id, p.Code, p.StatusId, p.StatusAt, p.BillingState, p.FinancialStatus, p.ReimbursedByCourier, p.IsFailed, p.FailureFee, p.CourierId, p.AgencyId,
@@ -167,7 +171,7 @@ public static class StatusCorrection
         var to = input.StatusId;
         if (StatusCatalog.Find(to) is null) throw BusinessException.Validation($"Statut inconnu : {to}", new { reason = "unknown-status" });
         var family = CorrectionFamilies.FamilyOf(to);
-        if (family is null || (!CorrectionFamilies.IsTarget(to) && !keep))
+        if (family is null || (!CorrectionFamilies.IsTarget(to) && !keep && !anyTarget))
         {
             var legacy = to is 21 or 5;
             throw BusinessException.Transition(legacy

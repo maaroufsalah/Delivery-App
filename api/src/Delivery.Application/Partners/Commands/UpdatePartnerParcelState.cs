@@ -139,10 +139,19 @@ internal sealed class UpdatePartnerParcelStateHandler(IAppDbContext db, ICurrent
     }
 }
 
-/// <summary>Application d'un état reçu d'un partenaire sur un colis.</summary>
+/// <summary>
+/// Application d'un état reçu d'un partenaire. Un état valide est TOUJOURS appliqué, comme dans Wimo Laravel :
+/// d'abord par le flux habituel (circuit en cours du livreur, sinon correction « miroir » qui garde bons et circuits) ;
+/// si ce flux le refuse, par la correction de statut de l'administrateur (le colis quitte ses circuits ouverts ; argent,
+/// caisse RF- et frais d'échec suivent les règles habituelles). Seule exception : un colis dont l'argent est figé
+/// (remboursé, facturé, versé, remis en caisse confirmée) → 409 avec le motif.
+/// </summary>
 internal static class PartnerStatusApply
 {
     private const int Postponed = 14;
+
+    /// <summary>Les refus de la correction qui protègent de l'argent déjà réglé : jamais contournés.</summary>
+    private static readonly string[] MoneyLocked = ["parcel-reimbursed", "parcel-invoiced", "parcel-paid-out", "parcel-remitted"];
 
     public static async Task ApplyAsync(IAppDbContext db, ICurrentUser request, IClock clock, ILogger logger, Partner partner, string code, string? courierId, int from, int target, int legacyId,
         string? comment, DateTime? when, CancellationToken cancellationToken)
@@ -152,32 +161,42 @@ internal static class PartnerStatusApply
         if (text.Length > 500) text = text[..500];
         var scheduled = target == Postponed && when is { } day ? day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : null;
         var asCourier = new PartnerCaller(request, partner.UserId, courierId);
+        var elevated = new ElevatedCaller(new PartnerCaller(request, partner.UserId, null));
+        var correction = new CorrectionInput(target, text, courierId, null, scheduled, null);
 
-        // Sur le circuit en cours de son livreur, l'issue passe par lui (comme un livreur sur le terrain).
-        if (courierId is not null && from != StatusCatalog.Delivered && StatusCatalog.CourierDeliveryOutcomeIds.Contains(target))
+        try
         {
-            IReadOnlyList<int> outcomes = [];
-            try
+            // Sur le circuit en cours de son livreur, l'issue passe par lui (comme un livreur sur le terrain).
+            if (courierId is not null && from != StatusCatalog.Delivered && StatusCatalog.CourierDeliveryOutcomeIds.Contains(target))
             {
-                outcomes = await CourierParcels.OutcomesAsync(db, asCourier, code, cancellationToken);
+                IReadOnlyList<int> outcomes = [];
+                try
+                {
+                    outcomes = await CourierParcels.OutcomesAsync(db, asCourier, code, cancellationToken);
+                }
+                catch (BusinessException)
+                {
+                    // Pas sur un circuit ouvert de son livreur : la correction de statut s'en charge.
+                }
+                if (outcomes.Contains(target))
+                {
+                    await CourierParcels.ReportAsync(db, asCourier, logger, code, new RouteOutcome(true, target, scheduled ?? string.Empty, text), cancellationToken);
+                    return;
+                }
             }
-            catch (BusinessException)
+            if (CorrectionFamilies.IsTarget(target))
             {
-                // Pas sur un circuit ouvert de son livreur : la correction de statut s'en charge.
-            }
-            if (outcomes.Contains(target))
-            {
-                await CourierParcels.ReportAsync(db, asCourier, logger, code, new RouteOutcome(true, target, scheduled ?? string.Empty, text), cancellationToken);
+                await StatusCorrection.ApplyAsync(db, elevated, clock, logger, code, correction, cancellationToken, keep: true);
                 return;
             }
         }
-        var elevated = new ElevatedCaller(new PartnerCaller(request, partner.UserId, null));
-        if (CorrectionFamilies.IsTarget(target))
+        catch (BusinessException error) when (!MoneyLocked.Contains(Providers.ProviderStatusReport.ReasonOf(error)))
         {
-            await StatusCorrection.ApplyAsync(db, elevated, clock, logger, code, new CorrectionInput(target, text, courierId, null, scheduled, null), cancellationToken, keep: true);
-            return;
+            db.ChangeTracker.Clear();
+            logger.LogInformation("[partner] flux habituel refusé ({Reason}), correction de statut : {Partner} {Code} {Target}",
+                Providers.ProviderStatusReport.ReasonOf(error), partner.Slug, code, target);
         }
-        // Statut né d'un circuit ou d'un bon (5, 12, 17, 21, 24) : le changement de statut et ses gardes.
-        await Parcels.Commands.ParcelStatusChange.ChangeAsync(db, elevated, clock, logger, code, new Parcels.Commands.StatusChange(target, text, scheduled), false, cancellationToken);
+        // La correction de statut de l'administrateur : tout statut posable, le colis quitte ses circuits ouverts.
+        await StatusCorrection.ApplyAsync(db, elevated, clock, logger, code, correction, cancellationToken, keep: false, anyTarget: true);
     }
 }

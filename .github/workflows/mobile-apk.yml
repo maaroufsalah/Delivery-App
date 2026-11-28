@@ -33,6 +33,9 @@ jobs:
       - name: Install mobile dependencies
         working-directory: .
         run: pnpm install --frozen-lockfile --filter "@delivery/mobile..."
+      # Vérification des types avant le build : un APK ne part pas sur du code qui ne compile pas.
+      - name: Typecheck mobile
+        run: pnpm typecheck
       - uses: expo/expo-github-action@v8
         with:
           eas-version: latest
