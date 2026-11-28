@@ -11,6 +11,7 @@ import {
   type TextInputProps,
 } from 'react-native';
 import { useTokens } from '@/theme/tenant-theme';
+import { AppIcon } from '@/components/app-icon';
 
 /** Les icônes de `lucide-react-native` acceptent `className` après cet appel. */
 export function iconClass(Icon: LucideIcon): LucideIcon {
@@ -93,7 +94,7 @@ export function Button({
       } ${full ? 'w-full' : ''} ${disabled || busy ? 'opacity-50' : ''}`}
       style={({ pressed }) => (pressed ? { transform: [{ scale: 0.98 }] } : null)}
     >
-      {busy ? <ActivityIndicator /> : Icon ? <Icon size={20} className={labels[tone]} /> : null}
+      {busy ? <ActivityIndicator /> : Icon ? <AppIcon icon={Icon} size={20} className={labels[tone]} /> : null}
       <Text className={`text-[16px] font-semibold ${labels[tone]}`}>{label}</Text>
     </Pressable>
   );

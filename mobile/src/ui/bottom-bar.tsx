@@ -3,6 +3,7 @@ import type { LucideIcon } from 'lucide-react-native';
 import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTokens } from '@/theme/tenant-theme';
+import { AppIcon } from '@/components/app-icon';
 
 export interface BottomBarItem {
   key: string;
@@ -120,7 +121,7 @@ export function BottomBar({
                     elevation: 6,
                   }}
                 >
-                  <Icon size={Math.round(raisedSize * 0.44)} color={tokens['primary-foreground']} />
+                  <AppIcon icon={Icon} size={Math.round(raisedSize * 0.44)} color={tokens['primary-foreground']} />
                 </View>
                 <Text className="mt-1 text-[11px] text-muted-foreground" numberOfLines={1}>
                   {item.label}
@@ -138,7 +139,7 @@ export function BottomBar({
               className="min-h-[44px] flex-1 items-center gap-1 pt-1"
             >
               <View>
-                <Icon size={22} color={selected ? tokens.primary : tokens['muted-foreground']} />
+                <AppIcon icon={Icon} size={22} color={selected ? tokens.primary : tokens['muted-foreground']} />
                 {item.badge ? (
                   <View
                     className="absolute -end-2.5 -top-1.5 min-w-[18px] items-center justify-center rounded-full px-1"

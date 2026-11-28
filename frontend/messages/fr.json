@@ -1248,7 +1248,8 @@
       "journal": "Journal",
       "providers": "Prestataires",
       "features": "Fonctionnalités",
-      "partners": "Partenaires API"
+      "partners": "Partenaires API",
+      "labels": "Libellés"
     },
     "appearance": {
       "title": "Apparence",
@@ -2085,6 +2086,51 @@
         "save": "Enregistrer les alias",
         "saved": "Alias enregistrés.",
         "error": "Alias refusés : table incohérente."
+      }
+    },
+    "identity": {
+      "title": "Apparence de l'espace",
+      "subtitle": "Pour tous les comptes, web et mobile. N'agit que sur l'affichage : aucun montant ni aucune règle ne change.",
+      "saved": "Apparence enregistrée.",
+      "error": "L'enregistrement a échoué.",
+      "presetApplied": "Préréglage appliqué.",
+      "presets": "Préréglages :",
+      "preset": {
+        "classique": "Classique",
+        "wimo": "Wimo"
+      },
+      "accountPosition": {
+        "label": "Position du compte",
+        "top": "En haut à droite",
+        "sidebar": "En bas du menu"
+      },
+      "iconSet": {
+        "label": "Jeu d'icônes",
+        "classic": "Classique",
+        "wimo": "Wimo"
+      },
+      "style": {
+        "label": "Style",
+        "classic": "Classique",
+        "wimo": "Wimo"
+      }
+    },
+    "labels": {
+      "title": "Libellés",
+      "subtitle": "Les textes du menu, des titres de pages, des modules et des statuts. Une case vide garde le texte par défaut (affiché en gris).",
+      "search": "Rechercher un libellé",
+      "onlyChanged": "Modifiés ({count})",
+      "save": "Enregistrer",
+      "saved": "Libellés enregistrés ({count} personnalisé(s)).",
+      "error": "L'enregistrement a échoué.",
+      "reset": "Réinitialiser",
+      "count": "{shown} libellé(s) sur {total}",
+      "refine": "Affinez la recherche pour voir la suite.",
+      "groups": {
+        "menu": "Menu",
+        "statuses": "Statuts",
+        "modules": "Modules",
+        "titles": "Titres de pages"
       }
     }
   },
@@ -3034,7 +3080,18 @@
       "remember": "Rester connecté sur cet appareil",
       "otherSpace": "Cette session appartient à un autre espace. Reconnectez-vous sur ce domaine.",
       "impersonationPending": "Ouverture de la session…",
-      "impersonationFailed": "Ce lien d’accès a expiré. Relancez depuis la console."
+      "impersonationFailed": "Ce lien d’accès a expiré. Relancez depuis la console.",
+      "wimo": {
+        "title": "Bienvenue",
+        "subtitle": "Connectez-vous à votre espace Wimo.",
+        "tagline": "Vos colis livrés, suivis et encaissés partout au Maroc.",
+        "points": {
+          "one": "Suivi en temps réel de chaque colis",
+          "two": "Retours et encaissements sans surprise",
+          "three": "Une équipe à votre écoute"
+        },
+        "footer": "Livraison et logistique e-commerce"
+      }
     },
     "forgot": {
       "link": "Mot de passe oublié ?",

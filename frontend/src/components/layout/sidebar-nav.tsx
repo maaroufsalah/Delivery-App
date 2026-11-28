@@ -21,6 +21,7 @@ import {
 } from '@/lib/sidebar-preferences';
 import { useFeatures } from '@/lib/features';
 import { cn } from '@/lib/utils';
+import { AppIcon } from '@/components/icons/app-icon';
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -84,7 +85,7 @@ export function NavLink({
           : 'text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
       )}
     >
-      <Icon className="size-4 shrink-0" aria-hidden />
+      <AppIcon icon={Icon} className="size-4 shrink-0" aria-hidden />
 
       {collapsed ? (
         // Le libellé reste dans l'accessibilité même quand il quitte l'écran :

@@ -1248,7 +1248,8 @@
       "journal": "Journal",
       "providers": "Providers",
       "features": "Features",
-      "partners": "Partner API"
+      "partners": "Partner API",
+      "labels": "Labels"
     },
     "appearance": {
       "title": "Appearance",
@@ -2085,6 +2086,51 @@
         "save": "Save aliases",
         "saved": "Aliases saved.",
         "error": "Aliases refused: inconsistent table."
+      }
+    },
+    "identity": {
+      "title": "Workspace appearance",
+      "subtitle": "For every account, web and mobile. Display only: no amount and no rule changes.",
+      "saved": "Appearance saved.",
+      "error": "Saving failed.",
+      "presetApplied": "Preset applied.",
+      "presets": "Presets:",
+      "preset": {
+        "classique": "Classic",
+        "wimo": "Wimo"
+      },
+      "accountPosition": {
+        "label": "Account position",
+        "top": "Top right",
+        "sidebar": "Bottom of the menu"
+      },
+      "iconSet": {
+        "label": "Icon set",
+        "classic": "Classic",
+        "wimo": "Wimo"
+      },
+      "style": {
+        "label": "Style",
+        "classic": "Classic",
+        "wimo": "Wimo"
+      }
+    },
+    "labels": {
+      "title": "Labels",
+      "subtitle": "Menu, page titles, modules and statuses. An empty field keeps the default text (shown in grey).",
+      "search": "Search a label",
+      "onlyChanged": "Changed ({count})",
+      "save": "Save",
+      "saved": "Labels saved ({count} customised).",
+      "error": "Saving failed.",
+      "reset": "Reset",
+      "count": "{shown} label(s) of {total}",
+      "refine": "Refine the search to see more.",
+      "groups": {
+        "menu": "Menu",
+        "statuses": "Statuses",
+        "modules": "Modules",
+        "titles": "Page titles"
       }
     }
   },
@@ -3034,7 +3080,18 @@
       "remember": "Stay signed in on this device",
       "otherSpace": "This session belongs to another workspace. Sign in again on this domain.",
       "impersonationPending": "Opening the session…",
-      "impersonationFailed": "This access link has expired. Start again from the console."
+      "impersonationFailed": "This access link has expired. Start again from the console.",
+      "wimo": {
+        "title": "Welcome",
+        "subtitle": "Sign in to your Wimo space.",
+        "tagline": "Your parcels delivered, tracked and collected across Morocco.",
+        "points": {
+          "one": "Real-time tracking of every parcel",
+          "two": "Returns and cash collection without surprises",
+          "three": "A team that listens"
+        },
+        "footer": "E-commerce delivery and logistics"
+      }
     },
     "forgot": {
       "link": "Forgot your password?",

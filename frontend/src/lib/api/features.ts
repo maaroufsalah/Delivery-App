@@ -99,3 +99,28 @@ export async function updatePartnerAliases(
     body: { aliases },
   });
 }
+
+/** Paramètres > Apparence (espace) et Libellés : `GET/PUT /settings/appearance`, `PUT /settings/labels`, préréglages. */
+export interface AppearanceSettings {
+  accountPosition: 'top' | 'sidebar';
+  iconSet: 'classic' | 'wimo';
+  style: 'classic' | 'wimo';
+  labels: Record<string, { fr?: string | null; ar?: string | null; en?: string | null }>;
+  presets: string[];
+}
+
+export async function getAppearanceSettings(): Promise<AppearanceSettings> {
+  return apiFetch<AppearanceSettings>('/settings/appearance');
+}
+
+export async function updateAppearanceSettings(body: Partial<Pick<AppearanceSettings, 'accountPosition' | 'iconSet' | 'style'>>): Promise<AppearanceSettings> {
+  return apiFetch<AppearanceSettings>('/settings/appearance', { method: 'PUT', body });
+}
+
+export async function updateLabels(labels: AppearanceSettings['labels']): Promise<AppearanceSettings> {
+  return apiFetch<AppearanceSettings>('/settings/labels', { method: 'PUT', body: { labels } });
+}
+
+export async function applyIdentityPreset(preset: 'classique' | 'wimo'): Promise<AppearanceSettings> {
+  return apiFetch<AppearanceSettings>('/settings/identity-preset', { method: 'POST', body: { preset } });
+}

@@ -29,6 +29,7 @@ import {
   Screen,
   SkeletonCard,
 } from '@/ui';
+import { AppIcon } from '@/components/app-icon';
 
 /**
  * L'ACCUEIL de l'e-commerçant — M2.
@@ -307,7 +308,7 @@ function Alert({
       className="min-h-[52px] flex-row items-center gap-3 rounded-2xl px-3"
       style={({ pressed }) => (pressed ? { opacity: 0.6 } : null)}
     >
-      <Icon size={20} className="text-muted-foreground" />
+      <AppIcon icon={Icon} size={20} className="text-muted-foreground" />
       <Text className="flex-1 text-[16px] text-foreground" numberOfLines={1}>
         {label}
       </Text>

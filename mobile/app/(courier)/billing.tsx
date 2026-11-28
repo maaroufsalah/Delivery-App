@@ -15,6 +15,7 @@ import { usePullToRefresh } from '@/lib/use-pull-to-refresh';
 import { useI18n } from '@/i18n';
 import { useCourierBalance, usePerformance, useRemittances, useStatements } from '@/lib/courier';
 import { Card, Divider, KpiRow, KpiTile, Screen, SectionTitle, Skeleton } from '@/ui';
+import { AppIcon } from '@/components/app-icon';
 
 /**
  * LA FACTURATION — L2 bloc 6, maquette 10.
@@ -186,7 +187,7 @@ function DetailRow({
       className="min-h-[52px] flex-row items-center gap-3 rounded-2xl px-3"
       style={({ pressed }) => (pressed ? { opacity: 0.6 } : null)}
     >
-      <Icon size={20} className="text-muted-foreground" />
+      <AppIcon icon={Icon} size={20} className="text-muted-foreground" />
       <Text className="flex-1 text-[16px] text-foreground" numberOfLines={1}>
         {label}
       </Text>

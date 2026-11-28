@@ -31,3 +31,13 @@ export async function markAllNotificationsReadAction(): Promise<ReferentialResul
     return toFailure(error);
   }
 }
+
+/** Le nombre de notifications non lues, pour la cloche de l'en-tête (Identité Wimo, point 1). */
+export async function unreadNotificationsAction(): Promise<number> {
+  try {
+    const { getNotificationFeed } = await import('@/lib/api/notifications-feed');
+    return (await getNotificationFeed()).unread;
+  } catch {
+    return 0;
+  }
+}

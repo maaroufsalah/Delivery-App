@@ -33,8 +33,11 @@ import {
 } from '@/lib/navigation-config';
 import { NAV_RAIL_COOKIE, writePreference } from '@/lib/sidebar-preferences';
 import { FeatureRouteGuard } from '@/components/features/feature-route-guard';
+import { AccountMenu, NotificationBell } from '@/components/layout/account-bar';
+import { useCompanySettings } from '@/components/theme/company-settings-provider';
 import { useFeatures } from '@/lib/features';
 import { cn } from '@/lib/utils';
+import { AppIcon } from '@/components/icons/app-icon';
 
 /**
  * Trois dispositions, une seule structure :
@@ -91,6 +94,8 @@ export function AppShell({
   // La barre du bas suit la même règle que la sidebar : pas d'entrée vers un
   // écran que l'API refusera. Elle garde 4 emplacements, d'où le repli.
   const features = useFeatures();
+  // Identité Wimo, point 1 : le compte en haut à droite (défaut) ou dans le pied du menu (ancien rendu).
+  const accountTop = (useCompanySettings().settings.appearance?.accountPosition ?? 'sidebar') === 'top';
   const bottomNav = BOTTOM_NAV.filter((item) => isVisible(item, user.permissions, features));
 
   const toggleRail = () => {
@@ -142,6 +147,7 @@ export function AppShell({
 
         <SidebarFooter
           user={user}
+          accountTop={accountTop}
           collapsed={rail}
           onToggleRail={toggleRail}
           railLabel={rail ? tCommon('expandMenu') : tCommon('collapseMenu')}
@@ -186,7 +192,7 @@ export function AppShell({
                   onNavigate={() => setDrawerOpen(false)}
                 />
               </div>
-              <SidebarFooter user={user} onNavigate={() => setDrawerOpen(false)} />
+              {accountTop ? null : <SidebarFooter user={user} onNavigate={() => setDrawerOpen(false)} />}
             </SheetContent>
           </Sheet>
 
@@ -194,14 +200,23 @@ export function AppShell({
             <Brand />
           </div>
 
-          <div className="ms-auto flex items-center gap-1">
-            <LocaleSwitcher />
-            <ThemeToggle />
-            {/* Le compte vit dans le pied de la barre dès qu'elle est là. */}
-            <div className="lg:hidden">
-              <UserMenu user={user} />
+          {accountTop ? (
+            <div className="ms-auto flex items-center gap-1">
+              <NotificationBell />
+              <LocaleSwitcher />
+              <ThemeToggle />
+              <AccountMenu user={user} showSettings={isVisible(SETTINGS_ITEM, user.permissions)} />
             </div>
-          </div>
+          ) : (
+            <div className="ms-auto flex items-center gap-1">
+              <LocaleSwitcher />
+              <ThemeToggle />
+              {/* Le compte vit dans le pied de la barre dès qu'elle est là. */}
+              <div className="lg:hidden">
+                <UserMenu user={user} />
+              </div>
+            </div>
+          )}
         </header>
 
         {/* Essai bientôt fini, essai terminé, espace suspendu — C8, D-050. */}
@@ -260,12 +275,15 @@ export function AppShell({
  */
 function SidebarFooter({
   user,
+  accountTop = false,
   collapsed = false,
   onToggleRail,
   railLabel,
   onNavigate,
 }: {
   user: UserProfile;
+  /** Compte en haut à droite : le pied ne garde que « Réduire le menu ». */
+  accountTop?: boolean;
   collapsed?: boolean;
   onToggleRail?: () => void;
   railLabel?: string;
@@ -284,11 +302,11 @@ function SidebarFooter({
         collapsed ? 'px-2' : 'px-3',
       )}
     >
-      {showSettings ? (
+      {showSettings && !accountTop ? (
         <NavLink item={SETTINGS_ITEM} collapsed={collapsed} onNavigate={onNavigate} />
       ) : null}
 
-      <SidebarUser user={user} collapsed={collapsed} />
+      {accountTop ? null : <SidebarUser user={user} collapsed={collapsed} />}
 
       {onToggleRail && railLabel ? (
         <Tooltip>
@@ -336,6 +354,7 @@ function SidebarUser({ user, collapsed }: { user: UserProfile; collapsed: boolea
       <DropdownMenuTrigger asChild>
         <button
           type="button"
+          data-account-menu
           aria-label={t('account')}
           className={cn(
             'text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
@@ -478,7 +497,7 @@ function BottomLink({ item, pathname }: { item: (typeof BOTTOM_NAV)[number]; pat
         active ? 'text-primary font-medium' : 'text-muted-foreground',
       )}
     >
-      <Icon className="size-5" aria-hidden />
+      <AppIcon icon={Icon} className="size-5" aria-hidden />
       <span className="max-w-full truncate px-1">{t(item.key)}</span>
     </Link>
   );

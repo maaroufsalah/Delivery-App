@@ -1,4 +1,4 @@
-import { formatMessage, type I18nLocale, statusLabel, withShortName } from '@delivery/shared';
+import { formatMessage, type I18nLocale, type LabelOverride, statusLabel, withShortName } from '@delivery/shared';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from 'react';
 import { I18nManager } from 'react-native';
@@ -45,6 +45,8 @@ interface I18n {
    * tenant dès que `/public/company` le rend (cache compris).
    */
   setShortName: (shortName: string) => void;
+  /** Identité Wimo, point 3 : les libellés personnalisés de la société (même chemin que le web, `status.<clé>`). */
+  setLabels: (labels: Record<string, LabelOverride>) => void;
 }
 
 const I18nContext = createContext<I18n | null>(null);
@@ -59,6 +61,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<I18nLocale>('fr');
   // Lot D, D2 (D-189) : « Speedy » tant que la société n'a rien dit, hors ligne compris.
   const [shortName, setShortName] = useState(BRAND_SHORT_NAME);
+  const [labels, setLabels] = useState<Record<string, LabelOverride>>({});
 
   useEffect(() => {
     void (async () => {
@@ -92,23 +95,24 @@ export function I18nProvider({ children }: { children: ReactNode }) {
        * littéraux — utile pour que `MessageKey` se type sur les CLÉS, inutile
        * et encombrant sur les VALEURS, qu'on interpole ensuite.
        */
-      const template: string = CATALOGUES[locale][key] ?? fr[key] ?? key;
+      const custom = labels[key]?.[locale]?.trim();
+      const template: string = custom || (CATALOGUES[locale][key] ?? fr[key] ?? key);
 
       // `{nom}` comme avant, et `{count, plural, …}` selon la langue (Recette 5,
       // point 8) : la syntaxe ICU que le web lit aussi.
       return formatMessage(withShortName(template, shortName), values, locale);
     },
-    [locale, shortName],
+    [locale, shortName, labels],
   );
 
   const status = useCallback(
-    (key: Parameters<typeof statusLabel>[0]) => statusLabel(key, locale),
-    [locale],
+    (key: Parameters<typeof statusLabel>[0]) => labels[`status.${key}`]?.[locale]?.trim() || statusLabel(key, locale),
+    [locale, labels],
   );
 
   return (
     <I18nContext.Provider
-      value={{ locale, t, status, setLocale, rtl: locale === 'ar', setShortName }}
+      value={{ locale, t, status, setLocale, rtl: locale === 'ar', setShortName, setLabels }}
     >
       {children}
     </I18nContext.Provider>

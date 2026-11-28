@@ -3,6 +3,7 @@
 import {
   Building2,
   Handshake,
+  Languages,
   ToggleLeft,
   History,
   KeyRound,
@@ -18,6 +19,7 @@ import { isPathEnabled } from '@delivery/shared';
 import { Link, usePathname } from '@/i18n/navigation';
 import { useFeatures } from '@/lib/features';
 import { cn } from '@/lib/utils';
+import { AppIcon } from '@/components/icons/app-icon';
 
 /**
  * Onglets de la section Paramètres.
@@ -69,6 +71,8 @@ const TABS = [
   /* Configuration Wimo : les fonctionnalités affichées, et l'API des partenaires (Riyalto, Sonarpin…). */
   { key: 'features', href: '/settings/features', icon: ToggleLeft, permission: 'settings.read' },
   { key: 'partners', href: '/settings/partners', icon: Handshake, permission: 'settings.read' },
+  /* Identité Wimo, point 3 : les textes du menu, des titres, des modules et des statuts. */
+  { key: 'labels', href: '/settings/labels', icon: Languages, permission: 'settings.read' },
   { key: 'journal', href: '/settings/journal', icon: History, permission: 'audit.read' },
   { key: 'theme', href: '/settings/theme', icon: Paintbrush, permission: 'settings.read' },
   /* Les deux préférences de l'UTILISATEUR : ouvertes à tout le monde. */
@@ -106,7 +110,7 @@ export function SettingsTabs({ permissions = [] }: { permissions?: readonly stri
                 : 'text-muted-foreground hover:text-foreground border-transparent',
             )}
           >
-            <Icon className="size-4" aria-hidden />
+            <AppIcon icon={Icon} className="size-4" aria-hidden />
             {t(key)}
           </Link>
         );

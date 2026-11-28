@@ -16,6 +16,7 @@ import { useI18n } from '@/i18n';
 import { useAgencies, useAlerts, useDashboard } from '@/lib/staff';
 import { RoleMenu } from '@/components/role-menu';
 import { Card, Chip, EmptyState, GradientHeader, Skeleton, SkeletonCard } from '@/ui';
+import { AppIcon } from '@/components/app-icon';
 
 /**
  * L'AGENCE, en un écran — M3 bloc 7.
@@ -260,7 +261,7 @@ function AlertRow({
   const body = (
     <Card className="gap-2">
       <View className="flex-row items-center gap-2">
-        <Icon size={18} className={tone === 'warning' ? 'text-warning' : 'text-muted-foreground'} />
+        <AppIcon icon={Icon} size={18} className={tone === 'warning' ? 'text-warning' : 'text-muted-foreground'} />
         <Text className="flex-1 text-[16px] font-semibold text-foreground">{label}</Text>
         <View
           className={`min-w-7 items-center rounded-full px-2 py-0.5 ${

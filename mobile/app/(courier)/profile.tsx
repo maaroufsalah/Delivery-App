@@ -19,6 +19,7 @@ import { useMe } from '@/lib/courier';
 import { useSession } from '@/lib/session';
 import { useTenantTheme } from '@/theme/tenant-theme';
 import { Card, Divider, Screen, Sheet, SheetItem } from '@/ui';
+import { AppIcon } from '@/components/app-icon';
 
 /**
  * Une icône par véhicule : c'est la première chose qu'on reconnaît.
@@ -207,7 +208,7 @@ function Row({
       className="min-h-[52px] flex-row items-center gap-3 rounded-2xl px-3"
       style={({ pressed }) => (pressed ? { opacity: 0.6 } : null)}
     >
-      <Icon size={20} className="text-muted-foreground" />
+      <AppIcon icon={Icon} size={20} className="text-muted-foreground" />
       <Text className="flex-1 text-[16px] text-foreground" numberOfLines={1}>
         {label}
       </Text>

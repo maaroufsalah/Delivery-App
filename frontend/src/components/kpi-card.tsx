@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
+import { AppIcon } from '@/components/icons/app-icon';
 import { Card } from '@/components/ui/card';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
@@ -83,7 +84,10 @@ export function KpiCard({
             color: accent,
           }}
         >
-          <Icon className="size-4.5" />
+          {/* Jeu d'icônes de l'espace (Identité Wimo) : l'enfant est le rendu « Classique ». */}
+          <AppIcon name={Icon.displayName} className="size-4.5">
+            <Icon className="size-4.5" />
+          </AppIcon>
         </span>
       </div>
     </Card>

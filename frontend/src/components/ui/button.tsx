@@ -2,6 +2,8 @@ import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 import { Slot } from 'radix-ui';
+import { wimoIconOf } from '@delivery/shared';
+import { AppIcon } from '@/components/icons/app-icon';
 
 const buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -35,7 +37,34 @@ const buttonVariants = cva(
   },
 );
 
+type IconElement = React.ReactElement<{ className?: string; children?: React.ReactNode }>;
+
+/**
+ * Les icônes des BOUTONS D'ACTION suivent le jeu de l'espace (Identité Wimo, point 2) : une icône Lucide posée
+ * directement dans le bouton (ou dans son enfant `asChild`) passe par `AppIcon`, sans toucher aux écrans.
+ */
+function withAppIcons(children: React.ReactNode, depth = 0): React.ReactNode {
+  return React.Children.map(children, (child) => {
+    if (!React.isValidElement(child)) return child;
+    const element = child as IconElement;
+    const type = element.type as { displayName?: string };
+    const name = typeof type === 'object' || typeof type === 'function' ? type.displayName : undefined;
+    if (name && wimoIconOf(name)) {
+      return (
+        <AppIcon name={name} className={element.props.className} aria-hidden>
+          {element}
+        </AppIcon>
+      );
+    }
+    if (depth === 0 && element.props.children !== undefined && typeof element.type !== 'string') {
+      return React.cloneElement(element, undefined, withAppIcons(element.props.children, depth + 1));
+    }
+    return child;
+  });
+}
+
 function Button({
+  children,
   className,
   variant = 'default',
   size = 'default',
@@ -54,7 +83,14 @@ function Button({
       data-size={size}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
-    />
+    >
+      {asChild
+        ? // `Slot` veut UN enfant : on garde l'élément, seules ses icônes passent par le jeu de l'espace.
+          React.isValidElement(children)
+          ? React.cloneElement(children as IconElement, undefined, withAppIcons((children as IconElement).props.children, 1))
+          : children
+        : withAppIcons(children, 1)}
+    </Comp>
   );
 }
 

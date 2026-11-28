@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { useTokens } from '@/theme/tenant-theme';
+import { AppIcon } from '@/components/app-icon';
 
 /**
  * Les SURFACES — M4 bloc 1.
@@ -148,9 +149,9 @@ export function KpiTile({
         <Text className="text-[26px] font-bold text-foreground">{value}</Text>
         {Icon ? (
           color ? (
-            <Icon size={18} color={color} />
+            <AppIcon icon={Icon} size={18} color={color} />
           ) : (
-            <Icon size={18} className={accents[tone]} />
+            <AppIcon icon={Icon} size={18} className={accents[tone]} />
           )
         ) : null}
       </View>

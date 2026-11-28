@@ -40,6 +40,7 @@ import {
 import { useFeature, useTenantTheme } from '@/theme/tenant-theme';
 import { NewsSheet } from '@/components/news-sheet';
 import { Skeleton } from '@/ui';
+import { AppIcon } from '@/components/app-icon';
 
 /**
  * L'ACCUEIL DU LIVREUR, v2 — chantier « Accueil et menu bas livreur
@@ -335,7 +336,7 @@ export default function CourierHome() {
                       className="h-12 w-12 items-center justify-center rounded-2xl"
                       style={{ backgroundColor: pastille.tint }}
                     >
-                      <Icon size={26} color={pastille.icon} />
+                      <AppIcon icon={Icon} size={26} color={pastille.icon} />
                     </View>
                     {tile.badge ? (
                       <View
