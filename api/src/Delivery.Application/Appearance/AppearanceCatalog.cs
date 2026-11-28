@@ -73,7 +73,6 @@ public static partial class AppearanceCatalog
     {
         ["nav.sections.billing"] = new("Facturation et règlement", null, null),
         ["nav.sections.returns"] = new("Gestion des retours", "إدارة المرتجعات", "Returns management"),
-        ["nav.sections.directory"] = new("Référentiel", null, null),
         ["nav.items.routes"] = new("Boxes", "الصناديق", "Boxes"),
         ["routes.title"] = new("Boxes", "الصناديق", "Boxes"),
         ["nav.items.clients"] = new("Gestion clients", "إدارة العملاء", "Clients management"),
@@ -90,8 +89,6 @@ public static partial class AppearanceCatalog
         ["returns.pending.title"] = new("Chercher le retour", null, null),
         ["nav.items.returnHandovers"] = new("Retours livreurs", null, null),
         ["nav.items.returnSlips"] = new("Retours clients", null, null),
-        ["nav.items.news"] = new("Actualités", null, null),
-        ["nav.items.orders"] = new("Commandes", null, null),
         ["public.track.title"] = new("Suivi", "التتبع", "Tracking"),
         ["status.picked-up"] = new("Colis Ramassée", null, null),
         ["status.shipped"] = new("Expedié", null, null),

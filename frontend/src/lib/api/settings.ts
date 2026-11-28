@@ -25,13 +25,34 @@ import { isPlatformHost } from '@/lib/platform-domain';
  * L'ÉCRITURE reste réservée au super-admin.
  */
 
+/**
+ * LE CACHE DE LA SOCIÉTÉ — chantier « Identité Wimo », point 0. Le cache de données de Next sert la valeur PÉRIMÉE à
+ * la première requête après l'expiration (stale-while-revalidate) : le menu restait d'un état en retard sur les
+ * interrupteurs. Ici, une expiration stricte par hôte (`FEATURES_CACHE_SECONDS`, 10 s) : passé ce délai on attend la
+ * valeur fraîche ; une seule lecture à la fois par hôte, au plus 6 par minute (le débit public est partagé).
+ */
+const COMPANY_TTL_MS = Number(process.env.FEATURES_CACHE_SECONDS ?? 10) * 1000;
+const companyCache = new Map<string, { at: number; value: Promise<CompanySettings> }>();
+
+async function freshCompanySettings(): Promise<CompanySettings> {
+  const store = await headers();
+  const host = store.get('x-forwarded-host') ?? store.get('host') ?? '';
+  const cached = companyCache.get(host);
+  if (cached && Date.now() - cached.at < COMPANY_TTL_MS) return cached.value;
+  const value = publicFetch<CompanySettings>('/public/company');
+  companyCache.set(host, { at: Date.now(), value });
+  try {
+    return await value;
+  } catch (error) {
+    // Échec : on n'empoisonne pas le cache, la prochaine requête réessaie.
+    companyCache.delete(host);
+    throw error;
+  }
+}
+
 export async function getCompanySettings(): Promise<CompanySettings> {
   try {
-    // Une minute de cache : la marque change à peine plus souvent qu'un logo.
-    // 10 s (et non plus 60) : les interrupteurs de fonctionnalités voyagent avec la marque (Identité Wimo, point 0).
-    return await publicFetch<CompanySettings>('/public/company', {
-      revalidate: Number(process.env.FEATURES_CACHE_SECONDS ?? 10),
-    });
+    return await freshCompanySettings();
   } catch (error) {
     /*
      * Deux replis délibérés. Le layout racine appelle cette fonction sur
