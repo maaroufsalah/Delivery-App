@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { applyIdentityPresetAction, updateAppearanceAction } from '@/lib/actions/features';
@@ -37,6 +38,21 @@ export function IdentityForm({ settings, canWrite }: { settings: AppearanceSetti
     setCurrent(result.data);
     toast.success(t('saved'));
   }
+
+  const [appUrl, setAppUrl] = useState(settings.mobileAppUrl ?? '');
+
+  async function saveAppUrl() {
+    setSaving('mobileApp');
+    const result = await updateAppearanceAction({ mobileAppUrl: appUrl });
+    setSaving(null);
+    if (!result.ok) return void toast.error(t('error'));
+    setCurrent(result.data);
+    setAppUrl(result.data.mobileAppUrl ?? '');
+    toast.success(t('saved'));
+  }
+
+  // Le QR code est rendu par l'API (`/public/mobile-app/qr`) ; le lien en paramètre change l'image quand il change.
+  const qrBase = (process.env.NEXT_PUBLIC_API_URL ?? '').replace(/\/$/, '');
 
   async function preset(name: 'classique' | 'wimo') {
     setSaving(name);
@@ -72,6 +88,40 @@ export function IdentityForm({ settings, canWrite }: { settings: AppearanceSetti
               </Select>
             </div>
           ))}
+        </div>
+        <div data-mobile-app className="flex flex-col gap-3 border-t pt-4 sm:flex-row sm:items-start sm:gap-6">
+          <div className="flex flex-1 flex-col gap-1.5">
+            <Label htmlFor="identity-mobileApp">{t('mobileApp.label')}</Label>
+            <div className="flex gap-2">
+              <Input
+                id="identity-mobileApp"
+                type="url"
+                inputMode="url"
+                value={appUrl}
+                maxLength={500}
+                disabled={!canWrite || saving !== null}
+                placeholder="https://…/app/wimo-delivery.apk"
+                onChange={(event) => setAppUrl(event.target.value)}
+              />
+              {canWrite ? (
+                <Button type="button" variant="outline" disabled={saving !== null || appUrl.trim() === (current.mobileAppUrl ?? '')} onClick={saveAppUrl}>
+                  {saving === 'mobileApp' ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
+                  {t('mobileApp.save')}
+                </Button>
+              ) : null}
+            </div>
+            <p className="text-muted-foreground text-xs">{t('mobileApp.hint')}</p>
+          </div>
+          {current.mobileAppUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element -- image PNG servie par l'API, pas d'optimisation utile
+            <img
+              src={`${qrBase}/public/mobile-app/qr?u=${encodeURIComponent(current.mobileAppUrl)}`}
+              alt={t('mobileApp.qr')}
+              width={144}
+              height={144}
+              className="rounded-md border bg-white p-1"
+            />
+          ) : null}
         </div>
         {canWrite ? (
           <div className="flex flex-wrap items-center gap-2 border-t pt-4">

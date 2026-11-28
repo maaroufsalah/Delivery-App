@@ -40,6 +40,8 @@ internal sealed class GetPublicCompanyHandler(IAppDbContext db, IConfiguration c
                 // Identité visuelle : position du compte, icônes, style, libellés personnalisés (affichage seulement).
                 ["appearance"] = await AppearanceCatalog.AppearanceAsync(db, cancellationToken),
                 ["labels"] = await AppearanceCatalog.LabelsAsync(db, cancellationToken),
+                // Le lien de téléchargement de l'application mobile (boutons du web), `null` = pas de bouton.
+                ["mobileAppUrl"] = await AppearanceCatalog.MobileAppUrlAsync(db, cancellationToken),
             },
         };
     }

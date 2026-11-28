@@ -144,6 +144,9 @@ export interface CompanySettings {
    */
   appearance?: CompanyAppearance;
 
+  /** Le lien de téléchargement de l'application mobile (bouton du web, QR code) ; `null` = pas de bouton. */
+  mobileAppUrl?: string | null;
+
   /** Les libellés personnalisés : `{ "nav.items.clients": { fr, ar, en } }` (Paramètres > Libellés). */
   labels?: Record<string, LabelOverride>;
 }

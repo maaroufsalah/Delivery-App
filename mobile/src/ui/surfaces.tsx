@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { useTokens } from '@/theme/tenant-theme';
+import { useWimoStyle, WIMO_SHADOW } from '@/theme/wimo-style';
 import { AppIcon } from '@/components/app-icon';
 
 /**
@@ -29,16 +30,19 @@ export function Card({
   className?: string;
   onPress?: () => void;
 }) {
-  const style = `rounded-2xl border border-border bg-card p-4 ${className}`;
+  // Style Wimo (Paramètres > Apparence) : coins plus serrés et ombre bleu nuit ; le classique ne change pas.
+  const wimo = useWimoStyle();
+  const style = `${wimo ? 'rounded-[14px]' : 'rounded-2xl'} border border-border bg-card p-4 ${className}`;
+  const shadow = wimo ? WIMO_SHADOW : null;
 
-  if (!onPress) return <View className={style}>{children}</View>;
+  if (!onPress) return <View className={style} style={shadow}>{children}</View>;
 
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
       className={style}
-      style={({ pressed }) => (pressed ? { opacity: 0.85 } : null)}
+      style={({ pressed }) => [shadow, pressed ? { opacity: 0.85 } : null]}
     >
       {children}
     </Pressable>

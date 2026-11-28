@@ -101,9 +101,24 @@ public sealed class FeaturesContractTests(ApiFactory factory)
             var classic = await (await world.Admin.PostAsJsonAsync("/api/settings/identity-preset", new { preset = "classique" })).JsonAsync();
             classic.GetProperty("accountPosition").GetString().ShouldBe("sidebar");
             classic.GetProperty("labels").EnumerateObject().Count().ShouldBe(0);
+
+            // Le lien de l'application mobile : un paramètre, jamais touché par un préréglage ; vide = retiré.
+            (await world.Admin.PutAsJsonAsync("/api/settings/appearance", new { mobileAppUrl = "javascript:alert(1)" })).StatusCode.ShouldBe(HttpStatusCode.UnprocessableEntity);
+            (await world.Seller.PutAsJsonAsync("/api/settings/appearance", new { mobileAppUrl = "https://x.test/a.apk" })).StatusCode.ShouldBe(HttpStatusCode.Forbidden);
+            var linked = await (await world.Admin.PutAsJsonAsync("/api/settings/appearance", new { mobileAppUrl = " https://new.wimodelivery.ma/app/wimo-delivery.apk " })).JsonAsync();
+            linked.GetProperty("mobileAppUrl").GetString().ShouldBe("https://new.wimodelivery.ma/app/wimo-delivery.apk");
+            await world.Admin.PostAsJsonAsync("/api/settings/identity-preset", new { preset = "wimo" });
+            (await (await factory.CreateClient().GetAsync("/api/public/company")).JsonAsync()).GetProperty("mobileAppUrl").GetString().ShouldBe("https://new.wimodelivery.ma/app/wimo-delivery.apk");
+            var qr = await factory.CreateClient().GetAsync("/api/public/mobile-app/qr");
+            qr.StatusCode.ShouldBe(HttpStatusCode.OK);
+            qr.Content.Headers.ContentType!.MediaType.ShouldBe("image/png");
+            var cleared = await (await world.Admin.PutAsJsonAsync("/api/settings/appearance", new { mobileAppUrl = "" })).JsonAsync();
+            cleared.GetProperty("mobileAppUrl").ValueKind.ShouldBe(JsonValueKind.Null);
+            (await factory.CreateClient().GetAsync("/api/public/mobile-app/qr")).StatusCode.ShouldBe(HttpStatusCode.NotFound);
         }
         finally
         {
+            await world.Admin.PutAsJsonAsync("/api/settings/appearance", new { mobileAppUrl = "" });
             await world.Admin.PostAsJsonAsync("/api/settings/identity-preset", new { preset = "classique" });
         }
     }

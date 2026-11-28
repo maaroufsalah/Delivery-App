@@ -63,7 +63,7 @@ jobs:
       - name: Recette fonctionnalités (menu et pages de chaque interrupteur)
         run: API=http://localhost:5080/api WEB=http://localhost:3000 ADMIN_EMAIL="$SEED_ADMIN_EMAIL" ADMIN_PASSWORD="$SEED_ADMIN_PASSWORD" bash scripts/recette-fonctionnalites.sh
       - name: Données pour les captures (recette sans nettoyage)
-        run: API=http://localhost:5080/api WEB=http://localhost:3000 ADMIN_EMAIL="$SEED_ADMIN_EMAIL" ADMIN_PASSWORD="$SEED_ADMIN_PASSWORD" bash scripts/recette.sh --no-cleanup > /dev/null
+        run: RECETTE_ENV_OUT=/tmp/recette.env API=http://localhost:5080/api WEB=http://localhost:3000 ADMIN_EMAIL="$SEED_ADMIN_EMAIL" ADMIN_PASSWORD="$SEED_ADMIN_PASSWORD" bash scripts/recette.sh --no-cleanup > /dev/null
       - name: Captures avant / après le préréglage Wimo (fr, ar)
         run: |
           npm install --no-save --prefix /tmp/pw playwright@1.65.1 > /dev/null
@@ -75,6 +75,37 @@ jobs:
         with:
           name: captures-identite-wimo
           path: captures/
+          if-no-files-found: ignore
+          retention-days: 30
+      # Mobile : types, puis la version web de l'application (taille téléphone) pour les captures avant / après le
+      # style Wimo (Apparence > Style). Les dépendances du mobile s'installent ici, jamais sur le poste de dev.
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Mobile — dépendances et types
+        run: |
+          pnpm install --frozen-lockfile --filter "@delivery/mobile..."
+          cd mobile && pnpm typecheck
+      - name: Mobile — version web pour les captures
+        working-directory: mobile
+        env:
+          APP_VARIANT: production
+          EXPO_PUBLIC_API_URL: http://localhost:8081
+        run: npx expo export --platform web --output-dir dist
+      - name: Mobile — captures avant / après le style Wimo (connexion, accueil, colis, circuits, profil)
+        run: |
+          DIST=mobile/dist API_ORIGIN=http://localhost:5080 PORT=8081 node scripts/mobile-web-serve.cjs > /tmp/mobile-web.log 2>&1 &
+          sleep 2
+          set -a; . /tmp/recette.env; set +a
+          API=http://localhost:5080/api APP=http://localhost:8081 ADMIN_EMAIL="$SEED_ADMIN_EMAIL" ADMIN_PASSWORD="$SEED_ADMIN_PASSWORD"             OUT=captures-mobile NODE_PATH=/tmp/pw/node_modules bash scripts/ci-mobile-captures.sh
+      - name: Captures mobile (artefact)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: captures-mobile-wimo
+          path: captures-mobile/
           if-no-files-found: ignore
           retention-days: 30
       - name: Logs on failure

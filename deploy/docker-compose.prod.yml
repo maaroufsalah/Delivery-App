@@ -72,6 +72,11 @@ services:
     environment:
       API_URL: http://api:5080/api
       TZ: Africa/Casablanca
+      APK_DIR: /downloads
+    # Le dossier de téléchargement de l'application mobile (`/app/wimo-delivery.apk`), rempli par le workflow
+    # « Mobile APK » ; en lecture seule pour le web.
+    volumes:
+      - ${APK_HOST_DIR:-/opt/wimo-delivery/downloads}:/downloads:ro
     depends_on:
       - api
     networks:

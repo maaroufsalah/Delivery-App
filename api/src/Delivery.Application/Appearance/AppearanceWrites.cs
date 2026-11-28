@@ -44,6 +44,6 @@ internal static class AppearanceWrites
     public static async Task<AppearanceSettingsDto> BuildAsync(IAppDbContext db, CancellationToken cancellationToken)
     {
         var appearance = await AppearanceCatalog.AppearanceAsync(db, cancellationToken);
-        return new AppearanceSettingsDto(appearance.AccountPosition, appearance.IconSet, appearance.Style, await AppearanceCatalog.LabelsAsync(db, cancellationToken), AppearanceCatalog.Presets);
+        return new AppearanceSettingsDto(appearance.AccountPosition, appearance.IconSet, appearance.Style, await AppearanceCatalog.LabelsAsync(db, cancellationToken), AppearanceCatalog.Presets, await AppearanceCatalog.MobileAppUrlAsync(db, cancellationToken));
     }
 }

@@ -8,6 +8,7 @@ import { Link } from '@/i18n/navigation';
 import { getCompanySettings } from '@/lib/api/settings';
 import { CompanyLogo } from '@/components/layout/company-logo';
 import { WimoLogin } from '@/features/auth/wimo-login';
+import { DownloadAppButton } from '@/components/layout/download-app-button';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('auth.login');
@@ -71,6 +72,7 @@ export default async function LoginPage({
       <WimoLogin logo={settings.logo} logoBackground={settings.logoBackground} name={settings.name}>
         {notice}
         {token ? <ImpersonationHandoff token={token} /> : <LoginForm next={next} />}
+        <DownloadAppButton url={settings.mobileAppUrl} label={t('downloadApp')} className="mt-6" />
       </WimoLogin>
     );
   }
@@ -101,6 +103,7 @@ export default async function LoginPage({
           ) : null}
 
           {token ? <ImpersonationHandoff token={token} /> : <LoginForm next={next} />}
+          <DownloadAppButton url={settings.mobileAppUrl} label={t('downloadApp')} />
         </CardContent>
       </Card>
     </div>

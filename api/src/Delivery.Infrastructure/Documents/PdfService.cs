@@ -51,6 +51,8 @@ public sealed class PdfService : IPdfService
         };
     }
 
+    public byte[] QrPng(string content) => Qr(content);
+
     internal static TextStyle Base(float size) => TextStyle.Default.FontFamily(Latin, Arabic).FontSize(size).FontColor("#000000");
 
     internal static byte[] Qr(string content)

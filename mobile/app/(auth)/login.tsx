@@ -19,6 +19,8 @@ import { readSlug, registerUrl } from '@/lib/tenant';
 import { BRAND_LOGO, BRAND_LOGO_RATIO, IS_SINGLE_TENANT } from '@/config/brand';
 import { useTenantTheme } from '@/theme/tenant-theme';
 import { Button, Field, GradientHeader } from '@/ui';
+import { WimoLogin } from '@/components/wimo-login';
+import { useWimoStyle } from '@/theme/wimo-style';
 
 /**
  * CONNEXION — M1.
@@ -59,6 +61,7 @@ export default function LoginScreen() {
   const router = useRouter();
   const { signIn } = useSession();
   const { brand } = useTenantTheme();
+  const wimo = useWimoStyle();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -120,6 +123,119 @@ export default function LoginScreen() {
     }
   };
 
+  /* Le formulaire, commun aux deux mises en page (classique et Wimo) : mêmes champs, mêmes gestes. */
+  const fields = (
+    <>
+        {/*
+          « E-mail ou nom d'utilisateur » — recette SpeedyTrans 3, point 5.
+          Clavier TEXTE : le clavier e-mail met l'arobase en avant et gêne la
+          saisie d'un nom. L'API tranche à la forme.
+        */}
+        <Field
+          label={t('login.identifier')}
+          value={email}
+          onChangeText={setEmail}
+          autoCapitalize="none"
+          autoCorrect={false}
+          autoComplete="username"
+          inputMode="text"
+        />
+
+        <Field
+          label={t('login.password')}
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+          autoComplete="current-password"
+          onSubmitEditing={() => void submit()}
+        />
+
+        {error ? <Text className="text-[15px] text-destructive">{error}</Text> : null}
+
+        <Button label={t('login.submit')} onPress={() => void submit()} busy={busy} full />
+
+        {/*
+          « CRÉER UN COMPTE » — la seconde porte de la maquette.
+
+          L'inscription publique vit sur le WEB (C13) : la reproduire dans
+          l'application aurait fait un second formulaire de création de compte
+          à tenir d'accord avec le premier, pour un geste qu'un livreur fait
+          UNE fois dans sa vie. Le bouton ouvre donc la page du tenant dans le
+          navigateur, et la validation par l'agence suit son cours habituel.
+        */}
+        <Button
+          label={t('login.register')}
+          icon={UserPlus}
+          tone="ghost"
+          onPress={() => {
+            if (slug) void Linking.openURL(registerUrl(slug));
+          }}
+          disabled={!slug}
+          full
+        />
+
+        {/* Visible, pas caché — C12 bloc 2b. C'est le geste de quelqu'un qui
+            vient d'échouer à se connecter ; le chercher serait une épreuve de
+            plus, debout dans une agence à sept heures du matin. */}
+        <Pressable
+          accessibilityRole="button"
+          className="min-h-11 items-center justify-center"
+          onPress={() => router.push('/(auth)/forgot')}
+        >
+          <Text className="text-[15px] text-muted-foreground">{t('forgot.link')}</Text>
+        </Pressable>
+
+        {/*
+          L'ENVIRONNEMENT — chantier UAT, D-199. « RECETTE » ou « UAT », lu
+          sur `/public/company` comme le reste de la marque ; rien en
+          production. Discret : une pastille grise sous les liens, pour qu'un
+          testeur sache sur quelle pile il saisit sans que cela ressemble à
+          une alerte.
+        */}
+        {brand?.environmentLabel ? (
+          <View className="items-center">
+            <Text className="rounded-md bg-muted px-2 py-0.5 text-[11px] font-semibold tracking-widest text-muted-foreground">
+              {brand.environmentLabel}
+            </Text>
+          </View>
+        ) : null}
+
+        {/*
+          LA MENTION DE SOCIÉTÉ DISPARAÎT EN MONO-CLIENT — C15 bloc 4.
+
+          « Changer de société · speedy » n'avait de sens que tant qu'il y
+          avait un choix. Sur un binaire qui n'en sert qu'un, c'est une porte
+          vers un écran qui ne peut rien changer — et un livreur qui la pousse
+          par curiosité se retrouve devant un formulaire qu'il ne sait pas
+          remplir.
+
+          Se tromper de société reste possible dans la variante multi-client,
+          et la sortie y reste visible, pas cachée.
+        */}
+        {IS_SINGLE_TENANT ? null : (
+          <Pressable
+            accessibilityRole="button"
+            className="min-h-11 items-center justify-center"
+            onPress={() => router.replace('/(auth)/company')}
+          >
+            <Text className="text-[15px] text-muted-foreground">
+              {t('tenant.change')}
+              {slug ? ` · ${slug}` : ''}
+            </Text>
+          </Pressable>
+        )}
+    </>
+  );
+
+  // Style Wimo (Paramètres > Apparence) : une page de connexion qui lui est propre ; mêmes champs et mêmes gestes.
+  if (wimo) {
+    return (
+      <WimoLogin title={t('login.wimo.title')} subtitle={t('login.wimo.subtitle')} tagline={t('login.tagline')} name={brand?.name ?? t('login.title')}>
+        {fields}
+      </WimoLogin>
+    );
+  }
+
   return (
     <SafeAreaView className="flex-1 bg-background" edges={['bottom']}>
       <KeyboardAvoidingView
@@ -161,104 +277,7 @@ export default function LoginScreen() {
             <Text className="text-[15px] text-muted-foreground">{t('login.welcomeHint')}</Text>
           </View>
 
-          {/*
-            « E-mail ou nom d'utilisateur » — recette SpeedyTrans 3, point 5.
-            Clavier TEXTE : le clavier e-mail met l'arobase en avant et gêne la
-            saisie d'un nom. L'API tranche à la forme.
-          */}
-          <Field
-            label={t('login.identifier')}
-            value={email}
-            onChangeText={setEmail}
-            autoCapitalize="none"
-            autoCorrect={false}
-            autoComplete="username"
-            inputMode="text"
-          />
-
-          <Field
-            label={t('login.password')}
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry
-            autoComplete="current-password"
-            onSubmitEditing={() => void submit()}
-          />
-
-          {error ? <Text className="text-[15px] text-destructive">{error}</Text> : null}
-
-          <Button label={t('login.submit')} onPress={() => void submit()} busy={busy} full />
-
-          {/*
-            « CRÉER UN COMPTE » — la seconde porte de la maquette.
-
-            L'inscription publique vit sur le WEB (C13) : la reproduire dans
-            l'application aurait fait un second formulaire de création de compte
-            à tenir d'accord avec le premier, pour un geste qu'un livreur fait
-            UNE fois dans sa vie. Le bouton ouvre donc la page du tenant dans le
-            navigateur, et la validation par l'agence suit son cours habituel.
-          */}
-          <Button
-            label={t('login.register')}
-            icon={UserPlus}
-            tone="ghost"
-            onPress={() => {
-              if (slug) void Linking.openURL(registerUrl(slug));
-            }}
-            disabled={!slug}
-            full
-          />
-
-          {/* Visible, pas caché — C12 bloc 2b. C'est le geste de quelqu'un qui
-              vient d'échouer à se connecter ; le chercher serait une épreuve de
-              plus, debout dans une agence à sept heures du matin. */}
-          <Pressable
-            accessibilityRole="button"
-            className="min-h-11 items-center justify-center"
-            onPress={() => router.push('/(auth)/forgot')}
-          >
-            <Text className="text-[15px] text-muted-foreground">{t('forgot.link')}</Text>
-          </Pressable>
-
-          {/*
-            L'ENVIRONNEMENT — chantier UAT, D-199. « RECETTE » ou « UAT », lu
-            sur `/public/company` comme le reste de la marque ; rien en
-            production. Discret : une pastille grise sous les liens, pour qu'un
-            testeur sache sur quelle pile il saisit sans que cela ressemble à
-            une alerte.
-          */}
-          {brand?.environmentLabel ? (
-            <View className="items-center">
-              <Text className="rounded-md bg-muted px-2 py-0.5 text-[11px] font-semibold tracking-widest text-muted-foreground">
-                {brand.environmentLabel}
-              </Text>
-            </View>
-          ) : null}
-
-          {/*
-            LA MENTION DE SOCIÉTÉ DISPARAÎT EN MONO-CLIENT — C15 bloc 4.
-
-            « Changer de société · speedy » n'avait de sens que tant qu'il y
-            avait un choix. Sur un binaire qui n'en sert qu'un, c'est une porte
-            vers un écran qui ne peut rien changer — et un livreur qui la pousse
-            par curiosité se retrouve devant un formulaire qu'il ne sait pas
-            remplir.
-
-            Se tromper de société reste possible dans la variante multi-client,
-            et la sortie y reste visible, pas cachée.
-          */}
-          {IS_SINGLE_TENANT ? null : (
-            <Pressable
-              accessibilityRole="button"
-              className="min-h-11 items-center justify-center"
-              onPress={() => router.replace('/(auth)/company')}
-            >
-              <Text className="text-[15px] text-muted-foreground">
-                {t('tenant.change')}
-                {slug ? ` · ${slug}` : ''}
-              </Text>
-            </Pressable>
-          )}
+          {fields}
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>

@@ -1,4 +1,5 @@
 import type { ThemeTokens } from '@delivery/shared';
+import { WIMO_LIGHT } from './wimo-style';
 
 /**
  * LA PALETTE DE L'ACCUEIL LIVREUR — chantier « Accueil et menu bas livreur
@@ -37,7 +38,9 @@ export interface CourierSurface {
   border: string;
 }
 
-export function courierSurface(scheme: Scheme, tokens: ThemeTokens): CourierSurface {
+export function courierSurface(scheme: Scheme, tokens: ThemeTokens, wimo = false): CourierSurface {
+  // Style Wimo (Paramètres > Apparence) : les surfaces bleutées en clair, le reste inchangé.
+  if (wimo && scheme === 'light') return { ...WIMO_LIGHT };
   if (scheme === 'dark') {
     return {
       background: tokens.background,

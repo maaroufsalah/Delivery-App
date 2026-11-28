@@ -10,12 +10,14 @@ using Delivery.Application.Appearance.Dtos;
 
 namespace Delivery.Application.Appearance.Commands;
 
-/// <summary>`PUT /settings/appearance` : position du compte, jeu d'icônes, style (super-admin).</summary>
+/// <summary>`PUT /settings/appearance` : position du compte, jeu d'icônes, style, lien de l'application mobile (super-admin).</summary>
 public sealed record UpdateAppearanceCommand : IRequest<AppearanceSettingsDto>
 {
     public string? AccountPosition { get; init; }
     public string? IconSet { get; init; }
     public string? Style { get; init; }
+    /// <summary>Le lien de téléchargement de l'application ; absent = inchangé, vide = retiré (boutons masqués).</summary>
+    public string? MobileAppUrl { get; init; }
 }
 
 public sealed class UpdateAppearanceValidator : ZodValidator<UpdateAppearanceCommand>
@@ -25,6 +27,7 @@ public sealed class UpdateAppearanceValidator : ZodValidator<UpdateAppearanceCom
         RuleFor(x => x.AccountPosition).Must(v => v is null || AppearanceCatalog.AccountPositions.Contains(v)).WithMessage(Zod.InvalidOption(AppearanceCatalog.AccountPositions));
         RuleFor(x => x.IconSet).Must(v => v is null || AppearanceCatalog.IconSets.Contains(v)).WithMessage(Zod.InvalidOption(AppearanceCatalog.IconSets));
         RuleFor(x => x.Style).Must(v => v is null || AppearanceCatalog.Styles.Contains(v)).WithMessage(Zod.InvalidOption(AppearanceCatalog.Styles));
+        RuleFor(x => x.MobileAppUrl).Must(v => AppearanceCatalog.IsAppUrl(v?.Trim())).WithMessage("Invalid URL");
     }
 }
 
@@ -35,6 +38,11 @@ internal sealed class UpdateAppearanceHandler(IAppDbContext db, ICurrentUser cal
         AppearanceWrites.AssertAdmin(caller);
         var current = await AppearanceCatalog.AppearanceAsync(db, cancellationToken);
         await AppearanceWrites.WriteAsync(db, new AppearanceDto(input.AccountPosition ?? current.AccountPosition, input.IconSet ?? current.IconSet, input.Style ?? current.Style), null, cancellationToken);
+        if (input.MobileAppUrl is not null)
+        {
+            var url = input.MobileAppUrl.Trim();
+            await db.SetSettingAsync((await db.CompanyAsync(cancellationToken)).Id, AppearanceCatalog.MobileAppUrlKey, url.Length == 0 ? null : JsonValue.Create(url), cancellationToken);
+        }
         return await AppearanceWrites.BuildAsync(db, cancellationToken);
     }
 }

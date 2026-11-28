@@ -1,0 +1,54 @@
+// Captures du MOBILE en CI (version web de l'application, taille téléphone) — chantier « Style Wimo sur le mobile ».
+// 5 écrans : connexion, accueil livreur, colis, circuits, profil. PHASE nomme le sous-dossier (avant / apres).
+//   APP=http://localhost:8081 COURIER_EMAIL=… COURIER_PASSWORD=… OUT=captures-mobile PHASE=avant \
+//   NODE_PATH=<dossier où playwright est installé> node scripts/mobile-screenshots.cjs
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const APP = process.env.APP ?? 'http://localhost:8081';
+const OUT = path.join(process.env.OUT ?? 'captures-mobile', process.env.PHASE ?? 'avant');
+
+async function shoot(page, file) {
+  await page.waitForLoadState('networkidle').catch(() => undefined);
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: path.join(OUT, file), fullPage: false });
+  console.log('  capture', path.join(OUT, file));
+}
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const browser = await chromium.launch();
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
+    locale: 'fr-FR',
+  });
+  const page = await context.newPage();
+  page.on('pageerror', (error) => console.log('  erreur page :', error.message));
+  await page.goto(`${APP}/login`);
+  await page.locator('input').first().waitFor({ timeout: 60_000 });
+  await shoot(page, '1-connexion.png');
+
+  const inputs = page.locator('input');
+  await inputs.nth(0).fill(process.env.COURIER_EMAIL ?? '');
+  await inputs.nth(1).fill(process.env.COURIER_PASSWORD ?? '');
+  await page.getByText('Se connecter', { exact: true }).last().click();
+  await page.waitForURL(/\/home/, { timeout: 60_000 }).catch(() => undefined);
+  await shoot(page, '2-accueil-livreur.png');
+
+  for (const [name, route] of [
+    ['3-colis', '/parcels'],
+    ['4-circuits', '/circuits'],
+    ['5-profil', '/profile'],
+  ]) {
+    await page.goto(`${APP}${route}`);
+    await shoot(page, `${name}.png`);
+  }
+  await browser.close();
+})().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

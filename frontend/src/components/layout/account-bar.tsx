@@ -1,6 +1,6 @@
 'use client';
 
-import { Bell, KeyRound, LogOut, Settings, UserRound } from 'lucide-react';
+import { Bell, Download, KeyRound, LogOut, Settings, UserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState, useTransition } from 'react';
 import { AppIcon } from '@/components/icons/app-icon';
@@ -18,6 +18,7 @@ import type { UserProfile } from '@/lib/api/auth';
 import { logoutAction } from '@/lib/actions/auth';
 import { unreadNotificationsAction } from '@/lib/actions/notifications-feed';
 import { cn } from '@/lib/utils';
+import { useCompanySettings } from '@/components/theme/company-settings-provider';
 
 /** La cloche des notifications, avec le nombre de non lues (relu chaque minute et au retour sur l'onglet). */
 export function NotificationBell() {
@@ -62,6 +63,7 @@ export function AccountMenu({ user, showSettings }: { user: UserProfile; showSet
   const t = useTranslations('nav');
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const appUrl = useCompanySettings().settings.mobileAppUrl;
   const initials = `${user.firstName.at(0) ?? ''}${user.lastName.at(0) ?? ''}`.toUpperCase();
 
   return (
@@ -105,6 +107,14 @@ export function AccountMenu({ user, showSettings }: { user: UserProfile; showSet
               <AppIcon icon={Settings} className="size-4" aria-hidden />
               {t('items.settings')}
             </Link>
+          </DropdownMenuItem>
+        ) : null}
+        {appUrl ? (
+          <DropdownMenuItem asChild className="cursor-pointer gap-2">
+            <a href={appUrl} data-download-app>
+              <AppIcon icon={Download} className="size-4" aria-hidden />
+              {t('downloadApp')}
+            </a>
           </DropdownMenuItem>
         ) : null}
         <DropdownMenuSeparator />

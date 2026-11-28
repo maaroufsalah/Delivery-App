@@ -128,7 +128,8 @@
     "account": "My account",
     "logout": "Sign out",
     "password": "Password",
-    "profile": "My profile"
+    "profile": "My profile",
+    "downloadApp": "Download the app"
   },
   "courier": {
     "title": "My space",
@@ -2113,6 +2114,12 @@
         "label": "Style",
         "classic": "Classic",
         "wimo": "Wimo"
+      },
+      "mobileApp": {
+        "label": "Mobile app",
+        "hint": "The fixed APK link, shown on the login page and in the account menu. Empty: no button.",
+        "save": "Save",
+        "qr": "QR code of the app link"
       }
     },
     "labels": {
@@ -3091,7 +3098,8 @@
           "three": "A team that listens"
         },
         "footer": "E-commerce delivery and logistics"
-      }
+      },
+      "downloadApp": "Download the app"
     },
     "forgot": {
       "link": "Forgot your password?",

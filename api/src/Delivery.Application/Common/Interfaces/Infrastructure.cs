@@ -71,4 +71,7 @@ public sealed record ExcelTable(IReadOnlyList<string> RawHeader, IReadOnlyList<I
 public interface IPdfService
 {
     byte[] Render(object document);
+
+    /// <summary>Un QR code en PNG (niveau M, octets UTF-8) : celui des étiquettes, pour un lien.</summary>
+    byte[] QrPng(string content);
 }
