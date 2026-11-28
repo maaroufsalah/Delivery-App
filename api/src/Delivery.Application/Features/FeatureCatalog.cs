@@ -58,7 +58,7 @@ public static class FeatureCatalog
         new(Warehouse, "warehouse", ["products", "stock", "storage-requests", "orders"]),
         new(Claims, "engagement", ["claims"]),
         new(Announcements, "engagement", ["announcements"]),
-        new(Providers, "integrations", ["settings/providers", "provider/parcels"]),
+        new(Providers, "integrations", ["settings/providers"]),
     ];
 
     public const string ProfileComplete = "complet";
@@ -82,6 +82,9 @@ public static class FeatureCatalog
     {
         if (disabled.Count == 0) return null;
         var segments = path.Trim('/').Split('/', StringSplitOptions.RemoveEmptyEntries);
+        // L'API des partenaires (`partner/*`, alias compris) ne dépend d'AUCUN interrupteur : un profil ne la coupe jamais.
+        // « Prestataires » ne cache que son écran de jetons.
+        if (segments.Length > 0 && string.Equals(segments[0], "partner", StringComparison.OrdinalIgnoreCase)) return null;
         foreach (var feature in All)
         {
             if (!disabled.Contains(feature.Key)) continue;

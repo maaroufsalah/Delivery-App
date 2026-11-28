@@ -175,8 +175,70 @@ public sealed class PartnerApiContractTests(ApiFactory factory)
         (await world.Admin.PutAsJsonAsync("/api/settings/partners/aliases", new { aliases = new[] { new { state = "x", id = 19 } } })).StatusCode.ShouldBe(HttpStatusCode.UnprocessableEntity);
     }
 
+    /// <summary>
+    /// « Retourné » sur un colis d'un circuit parti (les 4 cas JmproMarrakech) : appliqué comme dans Laravel, par la
+    /// correction de statut (le colis quitte le circuit, aucun argent ni RF- touché pour un colis non livré) ; un colis
+    /// facturé répond 409 avec le motif.
+    /// </summary>
     [Fact]
-    public async Task Real_laravel_requests_get_the_same_answers()
+    public async Task Returned_on_a_dispatched_route_is_applied_and_an_invoiced_parcel_is_refused()
+    {
+        var (_, token) = await PartnerAsync("jmpro", "JM Pro Marrakech");
+        var (courier, parcels) = await RouteAsync(5);
+        Task<decimal> CourierCashAsync() => factory.QueryDbAsync(db => db.CashRemittanceParcels.Where(l => l.Remittance.CourierId == courier.Id).SumAsync(l => (decimal?)l.Amount ?? 0m));
+        var cashBefore = await CourierCashAsync();
+        var fees = await factory.QueryDbAsync(db => db.Parcels.AsNoTracking().Where(p => parcels.Select(x => x.Id).Contains(p.Id))
+            .Select(p => new { p.Id, p.CodAmount, p.DeliveryFee }).ToListAsync());
+        var cases = new[] { (From: 6, State: "retour"), (From: 8, State: "retour"), (From: 33, State: "retour"), (From: 27, State: "retour") };
+        for (var i = 0; i < cases.Length; i++)
+        {
+            var parcel = parcels[i];
+            await factory.ExecuteDbAsync(db => db.Parcels.Where(p => p.Id == parcel.Id).ExecuteUpdateAsync(s => s.SetProperty(p => p.StatusId, cases[i].From)));
+            var (status, body) = await SendAsync(Post("/api/partner/colis/state", token, new { code = parcel.Code, state = cases[i].State }));
+            status.ShouldBe(HttpStatusCode.OK, body.GetRawText());
+            body.GetRawText().ShouldBe($$"""{"success":true,"code":"{{parcel.Code}}","statut":5}""");
+        }
+        await factory.ExecuteDbAsync(async db =>
+        {
+            foreach (var parcel in parcels.Take(4))
+            {
+                var row = await db.Parcels.AsNoTracking().SingleAsync(p => p.Id == parcel.Id);
+                row.StatusId.ShouldBe(5);
+                row.CodAmount.ShouldBe(fees.Single(f => f.Id == parcel.Id).CodAmount);
+                row.DeliveryFee.ShouldBe(fees.Single(f => f.Id == parcel.Id).DeliveryFee);
+                (await db.RouteParcels.AsNoTracking().AnyAsync(l => l.ParcelId == parcel.Id && l.Route.Status != RouteStatus.CLOSED)).ShouldBeFalse("le colis a quitté le circuit");
+            }
+        });
+        (await CourierCashAsync()).ShouldBe(cashBefore);
+
+        var invoiced = parcels[4];
+        await factory.ExecuteDbAsync(db => db.Parcels.Where(p => p.Id == invoiced.Id).ExecuteUpdateAsync(s => s.SetProperty(p => p.BillingState, BillingState.INVOICED)));
+        var (refusedStatus, refused) = await SendAsync(Post("/api/partner/colis/state", token, new { code = invoiced.Code, state = "retour" }));
+        refusedStatus.ShouldBe(HttpStatusCode.Conflict);
+        refused.GetRawText().ShouldBe("""{"success":false,"error":"state_refused","reason":"parcel-invoiced"}""");
+        (await factory.QueryDbAsync(db => db.Parcels.Where(p => p.Id == invoiced.Id).Select(p => p.StatusId).SingleAsync())).ShouldBe(13);
+        (await factory.QueryDbAsync(db => db.PartnerCalls.CountAsync(c => c.ParcelId == invoiced.Id && c.Outcome == "state_refused" && c.Reason!.StartsWith("parcel-invoiced")))).ShouldBe(1);
+    }
+
+    /// <summary>Rejoué avec le profil Complet ET avec le profil Essentiel Wimo : l'API partenaires ne dépend d'aucun interrupteur.</summary>
+    [Theory]
+    [InlineData("complet")]
+    [InlineData("essentiel-wimo")]
+    public async Task Real_laravel_requests_get_the_same_answers(string profile)
+    {
+        var admin = await TestData.ClientForAsync(factory, await TestData.UserAsync(factory, RoleName.SUPER_ADMIN));
+        (await admin.PutAsJsonAsync("/api/settings/features", new { profile })).StatusCode.ShouldBe(HttpStatusCode.OK);
+        try
+        {
+            await ReplayAsync();
+        }
+        finally
+        {
+            await admin.PutAsJsonAsync("/api/settings/features", new { profile = "complet" });
+        }
+    }
+
+    private async Task ReplayAsync()
     {
         var path = Path.Combine(AppContext.BaseDirectory, "Partners", "laravel-partner-log.json");
         var log = JsonSerializer.Deserialize<List<LogLine>>(await File.ReadAllTextAsync(path), Read)!;
@@ -206,9 +268,6 @@ public sealed class PartnerApiContractTests(ApiFactory factory)
             var expected = line.Outcome == "already_applied" || from == line.To
                 ? $$"""{"success":true,"code":"{{parcel.Code}}","statut":{{line.To}},"note":"already_applied"}"""
                 : $$"""{"success":true,"code":"{{parcel.Code}}","statut":{{line.To}}}""";
-            // Écart assumé (règle d'argent) : « Retourné » (5) ne se pose pas sur un colis d'un circuit parti, son issue
-            // passe par le circuit ; refus 409 journalisé avec son motif, les requêtes suivantes ne sont pas bloquées.
-            if (line.To == 5 && status == HttpStatusCode.Conflict && body.GetRawText() == """{"success":false,"error":"state_refused","reason":"parcel-on-route"}""") continue;
             if (status != HttpStatusCode.OK || body.GetRawText() != expected) differences.Add($"{line.Partner} « {line.State} » {line.From}→{line.To} : {(int)status} {body.GetRawText()}");
         }
         differences.ShouldBeEmpty(string.Join(Environment.NewLine, differences));

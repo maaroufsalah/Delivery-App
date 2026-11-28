@@ -53,15 +53,17 @@ livreurs, caisses, warehouse, comptes, réclamations, référentiel, actualités
   par le compte technique du partenaire. Commentaire nettoyé (balises, entités HTML, 255 caractères).
 - Journal `partner_calls` : chaque requête (y compris jeton absent, débit dépassé), partenaire, colis, libellé reçu et
   normalisé, statut avant / après, issue et motif exact, durée.
-- Rejeu des requêtes réelles de `laravel.log` (148 cas distincts, sans code colis ni adresse) : réponses identiques.
+- Rejeu des requêtes réelles de `laravel.log` (148 cas distincts, sans code colis ni adresse) : réponses identiques, avec
+  le profil Complet comme avec Essentiel Wimo (l'API `partner/*` ne dépend d'aucun interrupteur ; « Prestataires » ne
+  cache que l'écran des jetons).
 
 ### Écarts avec Laravel
 
-1. « Retourné » (5) sur un colis encore sur un circuit parti : refusé `409 {"error":"state_refused","reason":"parcel-on-route"}`
-   (Laravel l'acceptait sans circuit ni frais) : son issue passe par le circuit ou le bon de retour. 4 cas sur 148
-   (JmproMarrakech).
-2. Plus généralement, un état que les règles .NET refusent (transition interdite, colis attendu en chèque…) répond
-   `409 state_refused` avec le motif, au lieu d'être forcé.
+1. (Corrigé le 2026-11-28, chantier « Avant go Wimo ».) Un état partenaire valide est toujours appliqué : par le flux
+   habituel, sinon par la correction de statut de l'administrateur (le colis quitte ses circuits ouverts ; argent, RF- et
+   frais d'échec habituels). « Retourné » sur un colis d'un circuit parti (4 cas JmproMarrakech) répond donc 200.
+2. Seule exception : un colis dont l'argent est figé (remboursé, facturé, versé par BV, remis en caisse confirmée) répond
+   `409 {"error":"state_refused","reason":"parcel-invoiced"|…}`, journalisé.
 3. Colis supprimés : introuvables (Laravel les trouvait encore). Code comparé sans casse (comme MySQL).
 4. `statut_date` : l'heure de réception, pas le champ `date` (gardé pour « Reporté »).
 5. Partenaires : les 10 comptes Laravel à `partner_slug` sont repris (dont JmproMarrakech, IbexAgadir, SoanrpinTanger,
