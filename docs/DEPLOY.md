@@ -7,18 +7,18 @@ La production viendra plus tard sur un autre domaine, avec le même script de re
 
 | | |
 | --- | --- |
-| Mise en ligne | 2026-11-24 (bascule depuis NestJS) ; `e692511` le 2026-11-25 ; `b80f0aa` le 2026-11-27 ; `d762905`, `dede4cb` et `a551821` le 2026-11-28 ; **`e1f2aa9` le 2026-11-28 à 16h10 UTC** |
+| Mise en ligne | 2026-11-24 (bascule depuis NestJS) ; `e692511` le 2026-11-25 ; `b80f0aa` le 2026-11-27 ; `d762905`, `dede4cb`, `a551821` et `e1f2aa9` le 2026-11-28 ; **`690e40b` le 2026-11-28 à 19h55 UTC** |
 | Domaines | https://new.wimodelivery.ma (web), https://api-new.wimodelivery.ma (API) ; nginx inchangé |
-| Commit déployé | images `e1f2aa9` (`main`, #30 : identité Wimo, menus conformes aux interrupteurs) ; checkout détaché dans `/opt/wimo-delivery/app-dotnet` ; précédent : `a551821` |
-| Images | `wimo-delivery-dotnet-api:e1f2aa9` (contient `LegacyImport.dll`), `wimo-delivery-dotnet-web:e1f2aa9` ; celles de `a551821` sont gardées (rollback) ; plus anciennes supprimées |
+| Commit déployé | images `690e40b` (`main`, #32 : style Wimo du mobile, lien fixe de l'APK) ; checkout détaché dans `/opt/wimo-delivery/app-dotnet` ; précédent : `e1f2aa9` |
+| Images | `wimo-delivery-dotnet-api:690e40b` (contient `LegacyImport.dll`), `wimo-delivery-dotnet-web:690e40b` ; celles de `e1f2aa9` et `a551821` sont gardées (rollback) |
 | Pile Docker | projet `wimo-delivery-dotnet` : `deploy/docker-compose.prod.yml` + `/opt/wimo-delivery/app-dotnet.env` (600, hors Git) |
 | Ports | web `127.0.0.1:3102`, api `127.0.0.1:3103` |
 | Base | `wimo_dotnet` (conteneur `wimo-delivery-dotnet-postgres-1`, volume `wimo-delivery-dotnet-postgres-data`) ; pièces jointes : volume `wimo-delivery-dotnet-uploads-data` |
 | Migrations EF | `InitialSchema`, `RemittanceOneOpenPerCourier`, `CarryOverNegativeInvoices`, `20261127235229_LegacyImport`, **`20261128123414_PartnerApi`** (additive : `partners`, `partner_calls`) |
-| Recette | `e1f2aa9`, 2026-11-28, profils Essentiel Wimo et identité Wimo : `scripts/recette.sh --cleanup` PASS **66/66**, `scripts/recette-fonctionnalites.sh` PASS **57/57** (menu et pages de chaque interrupteur ; profil d'origine remis), `scripts/recette-partenaires.sh` PASS. Tout ce que les passages ont créé est supprimé, super-admin de recette supprimé, `SEED_ADMIN_*` vidés |
+| Recette | `690e40b` : CI verte (pile complète : `recette.sh` et `recette-fonctionnalites.sh` PASS, captures mobiles) ; sur la recette : `/app/wimo-delivery.apk` 200 (sha256 identique), `/api/health` 200, bouton de téléchargement présent ; `recette.sh` non rejoué sur le VPS (pas de super-admin de recette, affichage seulement). `e1f2aa9`, 2026-11-28, profils Essentiel Wimo et identité Wimo : `scripts/recette.sh --cleanup` PASS **66/66**, `scripts/recette-fonctionnalites.sh` PASS **57/57** (menu et pages de chaque interrupteur ; profil d'origine remis), `scripts/recette-partenaires.sh` PASS. Tout ce que les passages ont créé est supprimé, super-admin de recette supprimé, `SEED_ADMIN_*` vidés |
 | Sauvegarde | quotidienne 03h30 (root, `/etc/cron.d/wimo-delivery-backup` → `/opt/wimo-delivery/backup.sh` → `app-dotnet/deploy/backup.sh`), dumps `backups/wimo_dotnet_*.dump` vérifiés par `pg_restore -l`, rotation 14 jours |
 | Ancienne pile NestJS | **retirée** le 2026-11-28 : dump final `backups/wimo_nestjs_final_20261128_121804.dump` (559 Ko, 91 tables, sha256 `a91bac40923a8ef7…`), puis conteneurs, images, volumes (base et pièces jointes, vide) et réseau supprimés ; le retour à NestJS n'est plus possible que par restauration de ce dump |
-| Dumps | avant `e1f2aa9` : `backups/wimo_dotnet_avant-e1f2aa9_20261128_160343.dump` (sha256 `44993d6df4b51d5a…`) ; avant `a551821` : `backups/wimo_dotnet_avant-a551821_20261128_140019.dump` (sha256 `b2c4d65c86b74905…`) ; avant `dede4cb` : `backups/wimo_dotnet_avant-dede4cb_20261128_131801.dump` (sha256 `23d2e228deca6159…`) ; avant la reprise rafraîchie : `backups/wimo_dotnet_avant-reprise-laravel_20261128_132644.dump` ; avant `d762905` : `backups/wimo_dotnet_avant-d762905_20261128_011819.dump` ; avant la première reprise : `backups/wimo_dotnet_avant-reprise-laravel_20261128_013530.dump` |
+| Dumps | avant `690e40b` : `backups/wimo_dotnet_avant-690e40b_20261128_205228.dump` (sha256 `bfbfd9571b2a621d…`) ; avant `e1f2aa9` : `backups/wimo_dotnet_avant-e1f2aa9_20261128_160343.dump` (sha256 `44993d6df4b51d5a…`) ; avant `a551821` : `backups/wimo_dotnet_avant-a551821_20261128_140019.dump` (sha256 `b2c4d65c86b74905…`) ; avant `dede4cb` : `backups/wimo_dotnet_avant-dede4cb_20261128_131801.dump` (sha256 `23d2e228deca6159…`) ; avant la reprise rafraîchie : `backups/wimo_dotnet_avant-reprise-laravel_20261128_132644.dump` ; avant `d762905` : `backups/wimo_dotnet_avant-d762905_20261128_011819.dump` ; avant la première reprise : `backups/wimo_dotnet_avant-reprise-laravel_20261128_013530.dump` |
 | Disque | 2026-11-28 : 5,9 Go libres (92 %) au départ ; pile NestJS retirée, images `e692511` et `b80f0aa` supprimées, `docker builder prune -f` : **17 Go libres (78 %)** après le déploiement. Le reste appartient aux autres projets du VPS (non touchés) |
 
 ### Configuration Wimo (2026-11-28, `dede4cb`)
@@ -60,6 +60,30 @@ La production viendra plus tard sur un autre domaine, avec le même script de re
   plus d'entrée d'une fonctionnalité cachée) ; vérifié par `scripts/recette-fonctionnalites.sh` (CI et recette).
 - **Captures** avant / après (8 écrans, fr et ar) : artefact `captures-identite-wimo` du run CI
   https://github.com/maaroufsalah/Delivery-App/actions/runs/46162114064 (30 jours).
+
+### Style Wimo du mobile et lien fixe de l'application (2026-11-28, `690e40b`)
+
+- **Mobile, style Wimo** (piloté par Paramètres > Apparence > Style, déjà « Wimo » sur la recette ; « Classique »
+  inchangé) : police Poppins, surfaces bleutées, connexion propre à Wimo, en-tête d'accueil bleu (salutation, chiffres
+  du jour en cartes horizontales), cartes à coins et ombres différents, barre basse bleue à pastille active. Splash et
+  icône : ceux de Wimo (vérifiés). Détail : `docs/chantiers/style-wimo-mobile.md`.
+- **Mise à jour OTA** (aucun changement natif) : workflow « Mobile OTA », canal `preview`, runtime 1.0.0, groupe
+  `5366404f-1c21-41a3-b35a-787dc928680e`, run https://github.com/maaroufsalah/Delivery-App/actions/runs/46183444497 ;
+  l'APK versionCode 5 la reçoit au prochain lancement.
+- **Captures** avant (Classique) / après (Wimo), 5 écrans (connexion, accueil livreur, colis, circuits, profil) :
+  artefact `captures-mobile-wimo` du run CI https://github.com/maaroufsalah/Delivery-App/actions/runs/46182324587 (30 jours).
+- **Lien fixe de l'application : https://new.wimodelivery.ma/app/wimo-delivery.apk** (versionCode 5, build
+  `131a4d87`, 127 Mo, sha256 `98983d0c9d2901c0…`), avec `/app/version.json` ; servi par le web depuis
+  `/opt/wimo-delivery/downloads` (volume en lecture seule), `application/vnd.android.package-archive`, `no-store`.
+  Le workflow « Mobile APK » (option « publish ») y dépose chaque nouvel APK : l'ancien devient
+  `wimo-delivery-previous.apk`, rien d'autre n'est gardé. Clé de dépôt dédiée (secrets `APK_UPLOAD_KEY`,
+  `APK_UPLOAD_KNOWN_HOSTS`, `APK_UPLOAD_TARGET`, `APK_UPLOAD_PORT`), limitée par `authorized_keys` de `deploy-wimo`
+  (`restrict`, commande forcée `app-dotnet/deploy/apk-receive.sh`) : toute autre commande est refusée (vérifié).
+  Une mise à jour OTA ne change pas le fichier.
+- **Paramètre « Application mobile »** (Paramètres > Apparence, réglage `mobileApp.url`) =
+  `https://new.wimodelivery.ma/app/wimo-delivery.apk` : bouton « Télécharger l'application » sur la page de connexion
+  et dans le menu du compte, QR code du même lien (`/api/public/mobile-app/qr`). Au passage en production : changer ce
+  paramètre, sans code ; vide = aucun bouton.
 
 ### Reprise Wimo Laravel (2026-11-28, 01h35 UTC)
 
@@ -125,11 +149,11 @@ curl -s https://api-new.wimodelivery.ma/health
 
 Les données écrites dans la pile .NET depuis la bascule ne remontent pas dans l'ancienne base.
 
-Revenir au commit .NET précédent (`a551821`, images gardées) :
+Revenir au commit .NET précédent (`e1f2aa9`, images gardées) :
 
 ```bash
-cd /opt/wimo-delivery/app-dotnet && git checkout -q --detach a551821
-sed -i 's/^APP_VERSION=.*/APP_VERSION=a551821/' ../app-dotnet.env
+cd /opt/wimo-delivery/app-dotnet && git checkout -q --detach e1f2aa9
+sed -i 's/^APP_VERSION=.*/APP_VERSION=e1f2aa9/' ../app-dotnet.env
 docker compose -p wimo-delivery-dotnet -f deploy/docker-compose.prod.yml --env-file ../app-dotnet.env up -d --no-build api web
 ```
 
@@ -192,7 +216,9 @@ Avant la bascule : relancer `sh app-dotnet/deploy/reprise-partenaires.sh` (jeton
    (typecheck puis `eas update`, canal `preview`). Publiée le 2026-11-28 sur `main` `e1f2aa9` (icônes Wimo, libellés,
    fonctionnalités) : groupe `99755956-ac00-4aea-bdf9-05f32e70d2a3`, run
    https://github.com/maaroufsalah/Delivery-App/actions/runs/46163824011 ; l'APK versionCode 5 la reçoit au prochain
-   lancement. Aucun changement natif : pas de nouvel APK.
+   lancement. Aucun changement natif : pas de nouvel APK. Le 2026-11-28 sur `690e40b` (style Wimo du mobile) : groupe
+   `5366404f-1c21-41a3-b35a-787dc928680e`. **Lien fixe** : https://new.wimodelivery.ma/app/wimo-delivery.apk (voir
+   « Style Wimo du mobile »).
 2. **Pile NestJS** : retirée le 2026-11-28 (dump final gardé). Reste : supprimer `backup-nestjs.sh` et nettoyer la
    rotation des anciens `backups/wimo_*.dump`.
 3. **Bascule future vers app.wimodelivery.ma** :
