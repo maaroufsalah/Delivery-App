@@ -32,6 +32,8 @@ import {
   SETTINGS_ITEM,
 } from '@/lib/navigation-config';
 import { NAV_RAIL_COOKIE, writePreference } from '@/lib/sidebar-preferences';
+import { FeatureRouteGuard } from '@/components/features/feature-route-guard';
+import { useFeatures } from '@/lib/features';
 import { cn } from '@/lib/utils';
 
 /**
@@ -88,7 +90,8 @@ export function AppShell({
 
   // La barre du bas suit la même règle que la sidebar : pas d'entrée vers un
   // écran que l'API refusera. Elle garde 4 emplacements, d'où le repli.
-  const bottomNav = BOTTOM_NAV.filter((item) => isVisible(item, user.permissions));
+  const features = useFeatures();
+  const bottomNav = BOTTOM_NAV.filter((item) => isVisible(item, user.permissions, features));
 
   const toggleRail = () => {
     const next = !collapsed;
@@ -99,6 +102,7 @@ export function AppShell({
   return (
     // `data-space` : voir `courier-shell.tsx` — la marque que lit la recette.
     <div data-space="back-office" className="bg-background min-h-dvh">
+      <FeatureRouteGuard home="/dashboard" />
       {/*
         Barre latérale — trois zones, C10 bloc 1.
 

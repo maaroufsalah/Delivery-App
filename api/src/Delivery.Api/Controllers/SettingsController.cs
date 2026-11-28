@@ -1,5 +1,7 @@
 using System.Text.Json.Nodes;
 using Delivery.Api.Auth;
+using Delivery.Application.Features.Commands;
+using Delivery.Application.Features.Queries;
 using Delivery.Application.Settings.Commands;
 using Delivery.Application.Settings.Queries;
 using MediatR;
@@ -49,4 +51,12 @@ public sealed class SettingsController(ISender sender) : ApiControllerBase(sende
     [HttpPatch("theme")]
     [RequirePermission("settings.write")]
     public Task<IActionResult> UpdateTheme([FromBody] JsonNode? body) => Ok(new UpdateThemeCommand(body));
+
+    [HttpGet("features")]
+    [RequirePermission("settings.read")]
+    public Task<IActionResult> GetFeatures() => Ok(new GetFeatureSettingsQuery());
+
+    [HttpPut("features")]
+    [RequirePermission("settings.write")]
+    public Task<IActionResult> UpdateFeatures([FromBody] UpdateFeaturesCommand? body) => Ok(body ?? new UpdateFeaturesCommand());
 }

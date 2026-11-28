@@ -171,6 +171,22 @@ d'usage (`scripts/split-module.py`) ; balayage de portée `RoutesScopeSweepContr
 pile docker compose en CI (job `recette`), 49/49 en local (API seule, pas de Docker sur le PC).
 Service `web` ajouté à docker compose (`docker/web.Dockerfile`, front inchangé).
 
+## Chantier « Configuration Wimo » (`feat/configuration`, 2026-11-28)
+
+Rapport : `docs/chantiers/configuration-wimo.md`.
+- **Fonctionnalités paramétrables** : catalogue `Application/Features/FeatureCatalog.cs` (18 clés, aligné sur
+  `packages/shared/src/features.ts`), réglage `features.disabled`, `GET/PUT /settings/features` (écriture super-admin),
+  `features` dans `GET /public/company` (web et mobile, sans APK), `FeatureGateMiddleware` : 404 `Cannot POST …` sur les
+  écritures d'une fonctionnalité cachée, lectures ouvertes. Profils « complet » (défaut) et « essentiel-wimo ».
+  Règle d'argent : aucun moteur de calcul ne lit ce réglage (test `FeaturesContractTests` : livraison, caisse RF-,
+  facture identiques pour chaque fonctionnalité monétaire cachée).
+- **API partenaires Laravel** : `PartnerController` (`partner/colis/state`, `partner/colis/states`, anciennes routes
+  `riyalto|amadex|boraq|trend` + `sonarpin`), entités `Partner` / `PartnerCall` (migration `PartnerApi`, additive),
+  reprise `LegacyImport --only partners` (`deploy/reprise-partenaires.sh`), écran Paramètres > Partenaires API.
+  Rejeu des requêtes réelles de `laravel.log` : `Partners/laravel-partner-log.json` (148 cas, sans code ni adresse).
+- **Exception à « front copié de Speedy sans modification »** : onglets Fonctionnalités et Partenaires API, filtrage des
+  menus, garde de pages et éléments cachés (liste dans le rapport) ; à reporter sur Speedy.
+
 ## Prochaine action exacte
 
 Chantier terminé : 494/494 routes, CI verte, recette PASS. Rapport final :

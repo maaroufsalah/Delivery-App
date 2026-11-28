@@ -38,6 +38,7 @@ import { createParcelAction, previewParcelDraftAction } from '@/lib/actions/parc
 import { ExpectedPaymentField } from '@/features/parcels/expected-payment-field';
 import { DistrictInput } from './district-input';
 import { cn } from '@/lib/utils';
+import { Feature } from '@/components/features/feature';
 
 /**
  * Création d'un colis — trois sections, un seul formulaire.
@@ -740,22 +741,24 @@ export function ParcelForm({
                   tient (D-099).
                 */}
                 {selectedClientIsPro ? (
-                  <FormField
-                    control={form.control}
-                    name="blRequested"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormControl>
-                          <SwitchRow
-                            checked={field.value ?? false}
-                            onChange={field.onChange}
-                            label={t('fields.blRequested')}
-                            hint={t('fields.blRequestedHint')}
-                          />
-                        </FormControl>
-                      </FormItem>
-                    )}
-                  />
+                  <Feature name="bl">
+                    <FormField
+                      control={form.control}
+                      name="blRequested"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormControl>
+                            <SwitchRow
+                              checked={field.value ?? false}
+                              onChange={field.onChange}
+                              label={t('fields.blRequested')}
+                              hint={t('fields.blRequestedHint')}
+                            />
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
+                  </Feature>
                 ) : null}
 
                 {/* Recette 3 point 3 : même règle que le BL — Pro seulement. */}
@@ -774,39 +777,43 @@ export function ParcelForm({
                 ) : null}
 
                 {/* Lot G (D-208) : plusieurs cartons, pour tout client (D-264). */}
-                <SwitchRow
-                  checked={multiCarton}
-                  onChange={toggleMultiCarton}
-                  label={t('fields.multiCarton')}
-                  hint={t('fields.multiCartonHint')}
-                />
-                {cartonsActive ? (
-                  <FormField
-                    control={form.control}
-                    name="quantity"
-                    render={({ field }) => (
-                      <FormItem className="sm:max-w-xs">
-                        <FormLabel>{t('fields.quantity')}</FormLabel>
-                        <FormControl>
-                          <Input
-                            type="number"
-                            min={2}
-                            max={PARCEL_QUANTITY_MAX}
-                            step={1}
-                            inputMode="numeric"
-                            value={field.value === undefined ? '' : String(field.value)}
-                            onChange={(event) => field.onChange(event.target.valueAsNumber || '')}
-                            onBlur={field.onBlur}
-                            name={field.name}
-                            className="tabular-nums"
-                          />
-                        </FormControl>
-                        <FormDescription>{t('fields.quantityHint')}</FormDescription>
-                        <FormMessage />
-                      </FormItem>
-                    )}
+                <Feature name="cartons">
+                  <SwitchRow
+                    checked={multiCarton}
+                    onChange={toggleMultiCarton}
+                    label={t('fields.multiCarton')}
+                    hint={t('fields.multiCartonHint')}
                   />
-                ) : null}
+                </Feature>
+                <Feature name="cartons">
+                  {cartonsActive ? (
+                    <FormField
+                      control={form.control}
+                      name="quantity"
+                      render={({ field }) => (
+                        <FormItem className="sm:max-w-xs">
+                          <FormLabel>{t('fields.quantity')}</FormLabel>
+                          <FormControl>
+                            <Input
+                              type="number"
+                              min={2}
+                              max={PARCEL_QUANTITY_MAX}
+                              step={1}
+                              inputMode="numeric"
+                              value={field.value === undefined ? '' : String(field.value)}
+                              onChange={(event) => field.onChange(event.target.valueAsNumber || '')}
+                              onBlur={field.onBlur}
+                              name={field.name}
+                              className="tabular-nums"
+                            />
+                          </FormControl>
+                          <FormDescription>{t('fields.quantityHint')}</FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  ) : null}
+                </Feature>
               </div>
             </Section>
           </div>

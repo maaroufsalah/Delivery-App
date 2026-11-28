@@ -39,6 +39,7 @@ import { CitySelect } from '@/components/city-select';
 import { SearchableSelect } from '@/components/searchable-select';
 import { FormSheet } from '@/features/referential/form-sheet';
 import { saveClientAction } from '@/lib/actions/accounts';
+import { Feature } from '@/components/features/feature';
 
 /**
  * Formulaire de fiche e-commerçant, partagé par la création (depuis la liste)
@@ -367,21 +368,23 @@ export function ClientForm({
             FACTURE (D-061), celui-ci des BONS DE LIVRAISON à rapporter. Un
             client peut vouloir l'un sans l'autre.
           */}
-          <FormField
-            control={form.control}
-            name="isPro"
-            render={({ field }) => (
-              <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3">
-                <div className="flex flex-col gap-0.5">
-                  <FormLabel>{t('fields.isPro')}</FormLabel>
-                  <FormDescription>{t('fields.isProHint')}</FormDescription>
-                </div>
-                <FormControl>
-                  <Switch checked={field.value} onCheckedChange={field.onChange} />
-                </FormControl>
-              </FormItem>
-            )}
-          />
+          <Feature name="proClients">
+            <FormField
+              control={form.control}
+              name="isPro"
+              render={({ field }) => (
+                <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3">
+                  <div className="flex flex-col gap-0.5">
+                    <FormLabel>{t('fields.isPro')}</FormLabel>
+                    <FormDescription>{t('fields.isProHint')}</FormDescription>
+                  </div>
+                  <FormControl>
+                    <Switch checked={field.value} onCheckedChange={field.onChange} />
+                  </FormControl>
+                </FormItem>
+              )}
+            />
+          </Feature>
 
           <FormField
             control={form.control}

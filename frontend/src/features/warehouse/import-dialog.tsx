@@ -18,6 +18,7 @@ import {
 import { Label } from '@/components/ui/label';
 import { useWarehouseError } from '@/features/warehouse/use-warehouse-error';
 import type { ReferentialResult } from '@/lib/actions/action-result';
+import { useFeature } from '@/lib/features';
 
 type Preview = ProductImportPreview | OrderImportPreview;
 
@@ -50,6 +51,8 @@ export function WarehouseImportDialog({
     clientId?: string,
   ) => Promise<ReferentialResult<Preview>>;
 }) {
+  // Imports Excel cachés (Paramètres > Fonctionnalités) : le bouton disparaît, rien d'autre ne change.
+  const importsOn = useFeature('excelImports');
   const t = useTranslations(kind === 'orders' ? 'warehouse.orders' : 'warehouse.products');
   const tOrders = useTranslations('warehouse.orders');
   const tCommon = useTranslations('common');
@@ -98,6 +101,8 @@ export function WarehouseImportDialog({
       toast.error(errorMessage(result));
     });
   };
+
+  if (!importsOn) return null;
 
   return (
     <Dialog

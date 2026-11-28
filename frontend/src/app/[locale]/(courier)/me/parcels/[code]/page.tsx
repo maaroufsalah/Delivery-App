@@ -11,6 +11,7 @@ import { OutcomeDialog } from '@/features/courier/outcome-dialog';
 import { getParcelBl } from '@/lib/api/bl';
 import { getCourierOutcomes } from '@/lib/api/courier';
 import { getParcel } from '@/lib/api/parcels';
+import { Feature } from '@/components/features/feature';
 
 export async function generateMetadata({
   params,
@@ -88,7 +89,7 @@ export default async function CourierParcelPage({ params }: { params: Promise<{ 
         ) : null}
       </div>
 
-      {bl ? <BlCollectCard code={parcel.code} tracking={bl} /> : null}
+      <Feature name="bl">{bl ? <BlCollectCard code={parcel.code} tracking={bl} /> : null}</Feature>
 
       {/* --- À qui, où, combien --- */}
       <Card>

@@ -22,7 +22,7 @@ import { useClaims } from '@/lib/claims';
 import { useMe } from '@/lib/courier';
 import { useSession } from '@/lib/session';
 import { courierSurface, initialsOf, SOFT_SHADOW } from '@/theme/courier-palette';
-import { useTenantTheme } from '@/theme/tenant-theme';
+import { useFeature, useTenantTheme } from '@/theme/tenant-theme';
 import { NewsSheet } from '@/components/news-sheet';
 import { Screen } from '@/ui';
 
@@ -47,6 +47,11 @@ import { Screen } from '@/ui';
  */
 export default function CourierMore() {
   const { t } = useI18n();
+  // Paramètres > Fonctionnalités : une entrée d'une fonctionnalité cachée disparaît (lu au démarrage, sans APK).
+  const pettyCashOn = useFeature('pettyCash');
+  const blOn = useFeature('bl');
+  const claimsOn = useFeature('claims');
+  const newsOn = useFeature('announcements');
   const router = useRouter();
   const { signOut, profile } = useSession();
   const { brand, tokens, scheme } = useTenantTheme();
@@ -130,6 +135,7 @@ export default function CourierMore() {
                 accent={tokens.primary}
               />
               {/* D-168 — la petite caisse, aussi en tuile d'accueil. */}
+              {pettyCashOn ? (
               <Row
                 icon={Coins}
                 label={t('pettyCash.title')}
@@ -137,6 +143,7 @@ export default function CourierMore() {
                 surface={surface}
                 accent={tokens.primary}
               />
+              ) : null}
               <Row
                 icon={Wallet}
                 label={t('statements.title')}
@@ -144,6 +151,7 @@ export default function CourierMore() {
                 surface={surface}
                 accent={tokens.primary}
               />
+              {blOn ? (
               <Row
                 icon={FileSignature}
                 label={t('bl.notes')}
@@ -151,6 +159,7 @@ export default function CourierMore() {
                 surface={surface}
                 accent={tokens.primary}
               />
+              ) : null}
               <Row
                 icon={ListChecks}
                 label={t('more.statusesShort')}
@@ -158,6 +167,7 @@ export default function CourierMore() {
                 surface={surface}
                 accent={tokens.primary}
               />
+              {claimsOn ? (
               <Row
                 icon={MessageSquare}
                 label={t('claims.title')}
@@ -169,12 +179,14 @@ export default function CourierMore() {
                 badgeText={tokens['destructive-foreground']}
                 last
               />
+              ) : null}
             </Group>
           </Section>
 
           {/* --- Application --- */}
           <Section title={t('more.application')} color={surface.muted}>
             <Group card={surface.card} border={surface.border}>
+              {newsOn ? (
               <Row
                 icon={Newspaper}
                 label={t('menu.news')}
@@ -182,6 +194,7 @@ export default function CourierMore() {
                 surface={surface}
                 accent={tokens.primary}
               />
+              ) : null}
               <Row
                 icon={Settings}
                 label={t('settings.title')}

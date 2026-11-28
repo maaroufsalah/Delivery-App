@@ -56,6 +56,7 @@ import {
 import { ParcelTraceCard } from '@/features/parcels/parcel-trace-card';
 import { ParcelTransferButton } from '@/features/routes/parcel-transfer-dialog';
 import { Link } from '@/i18n/navigation';
+import { Feature } from '@/components/features/feature';
 
 /**
  * Détail d'un colis.
@@ -291,12 +292,14 @@ export function ParcelDetailView({
               d'agence. L'API rend 422 sur tout autre statut.
             */}
             {parcel.statusId === DELIVERED ? (
+              <Feature name="exchanges">
               <ParcelExchangeDialog
                 parcel={parcel}
                 agencies={agencies}
                 cities={cities}
                 returnFee={returnFee}
               />
+              </Feature>
             ) : null}
             {/*
               MODIFIER / SUPPRIMER — recette 3, point 3. Le vendeur, sur SON
@@ -494,7 +497,9 @@ export function ParcelDetailView({
             disparaît quand il n'y a rien : une carte vide sur toutes les fiches
             aurait dilué celles qui portent un dossier.
           */}
+          <Feature name="exchanges">
           <ParcelExchangesCard exchanges={parcel.exchanges} />
+          </Feature>
 
           <Card>
             <CardHeader>

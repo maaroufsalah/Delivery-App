@@ -1246,7 +1246,9 @@
       "finance": "Finance",
       "claims": "Réclamations",
       "journal": "Journal",
-      "providers": "Prestataires"
+      "providers": "Prestataires",
+      "features": "Fonctionnalités",
+      "partners": "Partenaires API"
     },
     "appearance": {
       "title": "Apparence",
@@ -1938,6 +1940,152 @@
       "alertResolve": "Traité",
       "alertResolved": "Alerte marquée traitée.",
       "alertTag": "alerte"
+    },
+    "features": {
+      "title": "Fonctionnalités",
+      "subtitle": "Affichez ou cachez chaque module pour tous les comptes, web et mobile. Désactiver ne supprime ni ne modifie aucune donnée.",
+      "moneyRule": "Un interrupteur ne change que l'affichage et la saisie : frais, COD, commissions, caisses RF-, factures, règlements et OV restent calculés à l'identique, données existantes comprises.",
+      "save": "Enregistrer",
+      "saved": "Fonctionnalités enregistrées.",
+      "error": "L'enregistrement a échoué.",
+      "profiles": {
+        "title": "Profil",
+        "current": "Profil en vigueur : {profile}",
+        "complete": "Complet",
+        "wimo": "Essentiel Wimo",
+        "custom": "Personnalisé"
+      },
+      "groups": {
+        "clients": "Clients",
+        "operations": "Opérations",
+        "returns": "Retours",
+        "couriers": "Livreurs",
+        "finance": "Finance",
+        "warehouse": "Warehouse",
+        "engagement": "Échanges avec les comptes",
+        "integrations": "Intégrations"
+      },
+      "items": {
+        "proClients": {
+          "label": "Clients Pro et factures Pro",
+          "hint": "Case Client Pro, badge, factures Pro et identité Pro."
+        },
+        "codPayouts": {
+          "label": "Bons de versement (BV)",
+          "hint": "Versement du COD des vendeurs professionnels."
+        },
+        "vat": {
+          "label": "TVA",
+          "hint": "Taux de TVA dans Finance, TVA Pro et colonnes HT / TVA des factures."
+        },
+        "bl": {
+          "label": "Bons de livraison (BL)",
+          "hint": "BL demandé à la création, récupération par le livreur, bons BRB."
+        },
+        "cartons": {
+          "label": "Cartons",
+          "hint": "Colis en plusieurs cartons et compteurs de cartons."
+        },
+        "exchanges": {
+          "label": "Échanges",
+          "hint": "Colis d’échange ECH- et leur bouton sur la fiche colis."
+        },
+        "excelImports": {
+          "label": "Imports Excel",
+          "hint": "Import de colis, de produits, de commandes et de tarifs."
+        },
+        "returnHandovers": {
+          "label": "Bons de retour livreur (RL)",
+          "hint": "Retours remis par les livreurs à l’agence."
+        },
+        "returnSlips": {
+          "label": "Bons de retour client (BRT)",
+          "hint": "Retours rendus aux vendeurs."
+        },
+        "courierSalary": {
+          "label": "Modes salaire livreur",
+          "hint": "Salaire et mixte ; caché, seule la commission s’affiche."
+        },
+        "courierStock": {
+          "label": "Stock livreur",
+          "hint": "Colis en main par livreur et ses exports."
+        },
+        "pettyCash": {
+          "label": "Petite caisse",
+          "hint": "Mouvements, journées, dépenses des livreurs."
+        },
+        "cheques": {
+          "label": "Chèques",
+          "hint": "Écran des chèques, saisie d’un chèque à la livraison, bons de remise."
+        },
+        "transferOrders": {
+          "label": "Ordres de virement (OV)",
+          "hint": "Création et liste des ordres de virement."
+        },
+        "warehouse": {
+          "label": "Warehouse",
+          "hint": "Produits, stock, entreposages, commandes."
+        },
+        "claims": {
+          "label": "Réclamations",
+          "hint": "Réclamations des vendeurs et des livreurs."
+        },
+        "announcements": {
+          "label": "Actualités",
+          "hint": "Annonces aux vendeurs et aux livreurs."
+        },
+        "providers": {
+          "label": "Prestataires (jetons)",
+          "hint": "Jetons des prestataires qui poussent leurs statuts (hors API partenaires)."
+        }
+      }
+    },
+    "partners": {
+      "title": "Partenaires API",
+      "subtitle": "Les partenaires qui envoient l'état de leurs colis (API identique à Wimo Laravel, mêmes jetons).",
+      "list": {
+        "title": "Partenaires",
+        "subtitle": "Identifiés par leur seul jeton (jamais affiché : préfixe seulement).",
+        "name": "Partenaire",
+        "routes": "Routes acceptées",
+        "token": "Jeton",
+        "lastCall": "Dernier appel",
+        "calls": "Appels (7 j)",
+        "refused": "Refusés (7 j)",
+        "inactive": "Inactif",
+        "empty": "Aucun partenaire repris."
+      },
+      "journal": {
+        "title": "Journal des requêtes",
+        "subtitle": "{total} requête(s). Chaque requête est évaluée seule : un refus ne bloque jamais les suivantes.",
+        "allPartners": "Tous les partenaires",
+        "allResults": "Tous les résultats",
+        "accepted": "Acceptées",
+        "refused": "Refusées",
+        "code": "Code colis",
+        "search": "Chercher",
+        "at": "Date",
+        "partner": "Partenaire",
+        "parcel": "Colis",
+        "received": "Libellé reçu",
+        "status": "Statut avant → après",
+        "result": "Résultat",
+        "reason": "Motif",
+        "empty": "Aucune requête.",
+        "previous": "Précédent",
+        "next": "Suivant"
+      },
+      "aliases": {
+        "title": "Alias d'états",
+        "subtitle": "Un libellé reçu (normalisé : minuscules, sans accents) → l'état Wimo. Ex. « recu par livreur » → 22.",
+        "state": "Libellé reçu",
+        "target": "État",
+        "remove": "Retirer",
+        "add": "Ajouter un alias",
+        "save": "Enregistrer les alias",
+        "saved": "Alias enregistrés.",
+        "error": "Alias refusés : table incohérente."
+      }
     }
   },
   "theme": {

@@ -131,6 +131,12 @@ export interface CompanySettings {
    * formulaire des paramètres ne le connaît pas.
    */
   environmentLabel?: string | null;
+
+  /**
+   * LES FONCTIONNALITÉS — chantier « Configuration Wimo ». `{ clé: activée }`, rendu par `GET /public/company`
+   * seulement ; une clé absente vaut « activée ». Voir `features.ts`.
+   */
+  features?: import('./features').FeatureFlags;
 }
 
 /**

@@ -60,6 +60,7 @@ import { ParcelTransferDialog } from '@/features/routes/parcel-transfer-dialog';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
+import { Feature } from '@/components/features/feature';
 
 /**
  * Liste des colis.
@@ -521,12 +522,14 @@ export function ParcelsTable({
             {/* L'import est un ÉCRAN, pas un dialogue : relire quelques
                 centaines de lignes et corriger les cellules fausses ne tient
                 pas dans une fenêtre modale (C7 bloc 1). */}
-            <Button asChild variant="outline" size="sm" className="gap-1.5">
-              <Link href="/parcels/import">
-                <Upload className="size-4" aria-hidden />
-                <span className="hidden sm:inline">{t('import.action')}</span>
-              </Link>
-            </Button>
+            <Feature name="excelImports">
+              <Button asChild variant="outline" size="sm" className="gap-1.5">
+                <Link href="/parcels/import">
+                  <Upload className="size-4" aria-hidden />
+                  <span className="hidden sm:inline">{t('import.action')}</span>
+                </Link>
+              </Button>
+            </Feature>
           </DataTableToolbar>
         }
       />

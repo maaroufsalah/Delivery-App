@@ -4,6 +4,7 @@ import { cartonsOf, cartonTotal, showsCartons, type CartonLine } from '@delivery
 import { Boxes } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { CellBadge } from '@/components/data-table/cells';
+import { useFeature } from '@/lib/features';
 
 /**
  * LES CARTONS D'UN BON OU D'UN CIRCUIT — chantier « Nombre de cartons sur les
@@ -28,7 +29,8 @@ export function CartonCell({
   lines: readonly CartonLine[];
 }) {
   const t = useTranslations('common');
-  if (!showsCartons(lines)) return null;
+  const cartons = useFeature('cartons');
+  if (!cartons || !showsCartons(lines)) return null;
 
   return (
     <CellBadge
@@ -47,11 +49,12 @@ export function CartonCell({
  */
 export function CartonTotal({ lines }: { lines: readonly CartonLine[] }) {
   const t = useTranslations('common');
+  const cartons = useFeature('cartons');
   if (lines.length === 0) return null;
 
   return (
     <span className="text-muted-foreground text-sm font-medium tabular-nums">
-      {showsCartons(lines)
+      {cartons && showsCartons(lines)
         ? t('cartonsTotal', { parcels: lines.length, cartons: cartonTotal(lines) })
         : t('shipmentsTotal', { count: lines.length })}
     </span>

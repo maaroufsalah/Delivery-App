@@ -14,6 +14,7 @@ import {
   getDistricts,
 } from '@/lib/api/directory';
 import { getParcel } from '@/lib/api/parcels';
+import { Feature } from '@/components/features/feature';
 
 type Params = Promise<{ code: string }>;
 
@@ -186,7 +187,7 @@ export default async function ParcelDetailPage({ params }: { params: Params }) {
         // D-257 : un colis supprimé se lit, aucun geste ne s'y applique.
         readOnly={deleted}
       />
-      {bl ? <ParcelBlCard tracking={bl} /> : null}
+      <Feature name="bl">{bl ? <ParcelBlCard tracking={bl} /> : null}</Feature>
     </>
   );
 }

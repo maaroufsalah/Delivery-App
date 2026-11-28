@@ -41,6 +41,7 @@ import { useFinanceError } from '@/features/finance/use-finance-error';
 import { useRouter } from '@/i18n/navigation';
 import { deleteInvoiceAction } from '@/lib/actions/finance';
 import { invoiceDayOf } from '@/lib/invoice-day';
+import { Feature } from '@/components/features/feature';
 
 const helper = createDataTableColumnHelper<InvoiceListItem>();
 
@@ -387,17 +388,19 @@ export function InvoicesScreen({
               L'ORDRE DE VIREMENT sans facture — chantier « Caisse, OV », point
               2b. La même liste que la génération en masse, rien n'est facturé.
             */}
-            {canWrite ? (
-              <Button
-                size="sm"
-                variant="outline"
-                className="gap-1.5"
-                onClick={() => setTransfer(true)}
-              >
-                <Landmark className="size-4" />
-                <span className="hidden sm:inline">{tTransfer('action')}</span>
-              </Button>
-            ) : null}
+            <Feature name="transferOrders">
+              {canWrite ? (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="gap-1.5"
+                  onClick={() => setTransfer(true)}
+                >
+                  <Landmark className="size-4" />
+                  <span className="hidden sm:inline">{tTransfer('action')}</span>
+                </Button>
+              ) : null}
+            </Feature>
 
             {canWrite ? (
               <Button size="sm" className="gap-1.5" onClick={() => setCreating(true)}>

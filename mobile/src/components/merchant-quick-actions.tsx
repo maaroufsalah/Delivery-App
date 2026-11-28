@@ -12,6 +12,7 @@ import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { useI18n, type MessageKey } from '@/i18n';
 import { Divider, Sheet, SheetItem } from '@/ui';
+import { useFeature } from '@/theme/tenant-theme';
 
 /**
  * LE BOUTON « + » — V2 vendeur bloc 1, spécification §16.
@@ -52,6 +53,11 @@ const ACTIONS: QuickAction[] = [
 
 export function MerchantQuickActions() {
   const { t } = useI18n();
+  const claimsOn = useFeature('claims');
+  const warehouseOn = useFeature('warehouse');
+  const actions = ACTIONS.filter(
+    (action) => (claimsOn || action.key !== 'quick.newClaim') && (warehouseOn || action.key !== 'quick.newProduct'),
+  );
   const router = useRouter();
   const [open, setOpen] = useState(false);
 
@@ -80,7 +86,7 @@ export function MerchantQuickActions() {
           {/* `SheetItem` et non une ligne écrite à la main : c'est le
               vocabulaire de feuille de l'application, et une seconde version
               aurait divergé au premier ajustement de hauteur. */}
-          {ACTIONS.map((action, index) => (
+          {actions.map((action, index) => (
             <View key={action.key}>
               {index > 0 ? <Divider /> : null}
               <SheetItem

@@ -38,6 +38,7 @@ import {
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { updateFinanceSettingsAction } from '@/lib/actions/settings';
+import { Feature } from '@/components/features/feature';
 
 /** Aucun compte choisi : `Select` n'accepte pas la chaîne vide comme valeur. */
 const NO_ACCOUNT = '__none__';
@@ -280,38 +281,40 @@ export function FinanceForm({
               remplacer par le sien. Le champ voisin ne vaut plus que pour les
               factures des clients non pro, inchangées.
             */}
-            <FormField
-              control={form.control}
-              name="proVatRate"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t('proVatRate')}</FormLabel>
-                  <Select
-                    value={String(field.value ?? 20)}
-                    onValueChange={(value) => field.onChange(Number(value))}
-                  >
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {PRO_VAT_RATES.map((rate) => (
-                        <SelectItem key={rate} value={String(rate / 100)}>
-                          {rate === 0
-                            ? t('proVatExempt')
-                            : t('proVatPercent', { rate: String(rate / 100) })}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FormDescription>{t('proVatRateHint')}</FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            <Feature name="vat">
+              <FormField
+                control={form.control}
+                name="proVatRate"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('proVatRate')}</FormLabel>
+                    <Select
+                      value={String(field.value ?? 20)}
+                      onValueChange={(value) => field.onChange(Number(value))}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {PRO_VAT_RATES.map((rate) => (
+                          <SelectItem key={rate} value={String(rate / 100)}>
+                            {rate === 0
+                              ? t('proVatExempt')
+                              : t('proVatPercent', { rate: String(rate / 100) })}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormDescription>{t('proVatRateHint')}</FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </Feature>
 
-            {amountField('vatRate', t('vatRateHint'))}
+            <Feature name="vat">{amountField('vatRate', t('vatRateHint'))}</Feature>
 
             <FormField
               control={form.control}

@@ -12,6 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Link } from '@/i18n/navigation';
+import { Feature } from '@/components/features/feature';
 
 /**
  * TOUT L'ARGENT DU COLIS, SUR LA FICHE — chantier « Finance », point 11, D-113.
@@ -150,17 +151,19 @@ export function ParcelFinanceCard({ finance }: { finance: ParcelFinanceView | un
           </div>
         ) : null}
 
-        {finance.payoutCode ? (
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-muted-foreground text-xs">{t('payout')}</span>
-            <Link
-              href={`/cod-payouts/${encodeURIComponent(finance.payoutCode)}`}
-              className="font-mono text-sm underline underline-offset-2"
-            >
-              {finance.payoutCode}
-            </Link>
-          </div>
-        ) : null}
+        <Feature name="codPayouts">
+          {finance.payoutCode ? (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-muted-foreground text-xs">{t('payout')}</span>
+              <Link
+                href={`/cod-payouts/${encodeURIComponent(finance.payoutCode)}`}
+                className="font-mono text-sm underline underline-offset-2"
+              >
+                {finance.payoutCode}
+              </Link>
+            </div>
+          ) : null}
+        </Feature>
 
         {finance.reimbursedAmount !== null ? (
           <div className="flex items-baseline justify-between gap-3 rounded-lg border px-4 py-2.5">

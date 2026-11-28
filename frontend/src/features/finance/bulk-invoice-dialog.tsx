@@ -29,6 +29,7 @@ import {
 } from '@/lib/actions/finance';
 import { downloadBase64 } from '@/lib/download';
 import { localToday } from '@/lib/local-day';
+import { Feature } from '@/components/features/feature';
 
 /** Les motifs de refus que le serveur peut rendre — liste fermée, traduite. */
 const REASONS = [
@@ -352,19 +353,21 @@ export function BulkInvoiceDialog({
           ) : done !== null ? (
             <>
               {/* Point 2a : l'ordre de virement de CES factures, pas d'autres. */}
-              <Button
-                variant="outline"
-                className="gap-1.5"
-                disabled={saving}
-                onClick={() => generateOrder({ invoiceCodes: done.map((row) => row.code) })}
-              >
-                {saving ? (
-                  <Loader2 className="size-4 animate-spin" />
-                ) : (
-                  <Landmark className="size-4" />
-                )}
-                {tTransfer('download')}
-              </Button>
+              <Feature name="transferOrders">
+                <Button
+                  variant="outline"
+                  className="gap-1.5"
+                  disabled={saving}
+                  onClick={() => generateOrder({ invoiceCodes: done.map((row) => row.code) })}
+                >
+                  {saving ? (
+                    <Loader2 className="size-4 animate-spin" />
+                  ) : (
+                    <Landmark className="size-4" />
+                  )}
+                  {tTransfer('download')}
+                </Button>
+              </Feature>
               <Button onClick={onDone}>{tCommon('close')}</Button>
             </>
           ) : (

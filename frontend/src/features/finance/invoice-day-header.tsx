@@ -28,6 +28,7 @@ import {
   downloadTransferOrderAction,
 } from '@/lib/actions/finance';
 import { downloadBase64 } from '@/lib/download';
+import { Feature } from '@/components/features/feature';
 
 /**
  * L'EN-TÊTE D'UN JOUR de la liste des factures — D-254, « Groupes générés »
@@ -154,22 +155,24 @@ export function InvoiceDayHeader({
           )}
           <span className="hidden sm:inline">{t('export')}</span>
         </Button>
-        {canWrite && !draft && summary ? (
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            className="gap-1.5"
-            disabled={transferable.length === 0}
-            title={transferable.length === 0 ? t('transferDone') : undefined}
-            onClick={() => setTransferring(true)}
-          >
-            <Landmark className="size-4" aria-hidden />
-            <span className="hidden sm:inline">
-              {transferable.length === 0 ? t('transferDone') : t('transfer')}
-            </span>
-          </Button>
-        ) : null}
+        <Feature name="transferOrders">
+          {canWrite && !draft && summary ? (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              className="gap-1.5"
+              disabled={transferable.length === 0}
+              title={transferable.length === 0 ? t('transferDone') : undefined}
+              onClick={() => setTransferring(true)}
+            >
+              <Landmark className="size-4" aria-hidden />
+              <span className="hidden sm:inline">
+                {transferable.length === 0 ? t('transferDone') : t('transfer')}
+              </span>
+            </Button>
+          ) : null}
+        </Feature>
       </div>
 
       {transferring ? (

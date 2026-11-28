@@ -18,6 +18,8 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { reportOutcomeAction } from '@/lib/actions/courier';
 import { cn } from '@/lib/utils';
+import { Feature } from '@/components/features/feature';
+import { useFeature } from '@/lib/features';
 
 /**
  * RAPPORTER UNE ISSUE, depuis le web — L1 bloc 3.
@@ -47,6 +49,8 @@ export function OutcomeDialog({
   const t = useTranslations('courier.parcel');
   const tStatus = useTranslations('status');
   const tCommon = useTranslations('common');
+  // Chèques cachés : la saisie d'un chèque disparaît, l'encaissement reste le montant dû (espèces).
+  const chequesOn = useFeature('cheques');
 
   const [open, setOpen] = useState(false);
   const [chosen, setChosen] = useState<number | null>(null);
@@ -161,14 +165,16 @@ export function OutcomeDialog({
 
           {delivered ? (
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="cheque">{t('chequeAmount')}</Label>
-              <Input
-                id="cheque"
-                inputMode="decimal"
-                value={chequeAmount}
-                placeholder={t('chequePlaceholder')}
-                onChange={(event) => setChequeAmount(event.target.value)}
-              />
+              <Feature name="cheques">
+                <Label htmlFor="cheque">{t('chequeAmount')}</Label>
+                <Input
+                  id="cheque"
+                  inputMode="decimal"
+                  value={chequeAmount}
+                  placeholder={t('chequePlaceholder')}
+                  onChange={(event) => setChequeAmount(event.target.value)}
+                />
+              </Feature>
 
               {/*
                 LES ESPÈCES, EN DIRECT. C'est la ligne que le livreur lit avant
@@ -183,7 +189,7 @@ export function OutcomeDialog({
                   : t('cashComputed', { amount: (cashCents / 100).toFixed(2) })}
               </p>
 
-              {chequeCents > 0 ? (
+              {chequesOn && chequeCents > 0 ? (
                 <div className="grid gap-2 sm:grid-cols-2">
                   <Input
                     aria-label={t('chequeNumber')}

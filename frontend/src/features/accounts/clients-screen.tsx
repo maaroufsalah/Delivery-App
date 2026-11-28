@@ -36,6 +36,7 @@ import {
   validateClientAction,
   rejectClientAction,
 } from '@/lib/actions/accounts';
+import { Feature } from '@/components/features/feature';
 
 const helper = createDataTableColumnHelper<ClientListItem>();
 
@@ -154,11 +155,13 @@ export function ClientsScreen({
                     poignée de fiches, et une colonne vide sur quatre-vingt-dix
                     pour cent des lignes coûte de la largeur à 375 px.
                   */}
-                  {info.row.original.isPro ? (
-                    <span className="bg-primary/10 text-primary rounded-full px-1.5 py-0.5 text-[10px] font-medium">
-                      {t('proBadge')}
-                    </span>
-                  ) : null}
+                  <Feature name="proClients">
+                    {info.row.original.isPro ? (
+                      <span className="bg-primary/10 text-primary rounded-full px-1.5 py-0.5 text-[10px] font-medium">
+                        {t('proBadge')}
+                      </span>
+                    ) : null}
+                  </Feature>
                 </span>
               }
               sub={info.row.original.legalName ?? undefined}
