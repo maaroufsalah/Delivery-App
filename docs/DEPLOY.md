@@ -7,19 +7,41 @@ La production viendra plus tard sur un autre domaine, avec le même script de re
 
 | | |
 | --- | --- |
-| Mise en ligne | 2026-11-24 (bascule depuis NestJS) ; `e692511` le 2026-11-25 ; `b80f0aa` le 2026-11-27 ; **`d762905` le 2026-11-28 à 01h20 UTC** |
+| Mise en ligne | 2026-11-24 (bascule depuis NestJS) ; `e692511` le 2026-11-25 ; `b80f0aa` le 2026-11-27 ; `d762905` le 2026-11-28 à 01h20 UTC ; **`dede4cb` le 2026-11-28 à 13h20 UTC** |
 | Domaines | https://new.wimodelivery.ma (web), https://api-new.wimodelivery.ma (API) ; nginx inchangé |
-| Commit déployé | images `d762905` (`main`, #24 : reprise complète de Wimo Laravel) ; checkout détaché dans `/opt/wimo-delivery/app-dotnet` sur la fusion de #25 (scripts de recette et documentation seulement, aucune reconstruction) ; précédent : `b80f0aa` |
-| Images | `wimo-delivery-dotnet-api:d762905` (contient l'outil `LegacyImport.dll`), `wimo-delivery-dotnet-web:d762905` ; celles de `b80f0aa` (rollback) et `e692511` sont gardées |
+| Commit déployé | images `dede4cb` (`main`, #26 : fonctionnalités paramétrables, API partenaires Laravel) ; checkout détaché dans `/opt/wimo-delivery/app-dotnet` ; précédent : `d762905` |
+| Images | `wimo-delivery-dotnet-api:dede4cb` (contient `LegacyImport.dll`), `wimo-delivery-dotnet-web:dede4cb` ; celles de `d762905` sont gardées (rollback) ; `b80f0aa` et `e692511` supprimées |
 | Pile Docker | projet `wimo-delivery-dotnet` : `deploy/docker-compose.prod.yml` + `/opt/wimo-delivery/app-dotnet.env` (600, hors Git) |
 | Ports | web `127.0.0.1:3102`, api `127.0.0.1:3103` |
 | Base | `wimo_dotnet` (conteneur `wimo-delivery-dotnet-postgres-1`, volume `wimo-delivery-dotnet-postgres-data`) ; pièces jointes : volume `wimo-delivery-dotnet-uploads-data` |
-| Migrations EF | `InitialSchema`, `RemittanceOneOpenPerCourier`, `CarryOverNegativeInvoices`, **`20261127235229_LegacyImport`** (additive : `legacy_mappings`, `importedAt` sur factures, règlements, caisses, relevés, circuits, bons) |
-| Recette | `scripts/recette.sh --cleanup` PASS **66/66** (`d762905`, 2026-11-28, après la reprise) ; `scripts/recette-reprise.sh` PASS **47/47** (comptes et données importés, voir ci-dessous) ; tout ce que les deux passages ont créé est supprimé, compteurs restaurés, empreintes d'origine des comptes importés remises, super-admin de recette supprimé, `SEED_ADMIN_*` vidés |
+| Migrations EF | `InitialSchema`, `RemittanceOneOpenPerCourier`, `CarryOverNegativeInvoices`, `20261127235229_LegacyImport`, **`20261128123414_PartnerApi`** (additive : `partners`, `partner_calls`) |
+| Recette | `scripts/recette.sh --cleanup` PASS **66/66** et `scripts/recette-reprise.sh` PASS **47/47** (`dede4cb`, 2026-11-28, profil Complet, après la reprise rafraîchie de 13h26) ; tout ce que les passages ont créé est supprimé, compteurs restaurés, empreintes d'origine remises, super-admin de recette supprimé (avec son journal), `SEED_ADMIN_*` vidés |
 | Sauvegarde | quotidienne 03h30 (root, `/etc/cron.d/wimo-delivery-backup` → `/opt/wimo-delivery/backup.sh` → `app-dotnet/deploy/backup.sh`), dumps `backups/wimo_dotnet_*.dump` vérifiés par `pg_restore -l`, rotation 14 jours |
-| Ancienne pile NestJS | **arrêtée** (`docker compose stop`), conteneurs, volumes et images conservés ; base intacte |
-| Dumps | avant `d762905` : `backups/wimo_dotnet_avant-d762905_20261128_011819.dump` ; **avant la reprise** : `backups/wimo_dotnet_avant-reprise-laravel_20261128_013530.dump` (1,2 Mo, sha256 `7c5467c925b71f52…`) ; plus anciens : avant bascule `wimo_avant-dotnet_20261124_163926.dump`, avant `e692511` `wimo_dotnet_avant-e692511_20261125_191631.dump` |
-| Disque | 2026-11-28 : `docker builder prune -f` (deux fois, aucune image ni volume touché) ; 6 Go libres (92 %) après le déploiement — à surveiller avant le prochain build |
+| Ancienne pile NestJS | **retirée** le 2026-11-28 : dump final `backups/wimo_nestjs_final_20261128_121804.dump` (559 Ko, 91 tables, sha256 `a91bac40923a8ef7…`), puis conteneurs, images, volumes (base et pièces jointes, vide) et réseau supprimés ; le retour à NestJS n'est plus possible que par restauration de ce dump |
+| Dumps | avant `dede4cb` : `backups/wimo_dotnet_avant-dede4cb_20261128_131801.dump` (sha256 `23d2e228deca6159…`) ; avant la reprise rafraîchie : `backups/wimo_dotnet_avant-reprise-laravel_20261128_132644.dump` ; avant `d762905` : `backups/wimo_dotnet_avant-d762905_20261128_011819.dump` ; avant la première reprise : `backups/wimo_dotnet_avant-reprise-laravel_20261128_013530.dump` |
+| Disque | 2026-11-28 : 5,9 Go libres (92 %) au départ ; pile NestJS retirée, images `e692511` et `b80f0aa` supprimées, `docker builder prune -f` : **17 Go libres (78 %)** après le déploiement. Le reste appartient aux autres projets du VPS (non touchés) |
+
+### Configuration Wimo (2026-11-28, `dede4cb`)
+
+- **Profil « Essentiel Wimo » appliqué** (Paramètres > Fonctionnalités, réglage `features.disabled`). Caché : Client Pro et
+  factures Pro, bons de versement, TVA, BL, cartons, imports Excel, modes salaire livreur, stock livreur, petite caisse,
+  chèques, ordres de virement, prestataires (jetons). Visible : le menu de Wimo Laravel (tableau de bord, colis et
+  échanges, bons de dépôt et de ramassage, circuits, retours, facturation clients et livreurs, caisses, warehouse,
+  comptes, réclamations, référentiel, actualités). Revenir au profil « Complet » : un clic, aucune donnée touchée.
+- **Données existantes d'une fonctionnalité cachée : aucune** (0 client Pro, 0 taux de TVA, 20 livreurs tous à la
+  commission, 0 chèque, 0 bon de versement, 0 OV, 0 mouvement de petite caisse, 0 BL, 0 colis multi-cartons, 0 jeton
+  prestataire). Frais de ramassage et d'échec : 0, repris de Laravel, inchangés.
+- **Contrôle d'argent : zéro écart.** `scripts/money-snapshot.sh` avant et après le profil (209 lignes : par client COD,
+  frais, factures et règlements ; par livreur caisses, lignes, commissions, relevés ; totaux OV, BV, chèques, petite
+  caisse ; facturables de chaque client, solde de chaque livreur, tableaux de bord financiers calculés par l'API),
+  `diff` vide. Fichiers sous `.runtime/argent/` (700).
+- **Reprise rafraîchie** (13h26 UTC, `reprise-laravel.sh`) : la recette des données reprises comparait à la production
+  Laravel en direct, qui avait créé 28 colis et 2 factures depuis 01h35 ; contrôles d'argent zéro écart, puis
+  `recette-reprise.sh` PASS. Un échantillon (facture 209) ne diffère que par l'ordre de sa liste de colis (mêmes 92).
+- **API partenaires** : 10 partenaires repris avec leurs jetons Laravel (empreintes comparées une à une : identiques),
+  tous actifs : Riyalto Express, Amadex, Sonarpin (ex-Boraq, route `boraq` gardée), Trendlivraison (`trend`), Livre24,
+  Metalivraison, JM Pro Marrakech, Ibex Agadir, Sonarpin Tanger, Colivraison24. Relancer : `sh app-dotnet/deploy/reprise-partenaires.sh`.
+  Journal et alias : Paramètres > Partenaires API. Bascule de `wimodelivery.ma` : voir plus bas (nginx non touché).
 
 ### Reprise Wimo Laravel (2026-11-28, 01h35 UTC)
 
@@ -78,18 +100,18 @@ PSQL="docker exec -i wimo-delivery-dotnet-postgres-1 psql -U wimo -d wimo_dotnet
 ssh wimo-vps
 cd /opt/wimo-delivery
 docker compose -p wimo-delivery-dotnet -f app-dotnet/deploy/docker-compose.prod.yml --env-file app-dotnet.env stop api web
-docker compose -f docker-compose.prod.yml start
-cp -p backup-nestjs.sh backup.sh        # la sauvegarde de 03h30 repart sur la base NestJS
+# Pile NestJS retirée le 2026-11-28 : la relancer demande de reconstruire ses images et de restaurer
+# backups/wimo_nestjs_final_20261128_121804.dump. Le retour arrière normal est le commit .NET précédent (ci-dessous).
 curl -s https://api-new.wimodelivery.ma/health
 ```
 
 Les données écrites dans la pile .NET depuis la bascule ne remontent pas dans l'ancienne base.
 
-Revenir seulement au commit .NET précédent (`240c4fd`, images gardées) :
+Revenir au commit .NET précédent (`d762905`, images gardées) :
 
 ```bash
-cd /opt/wimo-delivery/app-dotnet && git checkout -q --detach 240c4fd
-sed -i 's/^APP_VERSION=.*/APP_VERSION=240c4fd/' ../app-dotnet.env
+cd /opt/wimo-delivery/app-dotnet && git checkout -q --detach d762905
+sed -i 's/^APP_VERSION=.*/APP_VERSION=d762905/' ../app-dotnet.env
 docker compose -p wimo-delivery-dotnet -f deploy/docker-compose.prod.yml --env-file ../app-dotnet.env up -d --no-build api web
 ```
 
@@ -144,10 +166,8 @@ Avant la bascule : relancer `sh app-dotnet/deploy/reprise-partenaires.sh` (jeton
 ## Ce qui reste
 
 1. **APK Wimo** : reconstruire l'application mobile pointée sur `https://api-new.wimodelivery.ma/api`.
-2. **Retrait définitif de la pile NestJS** après une semaine sans incident :
-   - supprimer ses conteneurs, ses images et son volume de base, avec un dump conservé ;
-   - supprimer `backup-nestjs.sh` ;
-   - nettoyer la rotation des anciens `backups/wimo_*.dump`.
+2. **Pile NestJS** : retirée le 2026-11-28 (dump final gardé). Reste : supprimer `backup-nestjs.sh` et nettoyer la
+   rotation des anciens `backups/wimo_*.dump`.
 3. **Bascule future vers app.wimodelivery.ma** :
    - certificat et vhost nginx (diff à montrer avant toute modification de `/etc/nginx`) ;
    - `WEB_ORIGIN` et `PUBLIC_API_URL` ;
