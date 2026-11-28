@@ -28,6 +28,9 @@ async function shoot(page, file) {
   });
   const page = await context.newPage();
   page.on('pageerror', (error) => console.log('  erreur page :', error.message));
+  page.on('console', (message) => {
+    if (['warning', 'error'].includes(message.type())) console.log(`  console ${message.type()} :`, message.text().slice(0, 300));
+  });
   await page.goto(`${APP}/login`);
   await page.locator('input').first().waitFor({ timeout: 60_000 });
   await shoot(page, '1-connexion.png');
@@ -45,6 +48,11 @@ async function shoot(page, file) {
   await page.getByText('Se connecter', { exact: true }).last().click();
   await page.waitForURL(/\/home/, { timeout: 60_000 }).catch(() => undefined);
   await shoot(page, '2-accueil-livreur.png');
+  const homeFont = await page.evaluate(() => {
+    const node = [...document.querySelectorAll('div')].find((el) => el.childElementCount === 0 && (el.textContent ?? '').trim() === 'Que veux-tu faire ?');
+    return node ? { family: getComputedStyle(node).fontFamily, inline: node.getAttribute('style'), cls: node.className } : null;
+  });
+  console.log('  police accueil :', JSON.stringify(homeFont), JSON.stringify(await page.evaluate(() => [...document.fonts].map((f) => `${f.family}:${f.status}`))));
 
   for (const [name, route] of [
     ['3-colis', '/parcels'],

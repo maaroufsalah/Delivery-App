@@ -369,7 +369,7 @@ export function TenantThemeProvider({ children }: { children: ReactNode }) {
       [POPPINS.bold]: Poppins_700Bold,
     })
       .then(() => alive && setFonts(true))
-      .catch(() => undefined);
+      .catch((error: unknown) => console.warn('Poppins non chargée', error));
     return () => {
       alive = false;
     };
